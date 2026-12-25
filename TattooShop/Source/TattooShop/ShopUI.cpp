@@ -365,6 +365,10 @@ static TSharedRef<SWidget> LanguageButton(TWeakObjectPtr<UShopGameInstance> GI, 
 {
 	return UI::Btn(FString(Shop::bPersian ? TEXT("English") : TEXT("فارسی")), [GI, After] { Shop::bPersian = !Shop::bPersian; if (GI.IsValid()) GI->SaveSettings(); After(); });
 }
+static TSharedRef<SWidget> MusicSlider(TWeakObjectPtr<UShopGameInstance> GI)
+{
+	const TWeakObjectPtr<UShopGameInstance> G = GI; return SNew(SSlider).Value(GI.IsValid() ? GI->Settings->MusicVolume : 1.f).OnValueChanged_Lambda([G](float V) { if (G.IsValid()) G->Settings->MusicVolume = V; }).OnMouseCaptureEnd_Lambda([G] { if (G.IsValid()) G->SaveSettings(); });
+}
 void SPauseMenu::Construct(const FArguments& A)
 {
 	TWeakObjectPtr<AShopController> PC = A._PC; TWeakObjectPtr<UShopGameInstance> GI = PC->GetGameInstance<UShopGameInstance>();
@@ -374,6 +378,8 @@ void SPauseMenu::Construct(const FArguments& A)
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Change my look"), TEXT("تغییر ظاهر")), [PC] { if (PC.IsValid()) PC->OpenLook(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Mouse sensitivity"), TEXT("حساسیت ماوس")), 13, UI::Dim)]
 		+ SVerticalBox::Slot().AutoHeight()[SNew(SSlider).MinValue(.2f).MaxValue(3.f).Value(GI.IsValid() ? GI->Settings->Sensitivity : 1.f).OnValueChanged_Lambda([GI](float V) { if (GI.IsValid()) GI->Settings->Sensitivity = V; }).OnMouseCaptureEnd_Lambda([GI] { if (GI.IsValid()) GI->SaveSettings(); })]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Music volume"), TEXT("بلندی موزیک")), 13, UI::Dim)]
+		+ SVerticalBox::Slot().AutoHeight()[MusicSlider(GI)]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 5)[LanguageButton(GI, [PC] { if (PC.IsValid()) PC->CloseUI(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Quit to the main menu"), TEXT("خروج به منوی اصلی")), [PC] { if (PC.IsValid()) UGameplayStatics::OpenLevel(PC.Get(), TEXT("/Game/Maps/L_Menu")); })]]]];
 }
@@ -428,6 +434,8 @@ void SMainMenu::Build()
 				+ SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[SAssignNew(Address, SEditableTextBox).Font(UI::Font(15)).Text(FText::FromString(GI.IsValid() ? GI->Settings->LastAddress : FString()))]
 				+ SHorizontalBox::Slot().AutoWidth()[UI::Btn(T(TEXT("Join"), TEXT("ورود")), [this] { const FString X = Address->GetText().ToString().TrimStartAndEnd(); if (GI.IsValid() && !X.IsEmpty() && !X.Contains(TEXT("/")) && !X.Contains(TEXT("?"))) GI->Join(X); }, true)]]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)[UI::Text(LIVE(return GI.IsValid() && !GI->LastError.IsEmpty() ? T(TEXT("Could not connect: "), TEXT("وصل نشد: ")) + GI->LastError : FString()), 12, UI::Bad)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Music volume"), TEXT("بلندی موزیک")), 13, UI::Dim)]
+			+ SVerticalBox::Slot().AutoHeight()[MusicSlider(GI)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 5)[LanguageButton(GI, [this] { Build(); })]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Quit"), TEXT("خروج")), [Me] { if (Me.IsValid()) UKismetSystemLibrary::QuitGame(Me->GetWorld(), nullptr, EQuitPreference::Quit, false); })]]]]];
 }

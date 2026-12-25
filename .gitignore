@@ -19,3 +19,7 @@ setup_result.txt
 !/Art/Export/**/
 !/Art/Export/**/*.json
 /Art/Blender/prev.sh
+# music stays off the public repository until its licence is known
+/Music/
+/TattooShop/Content/Music/
+/Art/Export/Music/

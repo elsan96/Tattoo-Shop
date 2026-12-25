@@ -142,6 +142,7 @@ public:
 	/** False until the player has picked a language on the first screen. */
 	UPROPERTY() bool bLanguageChosen = false;
 	UPROPERTY() float Sensitivity = 1.f;
+	UPROPERTY() float MusicVolume = .7f;
 	UPROPERTY() FLook Look;
 	UPROPERTY() bool bLookChosen = false;
 	UPROPERTY() FString LastAddress = TEXT("127.0.0.1");

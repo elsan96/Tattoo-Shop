@@ -33,3 +33,6 @@ Textures and sky
   Poly Haven (https://polyhaven.com) - CC0
 Fonts
   Vazirmatn - SIL Open Font License 1.1 (Vazirmatn-OFL.txt); Droid Sans Fallback - Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
+
+Music
+  Made by the owner of the game with Suno (https://suno.com)

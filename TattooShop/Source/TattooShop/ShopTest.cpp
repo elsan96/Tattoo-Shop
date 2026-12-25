@@ -4,6 +4,7 @@
 #include "ShopGameMode.h"
 #include "ShopGameState.h"
 #include "ShopTown.h"
+#include "ShopMusic.h"
 #include "ShopUI.h"
 #include "Input/Events.h"
 #include "Framework/Application/SlateApplication.h"
@@ -62,6 +63,14 @@ void AShopTest::BeginPlay()
 	Super::BeginPlay(); Began = FPlatformTime::Seconds();
 	auto Add = [this](TFunction<float()> F) { Steps.Add(MoveTemp(F)); };
 	auto View1 = [this, Add](const TCHAR* N, float X, float Y, float Yaw, float Pitch) { Add([=, this] { View(X, Y, Yaw, Pitch); return 2.5f; }); Add([=, this] { Shot(N); const FVector L = PC()->PlayerCameraManager->GetCameraLocation(); Say(FString::Printf(TEXT("TESTINFO %s: camera %s, turned %s, player %s"), N, *L.ToCompactString(), *PC()->PlayerCameraManager->GetCameraRotation().ToCompactString(), *Me()->GetActorLocation().ToCompactString())); return .4f; }); };
+	if (FParse::Param(FCommandLine::Get(), TEXT("ShopTestMusic")))	// needs a run with sound
+	{
+		auto Mu = [this] { return GetGameInstance()->GetSubsystem<UShopMusic>(); };
+		auto Hear = [this, Mu](const TCHAR* N, int32 P) { Say(FString::Printf(TEXT("TESTINFO %s: place %d, menu %.2f, shop %.2f, street %.2f"), N, Mu()->Where(), Mu()->Heard(0), Mu()->Heard(1), Mu()->Heard(2))); Check(Mu()->Where() == P && Mu()->Heard(P) > .95f && Mu()->Heard(P == 1 ? 2 : 1) < .05f, FString::Printf(TEXT("only the right music is heard: %s"), N)); };
+		Add([this] { PC()->CloseUI(); View(1.9f, 1.6f, 90, 0); return 5.f; }); Add([=, this] { Hear(TEXT("in the shop"), 1); View(-8, -6.6f, 20, 0); return 4.f; }); Add([=, this] { Hear(TEXT("in the street"), 2); View(1.9f, 1.6f, 90, 0); return 4.f; }); Add([=, this] { Hear(TEXT("back in the shop"), 1); PC()->TogglePause(); return 1.f; }); Add([this] { Shot(TEXT("music_pause")); return .5f; });
+		Add([=, this] { PC()->CloseUI(); I0 = Mu()->Song(1); Mu()->ToEnd(1); return 6.f; }); Add([=, this] { Check(Mu()->Song(1) != I0 && Mu()->Heard(1) > .95f, TEXT("when a song ends another one starts")); return .1f; });
+		return;
+	}
 	if (FParse::Param(FCommandLine::Get(), TEXT("ShopTestLooks")))	// a picture of every outfit and hairstyle
 	{
 		Add([this] { PC()->CloseUI(); PC()->OpenLook(); return 2.f; });
@@ -102,6 +111,7 @@ void AShopTest::BeginPlay()
 	View1(TEXT("02_start_inside"), -.9f, 3.f, 60, -6); View1(TEXT("03_start_desk"), 1.9f, 1.6f, 90, -8); View1(TEXT("04_front"), .5f, -14.5f, -90, 5); View1(TEXT("05_street"), -8, -6.6f, 20, 2);
 	Add([this]
 	{
+		{ const UShopMusic* Mu = GetGameInstance()->GetSubsystem<UShopMusic>(); Check(Mu->Count(0) > 0 && Mu->Count(1) > 0 && Mu->Count(2) > 0, FString::Printf(TEXT("the songs are in the game: menu %d, shop %d, street %d"), Mu->Count(0), Mu->Count(1), Mu->Count(2))); }
 		Check(G()->Goals.Num() == 3, TEXT("three goals on day one")); Check(!G()->Has("Hall") && G()->Money == 350, TEXT("starts small: no hall, 350 dollars"));
 		for (const TCHAR* T : {TEXT("computer"), TEXT("door"), TEXT("mop"), TEXT("sup_0"), TEXT("sup_1"), TEXT("sup_2"), TEXT("sup_3"), TEXT("art_Rose"), TEXT("art_Dagger"), TEXT("art_Snake"), TEXT("art_Butterfly"), TEXT("art_Eye"), TEXT("art_Mandala"), TEXT("art_Wave")})
 		{ if (FString(T) == TEXT("mop")) G()->Hygiene = 60; Check(Face(Prop(T)), FString::Printf(TEXT("a player can reach and use '%s'"), T)); }
@@ -193,7 +203,7 @@ void AShopTest::Tick(float Dt)
 	if (FParse::Param(FCommandLine::Get(), TEXT("ShopTestShort")) && At == 14) At = Steps.Num();
 	if (FParse::Param(FCommandLine::Get(), TEXT("ShopTestFace")) && At == 13) At = Steps.Num();
 	if (At < Steps.Num()) { const float W = Steps[At](); if (W < 0) { Wait = 0; return; } Wait = W; ++At; return; }
-	if (!Shop::bPersian) { for (const FString& X : TextBad) Say(TEXT("TEST PERSIAN TEXT ") + X); Check(TextSeen > 100 && TextBad.IsEmpty(), FString::Printf(TEXT("no Persian in the English game (%d texts read)"), TextSeen)); }
+	if (!Shop::bPersian) { for (const FString& X : TextBad) Say(TEXT("TEST PERSIAN TEXT ") + X); Check(TextSeen > (FParse::Param(FCommandLine::Get(), TEXT("ShopTestMusic")) ? 5 : 100) && TextBad.IsEmpty(), FString::Printf(TEXT("no Persian in the English game (%d texts read)"), TextSeen)); }
 	Say(FString::Printf(TEXT("TEST DONE: %d passed, %d failed, %.0f s, average %.1f fps"), Passes, Fails, FPlatformTime::Seconds() - Began, Frames / FMath::Max(FrameSum, .001))); FPlatformMisc::RequestExit(false); SetActorTickEnabled(false);
 }
 

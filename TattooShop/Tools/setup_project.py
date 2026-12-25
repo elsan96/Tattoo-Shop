@@ -244,6 +244,13 @@ def levels():
     pp.set_editor_property('settings',st)
     ps=AS.spawn_actor_from_class(ue.PlayerStart,pos(0,.5,1)); LE.save_current_level()
 
+def music():
+    ts=[task(f,'/Game/Music',os.path.basename(f)[:-4]) for f in sorted(glob.glob(os.path.join(EX,'Music','S_*.wav')))]; names={t.destination_name for t in ts}
+    for p in EL.list_assets('/Game/Music') if EL.does_directory_exist('/Game/Music') else []:
+        if p.rsplit('/',1)[1].split('.')[0] not in names: EL.delete_asset(p.split('.')[0])
+    run(ts)
+    for t in ts: a=load('/Game/Music/'+t.destination_name); a.set_editor_property('virtualization_mode',ue.VirtualizationMode.PLAY_WHEN_SILENT); a.set_editor_property('looping',False)
+music()
 for g in 'FM': shutil.copy(os.path.join(WR,f'wardrobe_{g}.json'),os.path.join(PRJ,'Content','Data'))
 if os.environ.get('SETUP_QUICK'):   # keep the finished materials, import only what is new, rebuild the maps
     pics=[('menu.png','T_Menu'),('menu_en.png','T_MenuEn')]; run([task(os.path.join(ART,'Preview',f),'/Game/UI',n) for f,n in pics if os.path.exists(os.path.join(ART,'Preview',f))])
