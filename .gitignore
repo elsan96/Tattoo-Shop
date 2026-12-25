@@ -1,0 +1,21 @@
+# made again by Unreal or by the scripts
+/Game/
+/.claude/
+/TattooShop/Binaries/
+/TattooShop/DerivedDataCache/
+/TattooShop/Intermediate/
+/TattooShop/Saved/
+/TattooShop/.vs/
+/TattooShop/*.sln
+/TattooShop/Content/Developers/
+/TattooShop/Content/Collections/
+/Art/Export/old/
+__pycache__/
+*.log
+*.blend1
+setup_result.txt
+# models and textures on their way from Blender to Unreal: the finished ones are in TattooShop/Content
+/Art/Export/**
+!/Art/Export/**/
+!/Art/Export/**/*.json
+/Art/Blender/prev.sh
