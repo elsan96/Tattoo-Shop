@@ -8,6 +8,7 @@
 #include "ShopGameState.h"
 #include "ShopTown.h"
 #include "ShopUI.h"
+#include "ShopInk.h"
 #include "Animation/AnimSequence.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -123,6 +124,8 @@ void AShopController::CloseUI()
 {
 	auto Drop = [&](auto& W) { if (W) { GetWorld()->GetGameViewport()->RemoveViewportWidgetForPlayer(GetLocalPlayer(), W.ToSharedRef()); W.Reset(); } };
 	Drop(Computer); Drop(Pause); Drop(Mini); Drop(Picker); Drop(Editor); UIMode(false);
+	if (Work) { Work->Destroy(); Work = nullptr; Hide(false); if (GetPawn()) SetViewTarget(GetPawn()); }
+	if (IsValid(WorkOn) && WorkOn->Canvas()) { if (const ACustomer* Cu = Cast<ACustomer>(WorkOn->GetOwner())) WorkOn->EndWork(Cu->Shown()); else if (const AShopCharacter* Gu = Cast<AShopCharacter>(WorkOn->GetOwner())) WorkOn->EndWork(Gu->Look); } WorkOn = nullptr;
 	if (Stage) { Stage->Destroy(); Stage = nullptr; if (GetPawn()) SetViewTarget(GetPawn()); }
 }
 void AShopController::OpenLook()
@@ -134,7 +137,7 @@ void AShopController::OpenLook()
 	Show(Editor.ToSharedRef(), 15); UIMode(true);
 }
 void AShopController::ClientKeepLook_Implementation(FLook L) { if (UShopGameInstance* GI = GetGameInstance<UShopGameInstance>()) { GI->Settings->Look.Marks = L.Marks; GI->SaveSettings(); } }
-void AShopController::ServerLook_Implementation(FLook L) { if (AShopCharacter* C = Cast<AShopCharacter>(GetPawn())) { L.Clean(); C->Look = L; C->OnRep_Look(); C->ForceNetUpdate(); } }
+void AShopController::ServerLook_Implementation(FLook L) { if (AShopCharacter* C = Cast<AShopCharacter>(GetPawn())) { if (C->Seat && C->Seat->Artist) return; L.Clean(); C->Look = L; C->OnRep_Look(); C->ForceNetUpdate(); } }
 void AShopController::ServerStand_Implementation() { GM(this)->Stand(Cast<AShopCharacter>(GetPawn())); }
 void AShopController::ServerStyle_Implementation(uint8 Sl, uint8 I) { GM(this)->Style(this, Sl, I); }
 void AShopController::ServerRename_Implementation(const FString& N) { GM(this)->NameShop(N); }
@@ -142,7 +145,7 @@ void AShopController::ServerTownBuy_Implementation(int32 I) { GM(this)->TownBuy(
 void AShopController::ServerPack_Implementation(int32 I) { GM(this)->Pack(this, Cast<AShopCharacter>(GetPawn()), I); }
 void AShopController::ServerUnload_Implementation(AScooter* K) { GM(this)->Unload(Cast<AShopCharacter>(GetPawn()), K); }
 void AShopController::ServerMix_Implementation(int32 R, int32 N) { GM(this)->Mix(this, R, N); }
-void AShopController::ServerMark_Implementation(AStation* St, uint8 W, uint8 I, uint8 Sp) { GM(this)->Mark(this, Cast<AShopCharacter>(GetPawn()), St, W, I, Sp); }
+void AShopController::ServerMark_Implementation(AStation* St, int32 W, uint8 I, uint8 Sp) { GM(this)->Mark(this, Cast<AShopCharacter>(GetPawn()), St, W, I, Sp); }
 void AShopController::ClientPick_Implementation(AStation* St) { if (!St || !St->Guest) return; CloseUI(); SAssignNew(Picker, SDesignPicker).PC(this).Station(St); Show(Picker.ToSharedRef(), 10); UIMode(true); }
 void AShopController::OpenComputer(int32 Tab) { CloseUI(); SAssignNew(Computer, SShopComputer).PC(this).Tab(Tab); Show(Computer.ToSharedRef(), 10); UIMode(true); }
 void AShopController::TogglePause()
@@ -192,12 +195,17 @@ void AShopController::ServerLearn_Implementation(FName S) { GM(this)->Learn(this
 void AShopController::ServerDismiss_Implementation(FName R) { GM(this)->Dismiss(R); }
 void AShopController::ServerPrice_Implementation(int32 P, int32 D) { GM(this)->Price(P, D); }
 void AShopController::ServerNextDay_Implementation() { GM(this)->NextDay(); }
-void AShopController::ServerFinish_Implementation(AStation* St, float Q, bool bCancel) { GM(this)->Finish(Cast<AShopCharacter>(GetPawn()), St, Q, bCancel); }
-void AShopController::ClientStart_Implementation(AStation* St, EService Sv, uint8 D, uint8 Ink)
+void AShopController::ServerFinish_Implementation(AStation* St, float Q, bool bCancel, const TArray<uint32>& L) { GM(this)->Finish(Cast<AShopCharacter>(GetPawn()), St, Q, bCancel, L); }
+void AShopController::Hide(bool b) { if (AShopCharacter* C = Cast<AShopCharacter>(GetPawn())) C->GetMesh()->SetVisibility(!b, true); }
+void AShopController::ClientStart_Implementation(AStation* St, EService Sv, int32 D, uint8 Ink, uint8 Spot)
 {
-	CloseUI(); Job = St; SAssignNew(Mini, SMiniGame).PC(this).Service(Sv).Design(D).Ink(Shop::InkColor(Ink)); Show(Mini.ToSharedRef(), 10); UIMode(true);
+	CloseUI(); Job = St; USkeletalMeshComponent* On = nullptr; FLook L;
+	if (St && St->Client) { On = St->Client->Body; WorkOn = St->Client->Dress; L = St->Client->Shown(); } else if (St && St->Guest) { On = St->Guest->GetMesh(); WorkOn = St->Guest->Body; L = St->Guest->Look; }
+	if (On) { Work = GetWorld()->SpawnActor<AInkStage>(FVector::ZeroVector, FRotator::ZeroRotator); if (Work && Work->Open(On, L, Sv, Spot)) { Hide(true); SetViewTarget(Work); } else if (Work) { Work->Destroy(); Work = nullptr; } }
+	if (!Work) { UE_LOG(LogTemp, Error, TEXT("No body to work on")); WorkOn = nullptr; ServerFinish(Job, 0, true, {}); Job = nullptr; return; }
+	SAssignNew(Mini, SMiniGame).PC(this).Service(Sv).Design(D).InkI(Ink).Spot(Spot).Look(L); Show(Mini.ToSharedRef(), 10); UIMode(true);
 }
-void AShopController::FinishMiniGame(float Q, bool bCancel) { LastQuality = Q; CloseUI(); ServerFinish(Job, Q, bCancel); Job = nullptr; }
+void AShopController::FinishMiniGame(float Q, bool bCancel, const TArray<uint32>& L) { LastQuality = Q; if (!bCancel) WorkOn = nullptr;	/* the picture stays until the real mark arrives */ CloseUI(); ServerFinish(Job, Q, bCancel, L); Job = nullptr; }
 void AShopController::ClientNote_Implementation(uint8 Msg, int32 N)
 {
 	static const FTx M[] = {
@@ -225,7 +233,8 @@ void AShopController::ClientNote_Implementation(uint8 Msg, int32 N)
 		{TEXT("Your hands are full"),TEXT("دستت پره")},
 		{TEXT("New online order"),TEXT("سفارش آنلاین جدید")},
 		{TEXT("Packed! Post it at the mailbox outside"),TEXT("بسته آماده‌ست! بندازش توی صندوق پست بیرون")},
-		{TEXT("Parcel posted: +{0}$"),TEXT("بسته پست شد: {0} دلار")} };
+		{TEXT("Parcel posted: +{0}$"),TEXT("بسته پست شد: {0} دلار")},
+		{TEXT("{0} new tattoo designs unlocked: see the laptop"),TEXT("{0} طرح تتوی جدید باز شد: از لپ‌تاپ ببین")} };
 	if (Msg >= UE_ARRAY_COUNT(M)) return;
 	Notes.Add({Shop::T(M[Msg]).Replace(TEXT("{0}"), *FString::FromInt(N)), FPlatformTime::Seconds()}); if (Notes.Num() > 4) Notes.RemoveAt(0);
 }

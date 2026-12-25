@@ -47,7 +47,9 @@ def new(cls,factory,path):
     d,n=path.rsplit('/',1); return AT.create_asset(n,d,cls,factory)
 class G:
     """Small wrapper for building material graphs."""
-    def __init__(s,path): s.m=new(ue.Material,ue.MaterialFactoryNew(),path); s.y=0
+    def __init__(s,path,keep=False):   # keep: rebuild the graph inside the existing material, so everything made from it stays connected
+        old=load(path) if keep else None; s.m=old or new(ue.Material,ue.MaterialFactoryNew(),path); s.y=0
+        if old: ML.delete_all_material_expressions(old)
     def e(s,c,**k):
         x=ML.create_material_expression(s.m,getattr(ue,'MaterialExpression'+c),-900,s.y); s.y+=160
         for a,v in k.items(): x.set_editor_property(a,v)
@@ -63,6 +65,29 @@ class G:
     def done(s,**k):
         for a,v in k.items(): s.m.set_editor_property(a,v)
         ML.recompile_material(s.m); return s.m
+def hidden_master(): g=G('/Game/Materials/M_Hidden',True); g.out(g.e('Constant',r=0),'',MP.MP_OPACITY_MASK); return g.done(blend_mode=ue.BlendMode.BLEND_MASKED,opacity_mask_clip_value=.5)   # for parts nobody should see for a while
+TATTOOS=9   # places on the body, as many as Look::TattooSpots
+TATTOO_CODE="""float3 C[9]={C0,C1,C2,C3,C4,C5,C6,C7,C8}; float3 M[9]={M0,M1,M2,M3,M4,M5,M6,M7,M8}; float4 O=float4(0,0,0,0); int N=(int)(Grid.z+.5);
+for(int i=0;i<N && i<9;i++){ float2 d=UV-C[i].xy; float2 p=float2(C[i].z*d.x+M[i].x*d.y, M[i].y*d.x+M[i].z*d.y);
+ if(max(abs(p.x),abs(p.y))<1.09){ float2 g=float2(i%(int)(Grid.x+.5), i/(int)(Grid.x+.5)); float2 s=.5/1.1/Grid.xy;
+  float2 gx=float2(C[i].z*GX.x+M[i].x*GX.y, M[i].y*GX.x+M[i].z*GX.y)*s, gy=float2(C[i].z*GY.x+M[i].x*GY.y, M[i].y*GY.x+M[i].z*GY.y)*s;
+  float4 t=Tex.SampleGrad(TexSampler,(g+(p/1.1+1)*.5)/Grid.xy,gx,gy); O=lerp(O,float4(t.rgb,1),t.a); } }
+return O;"""
+def ins(n): i=ue.CustomInput(); i.set_editor_property('input_name',n); return i
+def person_master(nm,masked,keep=False):
+    ST=ue.MaterialSamplerType; T=lambda n:load('/Game/Textures/'+n); g=G('/Game/Materials/M_'+nm,keep); d=g.tex('D',load('/Game/Characters/Textures/T_Person0_Body_D'),ST.SAMPLERTYPE_COLOR); grey=g.e('Desaturation'); g.link(d,'RGB',grey,''); g.link(g.num('Unit',1),'',grey,'Fraction')
+    rel=g.op('Divide',grey,'',g.num('AvgLum',1),''); t=g.op('Multiply',rel,'',g.vec('Tint',(1,1,1)),''); l=g.e('LinearInterpolate'); g.link(d,'RGB',l,'A'); g.link(t,'',l,'B'); g.link(g.num('UseTint',0),'',l,'Alpha')
+    if not masked:   # tattoos: the game paints a square for each one and tells where on the skin it belongs
+        uv=g.e('TextureCoordinate'); dx=g.e('DDX'); dy=g.e('DDY'); g.link(uv,'',dx,''); g.link(uv,'',dy,''); c=g.e('Custom',code=TATTOO_CODE,output_type=ue.CustomMaterialOutputType.CMOT_FLOAT4,description='Tattoos')
+        src=[('Tex',g.e('TextureObjectParameter',parameter_name='Tattoo',texture=ue.load_asset('/Engine/EngineResources/Black'),sampler_type=ST.SAMPLERTYPE_COLOR)),('UV',uv),('GX',dx),('GY',dy),('Grid',g.vec('TatGrid',(1,1,0)))]+[(k+str(i),g.vec('Tat%s%d'%(k,i),(0,0,0))) for k in 'CM' for i in range(TATTOOS)]
+        c.set_editor_property('inputs',[ins(n) for n,_ in src]); [g.link(x,'',c,n) for n,x in src]
+        rgb=g.e('ComponentMask',r=True,g=True,b=True,a=False); g.link(c,'',rgb,''); al=g.e('ComponentMask',r=False,g=False,b=False,a=True); g.link(c,'',al,''); l2=g.e('LinearInterpolate'); g.link(l,'',l2,'A'); g.link(rgb,'',l2,'B'); g.link(al,'',l2,'Alpha'); l=l2
+        sp=g.e('LinearInterpolate',const_a=.5,const_b=.12); g.link(al,'',sp,'Alpha'); g.out(sp,'',MP.MP_SPECULAR)   # ink sits in the skin and does not shine
+    g.out(l,'',MP.MP_BASE_COLOR); g.out(g.num('Roughness',.6),'',MP.MP_ROUGHNESS); k=dict(used_with_skeletal_mesh=True)
+    if masked: g.out(d,'A',MP.MP_OPACITY_MASK); k.update(blend_mode=ue.BlendMode.BLEND_MASKED,two_sided=True,opacity_mask_clip_value=.35)
+    else:
+        nn=g.tex('N',T('T_Leather_NDX'),ST.SAMPLERTYPE_NORMAL); fl=g.e('Constant3Vector',constant=ue.LinearColor(0,0,1,1)); q=g.e('LinearInterpolate'); g.link(fl,'',q,'A'); g.link(nn,'RGB',q,'B'); g.link(g.num('UseN',0),'',q,'Alpha'); g.out(q,'',MP.MP_NORMAL)
+    return g.done(**k)
 def hair_master():
     ST=ue.MaterialSamplerType; g=G('/Game/Materials/M_Hair'); d=g.tex('D',load(W+'/Textures/T_Strands_D'),ST.SAMPLERTYPE_COLOR); rel=g.op('Divide',d,'R',g.num('AvgLum',.2),''); t=g.op('Multiply',rel,'',g.vec('Tint',(.05,.022,.01)),''); g.num('UseTint',1)
     g.out(t,'',MP.MP_BASE_COLOR); g.out(g.num('Roughness',.42),'',MP.MP_ROUGHNESS); g.out(g.num('Specular',.35),'',MP.MP_SPECULAR); g.out(g.num('Scatter',.55),'',MP.MP_METALLIC); g.out(g.e('Constant3Vector',constant=ue.LinearColor(0,1,0,1)),'',MP.MP_NORMAL)   # strands run along V
@@ -81,19 +106,8 @@ def masters():
     g.out(g.op('Multiply',c,'',g.num('Glow',0),''),'',MP.MP_EMISSIVE_COLOR); out['Simple']=g.done(used_with_instanced_static_meshes=True)
     g=G('/Game/Materials/M_Glass'); g.out(g.vec('Color',(.8,.95,1)),'',MP.MP_BASE_COLOR); g.out(g.num('Opacity',.06),'',MP.MP_OPACITY); g.out(g.num('Roughness',.03),'',MP.MP_ROUGHNESS); g.out(g.num('Specular',.6),'',MP.MP_SPECULAR)
     out['Glass']=g.done(blend_mode=ue.BlendMode.BLEND_TRANSLUCENT,translucency_lighting_mode=ue.TranslucencyLightingMode.TLM_SURFACE,two_sided=True)
-    for nm,masked in (('Person',False),('PersonAlpha',True)):
-        g=G('/Game/Materials/M_'+nm); d=g.tex('D',load('/Game/Characters/Textures/T_Person0_Body_D'),ST.SAMPLERTYPE_COLOR); grey=g.e('Desaturation'); g.link(d,'RGB',grey,''); g.link(g.num('Unit',1),'',grey,'Fraction')
-        rel=g.op('Divide',grey,'',g.num('AvgLum',1),''); t=g.op('Multiply',rel,'',g.vec('Tint',(1,1,1)),''); l=g.e('LinearInterpolate'); g.link(d,'RGB',l,'A'); g.link(t,'',l,'B'); g.link(g.num('UseTint',0),'',l,'Alpha')
-        if not masked:   # tattoos: painted by the game into a texture where black means bare skin
-            tt=g.tex('Tattoo',ue.load_asset('/Engine/EngineResources/Black'),ST.SAMPLERTYPE_COLOR); m1=g.op('Max',tt,'R',tt,'G'); m2=g.op('Max',m1,'',tt,'B'); m3=g.op('Multiply',m2,'',g.e('Constant',r=40),''); m4=g.e('Saturate'); g.link(m3,'',m4,''); m5=g.op('Multiply',m4,'',g.num('UseTattoo',0),''); m6=g.op('Multiply',m5,'',g.e('Constant',r=.93),'')
-            l2=g.e('LinearInterpolate'); g.link(l,'',l2,'A'); g.link(tt,'RGB',l2,'B'); g.link(m6,'',l2,'Alpha'); l=l2
-        g.out(l,'',MP.MP_BASE_COLOR); g.out(g.num('Roughness',.6),'',MP.MP_ROUGHNESS)
-        k=dict(used_with_skeletal_mesh=True)
-        if masked: g.out(d,'A',MP.MP_OPACITY_MASK); k.update(blend_mode=ue.BlendMode.BLEND_MASKED,two_sided=True,opacity_mask_clip_value=.35)
-        else:
-            nn=g.tex('N',T('T_Leather_NDX'),ST.SAMPLERTYPE_NORMAL); fl=g.e('Constant3Vector',constant=ue.LinearColor(0,0,1,1)); q=g.e('LinearInterpolate'); g.link(fl,'',q,'A'); g.link(nn,'RGB',q,'B'); g.link(g.num('UseN',0),'',q,'Alpha'); g.out(q,'',MP.MP_NORMAL)
-        out[nm]=g.done(**k)
-    out['Hair']=hair_master()
+    out['Person']=person_master('Person',False); out['PersonAlpha']=person_master('PersonAlpha',True)
+    hidden_master(); out['Hair']=hair_master()
     g=G('/Game/Materials/M_Sky'); cube=load('/Game/Textures/HDRI_Street')
     if cube:
         s=g.e('TextureSampleParameterCube',parameter_name='Sky',texture=cube,sampler_type=ST.SAMPLERTYPE_LINEAR_COLOR); v=g.e('CameraVectorWS'); neg=g.op('Multiply',v,'',g.e('Constant',r=-1),''); g.link(neg,'',s,'UVs'); g.out(g.op('Multiply',s,'RGB',g.num('Bright',.5),''),'',MP.MP_EMISSIVE_COLOR)
@@ -250,6 +264,8 @@ def music():
         if p.rsplit('/',1)[1].split('.')[0] not in names: EL.delete_asset(p.split('.')[0])
     run(ts)
     for t in ts: a=load('/Game/Music/'+t.destination_name); a.set_editor_property('virtualization_mode',ue.VirtualizationMode.PLAY_WHEN_SILENT); a.set_editor_property('looping',False)
+if os.environ.get('SETUP_SKIN'):   # only the skin material, in place
+    m=person_master('Person',False,True); EL.save_loaded_asset(m,False); EL.save_loaded_asset(hidden_master(),False); ue.log('SETUP skin done'); raise SystemExit(0)
 music()
 for g in 'FM': shutil.copy(os.path.join(WR,f'wardrobe_{g}.json'),os.path.join(PRJ,'Content','Data'))
 if os.environ.get('SETUP_QUICK'):   # keep the finished materials, import only what is new, rebuild the maps

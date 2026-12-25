@@ -19,8 +19,8 @@ private:
 	class AShopProp* Prop(const TCHAR* Tag) const; class ACustomer* Cust = nullptr; bool Face(AActor* A, float Dist = 125);
 	int32 I0 = 0, I1 = 0;
 	// a person at the minigames: real mouse events, one hand speed, some shake
-	void Mini(EService Sv, int32 Design, float Speed, float Shake, const FString& Name, float Min, float Max); float Hand(float Dt);
-	int32 Line = 0; float Along = 0, Speed = 1, Shake = 0, Sec = 0; bool bRest = false;
+	void Mini(EService Sv, int32 Design, int32 Spot, float Speed, float Shake, const FString& Name, float Min, float Max, float Assist = .6f); void Patient(bool bFemale, EService Sv, int32 Outfit = -1); float Hand(float Dt);
+	class AStation* Bed = nullptr; int32 Line = 0; float Along = 0, Speed = 1, Shake = 0, Sec = 0; bool bRest = false;
 };
 
 /** Started with -ShopNetTest on a host and on a friend who joins it: the two of them work in one shop. */

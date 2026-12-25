@@ -1,0 +1,1479 @@
+riposte ضدحمله شمشیر
+flame شعله
+spider-alt عنکبوت سیاه
+spider-face صورت عنکبوت
+axolotl آکسولوتل
+badger گورکن
+barn-owl جغد انبار
+birch-trees درخت‌های توس
+boar گراز
+canadian-goose غاز کانادایی
+capybara کاپیبارا
+cloaked-figure-on-horseback سوار شنل‌پوش
+clock-tower برج ساعت
+deer-head سر گوزن
+deer گوزن
+dodo دودو
+fox روباه
+frog-mouth-helm کلاهخود دهان‌قورباغه‌ای
+goblin گابلین
+grand-piano پیانو
+heraldic-sun خورشید سلطنتی
+heron حواصیل
+hyena-head سر کفتار
+hedgehog جوجه‌تیغی
+mole موش کور
+ophanim اوفانیم
+orrery مدل منظومه
+pangolin پنگولین
+porcupine تشی
+astrolabe اسطرلاب
+gyroscope ژیروسکوپ
+sauropod-skeleton اسکلت دایناسور
+archaeopteryx-fossil فسیل پرنده باستانی
+sloth تنبل درختی
+schrodingers-cat-alive گربه شرودینگر
+schrodingers-cat-dead روح گربه شرودینگر
+tarot-00-the-fool تاروت ابله
+tarot-01-the-magician تاروت جادوگر
+tarot-02-the-high-priestess تاروت راهبه
+tarot-03-the-empress تاروت ملکه
+tarot-04-the-emperor تاروت امپراتور
+tarot-05-the-hierophant تاروت پیر دانا
+tarot-06-the-lovers تاروت عاشقان
+tarot-07-the-chariot تاروت ارابه
+tarot-08-strength تاروت قدرت
+tarot-09-the-hermit تاروت زاهد
+tarot-10-wheel-of-fortune تاروت چرخ بخت
+tarot-11-justice تاروت عدالت
+tarot-12-the-hanged-man تاروت مرد آویخته
+tarot-13-death تاروت مرگ
+tarot-14-temperance تاروت اعتدال
+tarot-15-the-devil تاروت شیطان
+tarot-16-the-tower تاروت برج
+tarot-17-the-star تاروت ستاره
+tarot-18-the-moon تاروت ماه
+tarot-19-the-sun تاروت خورشید
+tarot-20-judgement تاروت داوری
+tarot-21-the-world تاروت جهان
+venus-flytrap گیاه حشره‌خوار
+warlord-helmet کلاهخود سردار
+willow-tree بید مجنون
+windchimes آویز بادی
+holy-oak بلوط مقدس
+polar-bear خرس قطبی
+swordman شمشیرزن
+torc طوق سلتی
+tree-face صورت درختی
+witch-face صورت جادوگر
+flying-trout ماهی پرنده
+dread وحشت
+ninja-head سر نینجا
+ninja-heroic-stance نینجا
+hooded-assassin قاتل نقاب‌دار
+north-star-shuriken شوریکن ستاره شمال
+sharp-shuriken شوریکن تیز
+star-shuriken شوریکن ستاره‌ای
+whirlpool-shuriken شوریکن گرداب
+three-pointed-shuriken شوریکن سه‌پر
+skull-sabertooth جمجمه ببر دندان‌خنجری
+chameleon-glyph آفتاب‌پرست
+cauldron پاتیل جادوگر
+air-balloon بالن
+air-man مرد باد
+agave آگاو
+akhet آخت مصری
+alien-bug حشره فضایی
+amphora کوزه یونانی
+ancient-columns ستون‌های باستانی
+ancient-ruins ویرانه‌های باستانی
+ancient-sword شمشیر باستانی
+angry-eyes چشم‌های خشمگین
+ant مورچه
+ants مورچه‌ها
+anubis آنوبیس
+apple-core ته سیب
+aquarius برج دلو
+archer کماندار
+aries برج حمل
+armadillo آرمادیلو
+astronaut-helmet کلاه فضانورد
+atlas اطلس
+atom-core اتم
+axe-in-log تبر در کنده
+axe-sword تبر و شمشیر
+aztec-calendar-sun خورشید آزتک
+balloon-dog سگ بادکنکی
+bamboo بامبو
+bamboo-fountain فواره بامبو
+bandana باندانا
+banjo بانجو
+baobab درخت بائوباب
+barbarian بربر
+basset-hound-head سر سگ باست
+bastet باستت
+bat-mask نقاب خفاش
+bat خفاش
+bear-head سر خرس
+beaver سگ آبی
+beehive کندو
+bird-cage قفس پرنده
+bird-scepter عصای پرنده
+bison گاومیش
+black-bridge پل سیاه
+black-knight-helm کلاه شوالیه سیاه
+black-sea دریای سیاه
+blacksmith آهنگر
+boat-horizon قایق در افق
+bolt-spell-cast طلسم صاعقه
+bone-knife چاقوی استخوانی
+bone-mace گرز استخوانی
+bonsai-tree درخت بونسای
+boomerang بومرنگ
+bow-tie-ribbon پاپیون روبانی
+bow-tie پاپیون
+bowen-knot گره بوئن
+brain-tentacle مغز اختاپوسی
+brasero آتشدان
+brass-knuckles پنجه بوکس
+broken-axe تبر شکسته
+broken-pottery سفال شکسته
+broken-wall دیوار شکسته
+buffalo-head سر بوفالو
+butterfly-flower پروانه و گل
+butterfly-knife چاقوی پروانه‌ای
+cactus-pot گلدان کاکتوس
+cactus کاکتوس
+caduceus عصای هرمس
+caesar سزار
+calavera جمجمه مکزیکی
+camargue-cross صلیب کامارگ
+camel-head سر شتر
+camel شتر
+cancer برج سرطان
+candles شمع‌ها
+captain-hat-profile ناخدا
+capricorn برج جدی
+caravan کاروان
+caravel کشتی بادبانی کاراول
+carnival-mask ماسک کارناوال
+carnivorous-plant گیاه گوشت‌خوار
+carousel چرخ‌وفلک
+cassowary-head سر کاسواری
+castle-ruins خرابه قلعه
+castle قلعه
+cavalry سواره‌نظام
+centaur-heart قلب سانتور
+centaur سانتور
+centurion-helmet کلاهخود سنتوریون
+ceremonial-mask نقاب آیینی
+chakram چاکرام
+charging-bull گاو خشمگین
+cherish عزیز داشتن
+cherry گیلاس
+chestnut-leaf برگ شاه‌بلوط
+chili-pepper فلفل قرمز
+cigale سیرسیرک
+cigar سیگار برگ
+circle-forest جنگل گرد
+circling-fish ماهی‌های چرخان
+claws چنگال
+cleopatra کلئوپاترا
+closed-barbute کلاهخود بسته
+clown دلقک
+clownfish دلقک‌ماهی
+coa-de-jima کوآ د جیما
+cobra کبری
+coliseum کولوسئوم
+compact-disc سی‌دی
+coral مرجان
+corset کرست
+cosmic-egg تخم کیهانی
+cotton-flower گل پنبه
+crescent-staff عصای هلالی
+cricket جیرجیرک
+crook-flail عصا و شلاق فرعون
+cross-shield سپر صلیب
+crow-nest لانه کلاغ
+crucifix صلیب
+crystal-earrings گوشواره کریستال
+crystal-shrine معبد کریستال
+cuauhtli عقاب آزتک
+cuckoo-clock ساعت کوکو
+cyber-eye چشم سایبری
+cyborg-face صورت سایبورگ
+dagger-rose خنجر و رز
+dandelion-flower قاصدک
+dart دارت
+dead-head سر مرده
+delicate-perfume عطر ظریف
+desert-camp اردوی کویر
+desert کویر
+devil-mask نقاب شیطان
+diamond-hilt قبضه الماس
+diamond-ring انگشتر الماس
+diamond-trophy جام الماس
+dimetrodon دیمترودون
+diplodocus دیپلودوکوس
+discobolus دیسک‌انداز
+diving-helmet کلاه غواصی قدیمی
+djinn جن
+dolmen دلمن
+dolphin دلفین
+double-fish دو ماهی
+double-necklace گردنبند دوتایی
+dragon-orb گوی اژدها
+dragon-shield سپر اژدها
+drakkar-dragon اژدهای وایکینگ
+drakkar کشتی وایکینگ
+dream-catcher دریم‌کچر
+drop-earrings گوشواره قطره‌ای
+drum طبل
+duck-palm نخل
+duck اردک
+dungeon-gate دروازه سیاه‌چال
+dwarf-face صورت دورف
+eagle-head سر عقاب
+earrings گوشواره
+eating-pelican پلیکان
+eel مارماهی
+egyptian-bird پرنده مصری
+egyptian-profile نیم‌رخ مصری
+egyptian-pyramids اهرام مصر
+egyptian-sphinx ابوالهول
+egyptian-urns ظرف‌های مصری
+eight-ball توپ هشت
+elephant-head سر فیل
+elephant فیل
+elf-ear گوش الف
+elysium-shade روح الیسیوم
+emerald-necklace گردنبند زمرد
+ermine قاقم
+eternal-love عشق ابدی
+evil-love عشق شیطانی
+evil-tower برج شیطانی
+executioner-hood نقاب جلاد
+extra-vision دید فراتر
+eye-of-horus چشم هوروس
+eyelashes مژه
+eyepatch چشم‌بند دزد دریایی
+f-clef کلید فا
+fairy-wings بال پری
+fairy پری
+falcon-moon شاهین و ماه
+falling-star ستاره دنباله‌دار
+feather-necklace گردنبند پر
+feline گربه‌سان
+fern سرخس
+figurehead مجسمه دماغه کشتی
+finch سهره
+fire-flower گل آتش
+fire-gem نگین آتش
+fire-iris زنبق آتش
+fire-shrine معبد آتش
+fire-spell-cast طلسم آتش
+fish-monster هیولای ماهی
+fishing-boat قایق ماهیگیری
+flail گرز زنجیری
+flamingo فلامینگو
+flanged-mace گرز پره‌دار
+flatfish سفره‌ماهی کوچک
+flax گل کتان
+fleur-de-lys زنبق سلطنتی
+floating-ghost روح شناور
+floating-tentacles بازوهای شناور
+flower-emblem نشان گل
+flower-hat کلاه گل‌دار
+flower-star گل ستاره‌ای
+flute فلوت
+fly مگس
+flying-beetle سوسک پرنده
+flying-fox خفاش میوه‌خوار
+forest-camp اردوی جنگل
+forest-entrance ورودی جنگل
+forest جنگل
+fox-tail دم روباه
+frog-prince شاهزاده قورباغه
+frozen-body تن یخ‌زده
+frozen-ring حلقه یخ‌زده
+fruit-tree درخت میوه
+fuji کوه فوجی
+g-clef کلید سل
+galaxy کهکشان
+galea کلاهخود رومی
+galley کشتی پارویی
+gargoyle گارگویل
+gauls-helm کلاهخود گل‌ها
+gauntlet دستکش زرهی
+gemini برج جوزا
+giant-squid ماهی مرکب غول‌پیکر
+giant غول
+ginkgo-leaf برگ جینکو
+glaive گلیو
+globe-ring حلقه کروی
+glowing-artifact عتیقه درخشان
+goblin-head سر گابلین
+golem-head سر گولم
+goose غاز
+gorilla گوریل
+grass-mushroom قارچ وحشی
+grave-flowers گل‌های مزار
+graveyard قبرستان
+great-pyramid هرم بزرگ
+greek-sphinx ابوالهول یونانی
+greek-temple معبد یونانی
+griffin-shield سپر گریفین
+griffin-symbol نشان گریفین
+guitar-bass-head سر گیتار باس
+guitar-head سر گیتار
+hades-symbol نماد هادس
+half-dead نیمه‌مرده
+harp چنگ
+hatchet تبر دستی
+headband-knot سربند گره‌خورده
+heart-beats ضربان قلب
+heart-earrings گوشواره قلب
+heart-key قلب و کلید
+heart-necklace گردنبند قلب
+heart-shield سپر قلب
+heart-wings قلب بال‌دار
+heaven-gate دروازه بهشت
+hell-crosses صلیب‌های دوزخ
+heptagram هفت‌پر
+herbs-bundle دسته گیاه
+high-heel کفش پاشنه‌بلند
+high-tide مد دریا
+hills تپه‌ها
+holy-water آب مقدس
+hook-swords شمشیرهای قلاب‌دار
+hook قلاب
+hops رازک
+horned-reptile خزنده شاخ‌دار
+horse-head سر اسب
+horus هوروس
+hummingbird مرغ مگس‌خوار
+hunter-eyes چشم‌های شکارچی
+ibis لک‌لک مصری
+icarus ایکاروس
+ice-golem گولم یخی
+ice-iris زنبق یخی
+ice-spell-cast طلسم یخ
+iceberg کوه یخ
+imperial-crown تاج امپراتوری
+indian-palace قصر هندی
+inferno-bomb بمب دوزخ
+inspiration الهام
+intricate-necklace گردنبند پرکار
+invisible-face صورت نامرئی
+ionic-column ستون ایونی
+island جزیره
+ivory-tusks عاج
+jasmine یاس
+jason-mask ماسک هاکی
+jawless-cyclop جمجمه سایکلاپ
+jester-hat کلاه دلقک دربار
+jewel-crown تاج جواهر
+jungle جنگل انبوه
+jupiter مشتری
+kangaroo کانگورو
+katana کاتانا
+kenku-head سر کلاغ‌مرد
+king-ju-mask نقاب شاه جو
+kite بادبادک
+kiwi-bird پرنده کیوی
+koala کوالا
+kraken-tentacle بازوی کراکن
+labrador-head سر لابرادور
+ladybug کفشدوزک
+large-paint-brush قلم‌موی بزرگ
+lasso کمند
+laurels-trophy جام و برگ بو
+leo برج اسد
+libra برج میزان
+light-helm کلاهخود سبک
+lightning-flame صاعقه و شعله
+lily-pads برگ نیلوفر آبی
+lipstick رژ لب
+locked-heart قلب قفل‌شده
+lorgnette عینک دسته‌دار
+love-letter نامه عاشقانه
+love-mystery راز عشق
+lovers عاشق‌ها
+low-tide جزر دریا
+luchador کشتی‌گیر نقاب‌دار
+lunar-wand عصای ماه
+lynx-head سر سیاه‌گوش
+magic-axe تبر جادویی
+magic-hat کلاه جادو
+magic-potion معجون جادو
+magic-trident نیزه سه‌شاخه جادو
+manta-ray سفره‌ماهی
+maracas ماراکاس
+matryoshka-dolls عروسک روسی
+mayan-pyramid هرم مایا
+menhir سنگ ایستاده
+mermaid پری دریایی
+metal-golem-head سر گولم فلزی
+mighty-horn شاخ نیرومند
+millenium-key کلید هزاره
+mimic-chest صندوق هیولا
+mineral-pearls مرواریدهای سنگی
+moai مجسمه موآی
+monk-face صورت راهب
+monstera-leaf برگ مانسترا
+moon-bats ماه و خفاش‌ها
+moon-orbit مدار ماه
+mountain-cave غار کوهستان
+mouse موش
+mummy-head سر مومیایی
+mushrooms-cluster خوشه قارچ
+mushrooms قارچ‌ها
+musical-notes نت‌های موسیقی
+musical-score پارتیتور
+mustache سبیل
+neck-bite گاز خون‌آشام
+nefertiti نفرتیتی
+nest-birds لانه پرنده
+nested-hearts قلب‌های تودرتو
+nested-hexagons شش‌ضلعی‌های تودرتو
+night-sleep خواب شبانه
+nunchaku نانچیکو
+oak-leaf برگ بلوط
+oasis واحه
+obelisk ابلیسک
+observatory رصدخانه
+ocarina اوکارینا
+ogre غول اوگر
+old-lantern فانوس قدیمی
+olive زیتون
+oni اونی
+ophiuchus برج مارافسای
+opposite-hearts قلب‌های روبه‌رو
+orange-slice برش پرتقال
+orc-head سر اورک
+ostrich شترمرغ
+overlord-helm کلاهخود ارباب
+oyster-pearl صدف و مروارید
+oyster صدف
+pagoda پاگودا
+paint-brush قلم‌مو
+painted-pottery سفال نقاشی‌شده
+palette پالت نقاشی
+palm-tree درخت نخل
+pan-flute نی‌انبان پان
+panda پاندا
+parasaurolophus پاراسورولوفوس
+peace-dove کبوتر صلح
+peach هلو
+pear گلابی
+pearl-earring گوشواره مروارید
+pearl-necklace گردنبند مروارید
+pendant-key گردنبند کلید
+penguin پنگوئن
+pharoah فرعون
+piano-keys کلاویه‌های پیانو
+pick-of-destiny پیک گیتار
+pin سنجاق
+pineapple آناناس
+piranha پیرانا
+pirate-captain ناخدای دزدان دریایی
+pirate-flag پرچم دزدان دریایی
+pirate-hat کلاه دزد دریایی
+pirate-hook قلاب دزد دریایی
+pirate-skull جمجمه دزد دریایی
+pirate-grave گور دزد دریایی
+pisces برج حوت
+pitchfork چنگک
+plague-doctor-profile دکتر طاعون
+plant-roots ریشه‌ها
+plesiosaurus پلسیوسور
+polar-star ستاره قطبی
+pope-crown تاج پاپ
+porcelain-vase گلدان چینی
+porcupinefish ماهی بادکنکی
+portrait پرتره
+power-ring حلقه قدرت
+prayer-beads تسبیح
+praying-mantis آخوندک
+primitive-necklace گردنبند بدوی
+primitive-torch مشعل بدوی
+prism منشور
+pterodactylus پتروداکتیل
+pumpkin کدوتنبل
+purple-tentacle بازوی بنفش
+pyre تل آتش
+quiver تیردان
+rabbit-head سر خرگوش
+rabbit خرگوش
+raccoon-head سر راکون
+ram-profile نیم‌رخ قوچ
+raspberry تمشک
+rat موش صحرایی
+rattlesnake مار زنگی
+razor تیغ سلمانی
+reptile-tail دم خزنده
+resting-vampire خواب خون‌آشام
+rhinoceros-horn شاخ کرگدن
+ribbon-shield سپر روبان‌دار
+ring حلقه
+ringed-tentacle بازوی حلقه‌ای
+robber-mask نقاب دزد
+robin-hood-hat کلاه رابین‌هود
+rock-golem گولم سنگی
+rod-of-asclepius عصای آسکلپیوس
+rooster خروس
+rope-coil طناب
+round-star ستاره گرد
+rub-el-hizb ستاره هشت‌پر
+rusty-sword شمشیر زنگ‌زده
+saber-toothed-cat-head ببر دندان‌خنجری
+sagittarius برج قوس
+sai سای
+sail بادبان
+sailboat قایق بادبانی
+saint-basil-cathedral کلیسای سنت باسیل
+samurai-helmet کلاهخود سامورایی
+sand-castle قلعه شنی
+sand-snake مار شنی
+sasquatch پاگنده
+sauropod-head سر دایناسور
+school-of-fish دسته ماهی
+scorpio برج عقرب
+sea-star ستاره دریایی
+sea-turtle لاک‌پشت دریایی
+sea-urchin توتیای دریایی
+seagull مرغ دریایی
+seahorse اسب دریایی
+secret-book کتاب راز
+seedling جوانه
+seven-pointed-star ستاره هفت‌پر
+sextant سکستانت
+shaking-hands دست دادن
+shambling-zombie زامبی
+shamrock شبدر سه‌برگ
+shark-bite گاز کوسه
+shark-fin باله کوسه
+sharp-axe تبر تیز
+sharp-halberd تبرزین تیز
+shattered-heart قلب خردشده
+sherlock-holmes شرلوک هولمز
+shinto-shrine-mirror آینه معبد شینتو
+shinto-shrine دروازه ژاپنی
+ship-bow دماغه کشتی
+ship-wheel سکان کشتی
+ship-wreck کشتی شکسته
+shrimp میگو
+sickle داس
+silenced خاموش
+sinking-ship کشتی در حال غرق
+sitting-dog سگ نشسته
+skeletal-hand دست اسکلت
+skull-staff عصای جمجمه
+sliced-mushroom برش قارچ
+slipknot گره دار
+smoking-volcano آتشفشان
+snake-egg تخم مار
+snake-spiral مار حلقه‌زده
+snake-tongue زبان مار
+solar-system منظومه شمسی
+solid-leaf برگ
+sombrero سومبررو
+soul-vessel ظرف روح
+soul روح
+sparkles درخشش
+spartan-helmet کلاهخود اسپارتی
+spear-feather نیزه و پر
+spell-book کتاب طلسم
+sperm-whale نهنگ عنبر
+spider-eye چشم عنکبوت
+spider-mask نقاب عنکبوت
+spiked-dragon-head سر اژدهای خاردار
+spiked-shield سپر خاردار
+spiky-wing بال تیز
+spiral-hilt قبضه مارپیچ
+squirrel سنجاب
+stalactites قندیل‌های غار
+star-altar محراب ستاره
+star-formation آرایش ستاره‌ها
+star-gate دروازه ستاره
+star-key کلید ستاره
+star-medal مدال ستاره
+stegosaurus-scales استگوسور
+stone-bridge پل سنگی
+strawberry توت‌فرنگی
+striped-sun خورشید راه‌راه
+stump-regrowth رویش دوباره
+summits قله‌ها
+sun-cloud خورشید و ابر
+sun-priest کاهن خورشید
+sun-spear نیزه خورشید
+sunflower آفتابگردان
+sunglasses عینک آفتابی
+sunrise طلوع
+sunset غروب
+swallow پرستو
+swallower بلعنده
+swamp-bat خفاش مرداب
+swamp مرداب
+sword-altar محراب شمشیر
+sword-brandish شمشیر برافراشته
+swords-power قدرت شمشیرها
+t-rex-skull جمجمه تی‌رکس
+tadpole بچه‌قورباغه
+tapir تاپیر
+taurus برج ثور
+templar-shield سپر شوالیه معبد
+temple-gate دروازه معبد
+thor-hammer چکش ثور
+throne-king پادشاه بر تخت
+tiara نیم‌تاج
+tiger-head سر ببر
+tiger ببر
+time-synchronization هماهنگی زمان
+tipi چادر سرخ‌پوستی
+tomahawk تبر سرخ‌پوستی
+tongue زبان
+torch مشعل
+tortoise لاک‌پشت خشکی
+totem توتم
+toucan توکان
+tree-beehive کندوی درختی
+tree-growth رشد درخت
+tree-roots ریشه درخت
+tree-swing تاب درختی
+tribal-gear ابزار قبیله
+tribal-pendant آویز قبیله
+tribal-shield سپر قبیله
+trident-shield سپر سه‌شاخه
+trinacria تریناکریا
+triquetra گره تثلیث سلتی
+trireme کشتی یونانی
+troglodyte غارنشین
+trojan-horse اسب تروا
+tropical-fish ماهی گرمسیری
+trumpet ترومپت
+tusks-flag پرچم عاج
+two-handed-sword شمشیر دودست
+ufo بشقاب پرنده
+underground-cave غار زیرزمینی
+ursa-major دب اکبر
+vampire-dracula دراکولا
+velociraptor-tracks ردپای رپتور
+velociraptor ولوسیرپتور
+vibrating-shield سپر لرزان
+viking-church کلیسای وایکینگ
+viking-head سر وایکینگ
+viking-helmet کلاهخود وایکینگ
+vines پیچک
+virgo برج سنبله
+vitruvian-man مرد ویتروویوسی
+walrus-head سر گراز دریایی
+war-axe تبر جنگ
+war-bonnet کلاه پر سرخ‌پوستی
+warhammer چکش جنگ
+warlock-eye چشم ساحر
+warlock-hood نقاب ساحر
+watchtower برج دیدبانی
+waterfall آبشار
+wave-surfer موج‌سوار
+western-hat کلاه کابویی
+whale-tail دم نهنگ
+windmill آسیاب بادی
+winged-scepter عصای بال‌دار
+wisdom خرد
+wizard-face صورت جادوگر پیر
+wolverine-claws پنجه ولورین
+wood-canoe کانو
+worms کرم‌ها
+yin-yang یین و یانگ
+zigzag-hieroglyph هیروگلیف زیگزاگ
+nautilus-shell صدف ناتیلوس
+ninja-star ستاره نینجا
+forward-sun خورشید روبه‌جلو
+dwarf-helmet کلاهخود دورف
+dwarf-king شاه دورف
+elf-helmet کلاهخود الف
+dragon-head سر اژدها
+ace آس
+acid-blob لکه اسید
+alien-skull جمجمه فضایی
+alien-stare نگاه فضایی
+all-for-one همه برای یکی
+anatomy آناتومی
+anchor لنگر کشتی
+andromeda-chain زنجیر آندرومدا
+angel-outfit جامه فرشته
+angel-wings بال فرشته
+angler-fish ماهی قلاب‌دار
+angular-spider عنکبوت زاویه‌دار
+animal-skull جمجمه حیوان
+ankh آنخ
+anvil سندان
+anvil-impact ضربه سندان
+apple-maggot سیب کرم‌خورده
+arcing-bolt قوس صاعقه
+armadillo-tail دم آرمادیلو
+arson آتش‌افروزی
+at-sea در دریا
+atomic-slashes برش‌های اتمی
+aura هاله
+awareness آگاهی
+axe-in-stump تبر در تنه
+axe-swing ضربه تبر
+ball-heart قلب توپی
+barbed-coil سیم خاردار پیچان
+barbed-spear نیزه خاردار
+barbed-star ستاره خاردار
+barbed-sun خورشید خاردار
+barbed-wire سیم خاردار
+barbute کلاهخود باربوت
+bat-blade تیغه خفاش
+bat-wing بال خفاش
+battered-axe تبر کهنه
+battle-axe تبر نبرد
+battle-gear تجهیزات نبرد
+batwing-emblem نشان بال خفاش
+beams-aura هاله پرتو
+beard ریش
+beast-eye چشم جانور
+bee زنبور
+beetle-shell لاک سوسک
+bell-shield سپر زنگوله
+bestial-fangs دندان نیش
+beveled-star ستاره تراش‌خورده
+big-wave موج بزرگ
+bird-claw پنجه پرنده
+bird-limb پای پرنده
+bird-mask نقاب پرنده
+black-flag پرچم سیاه
+blackcurrant انگور فرنگی
+blade-bite گاز تیغه
+bleeding-eye چشم خون‌بار
+bleeding-heart قلب خونین
+bloody-sword شمشیر خونین
+boar-tusks دندان گراز
+bolt-eye چشم صاعقه
+bolt-shield سپر صاعقه
+bone-gnawer استخوان‌خور
+boomerang-sun خورشید بومرنگی
+bouncing-sword شمشیر جهنده
+bowl-spiral کاسه مارپیچ
+bowman تیرانداز
+brain مغز
+brain-stem ساقه مغز
+brass-eye چشم برنجی
+broken-bone استخوان شکسته
+broken-heart قلب شکسته
+broken-heart-zone قلمرو دل‌شکسته
+broken-ribbon روبان پاره
+broken-shield سپر شکسته
+broken-skull جمجمه شکسته
+broken-tablet لوح شکسته
+bubbles حباب‌ها
+bubbling-flask معجون جوشان
+bud غنچه
+bulb لامپ
+bull-horns شاخ گاو
+bull گاو نر
+burning-book کتاب سوزان
+burning-embers اخگر
+burning-eye چشم سوزان
+burning-meteor شهاب سوزان
+burning-passion شور سوزان
+burning-tree درخت سوزان
+butterfly-warning پروانه هشدار
+caldera دهانه آتشفشان
+campfire آتش اردو
+candle-flame شعله شمع
+candle-light نور شمع
+candle-skull شمع روی جمجمه
+candlebright شمع روشن
+cannon توپ جنگی
+carillon ناقوس‌ها
+carnivore-mouth دهان درنده
+carrion لاشه
+cat گربه
+centipede هزارپا
+chained-heart قلب در زنجیر
+chalice-drops جام و قطره‌ها
+charm طلسم خوش‌شانسی
+checkered-diamond لوزی شطرنجی
+chewed-heart قلب گازخورده
+chewed-skull جمجمه گازخورده
+circle-cage قفس گرد
+circle-claws پنجه‌های گرد
+circle-sparks جرقه‌های گرد
+claw-slashes جای پنجه
+cloak-dagger شنل و خنجر
+clockwork چرخ‌دنده ساعت
+cloud-ring حلقه ابر
+clout ضربه مشت
+clover شبدر چهاربرگ
+cobweb تار عنکبوت
+coffin تابوت
+cog چرخ‌دنده
+coiling-curl پیچش
+cold-heart قلب یخی
+comet-spark جرقه دنباله‌دار
+compass قطب‌نما
+concentric-crescents هلال‌های هم‌مرکز
+condor-emblem نشان کرکس
+condylura-skull جمجمه موش کور
+cowled نقاب‌پوش
+crab خرچنگ
+crab-claw چنگال خرچنگ
+cracked-alien-skull جمجمه فضایی ترک‌خورده
+cracked-disc دیسک ترک‌خورده
+cracked-helm کلاهخود ترک‌خورده
+cracked-mask نقاب ترک‌خورده
+cracked-saber شمشیر ترک‌خورده
+cracked-shield سپر ترک‌خورده
+crags صخره‌ها
+crescent-blade تیغه هلالی
+crested-helmet کلاهخود تاج‌دار
+croc-jaws آرواره تمساح
+croc-sword شمشیر تمساح
+cross-flare درخشش صلیبی
+crossed-axes تبرهای ضربدری
+crossed-bones استخوان‌های ضربدری
+crossed-chains زنجیرهای ضربدری
+crossed-claws پنجه‌های ضربدری
+crossed-sabres قداره‌های ضربدری
+crossed-swords شمشیرهای ضربدری
+crow-dive شیرجه کلاغ
+crown-of-thorns تاج خار
+crown تاج
+crowned-heart قلب تاج‌دار
+crowned-skull جمجمه تاج‌دار
+crystal-ball گوی بلورین
+crystal-cluster خوشه بلور
+crystal-eye چشم بلوری
+crystal-growth رویش بلور
+crystal-shine درخشش بلور
+crystal-wand عصای بلور
+cultist فرقه‌گرا
+curled-leaf برگ پیچیده
+curled-tentacle بازوی پیچیده
+curling-vines پیچک‌های پیچان
+curly-mask نقاب فرفری
+curly-wing بال فرفری
+cursed-star ستاره نفرین‌شده
+curvy-knife خنجر خمیده
+cut-diamond الماس تراش‌خورده
+cut-palm کف دست بریده
+cyclops سایکلاپ
+daemon-skull جمجمه دیو
+daggers خنجرها
+daisy گل مینا
+dead-eye چشم مرده
+dead-wood چوب خشک
+death-note نت مرگ
+death-zone قلمرو مرگ
+deathcab کالسکه مرگ
+desert-skull جمجمه کویر
+despair ناامیدی
+dew شبنم
+diablo-skull جمجمه ابلیس
+diamond-hard الماس سخت
+diamonds-smile لبخند الماسی
+dinosaur-bones استخوان دایناسور
+dinosaur-egg تخم دایناسور
+dinosaur-rex تی‌رکس
+direwolf گرگ بزرگ
+divergence واگرایی
+divided-spiral مارپیچ دوپاره
+diving-dagger خنجر شیرجه
+dorsal-scales فلس‌های پشت
+double-dragon دو اژدها
+double-face-mask نقاب دورو
+double-quaver نت دولاچنگ
+dove کبوتر
+dragon-balls گوی‌های اژدها
+dragon-breath نفس اژدها
+dragon-spiral اژدهای مارپیچ
+dragonfly سنجاقک
+drama-masks نقاب‌های نمایش
+dread-skull جمجمه وحشت
+drink-me مرا بنوش
+dripping-blade تیغه چکان
+dripping-honey عسل چکان
+dripping-knife چاقوی چکان
+dripping-star ستاره چکان
+dripping-stone سنگ چکان
+dripping-sword شمشیر چکان
+drop قطره
+droplets قطره‌ها
+drowning غرق شدن
+duality-mask نقاب دوگانگی
+duality دوگانگی
+eagle-emblem نشان عقاب
+earth-crack ترک زمین
+earwig گوش‌خیزک
+echo-ripples موج پژواک
+edged-shield سپر لبه‌دار
+elderberry آقطی
+electrical-crescent هلال برقی
+emerald زمرد
+empty-hourglass ساعت شنی خالی
+energy-sword شمشیر انرژی
+engagement-ring حلقه نامزدی
+enlightenment روشن‌بینی
+ent-mouth دهان درخت
+entangled-typhoon طوفان درهم
+eruption فوران
+evil-bat خفاش شیطانی
+evil-book کتاب شیطانی
+evil-bud غنچه شیطانی
+evil-comet دنباله‌دار شیطانی
+evil-hand دست شیطانی
+evil-moon ماه شیطانی
+evil-tree درخت شیطانی
+expanded-rays پرتوهای گسترده
+eye-shield سپر چشم
+eyeball کره چشم
+fairy-wand عصای پری
+falling-eye چشم افتان
+falling-leaf برگ پاییزی
+fanged-skull جمجمه نیش‌دار
+fangs-circle حلقه دندان
+feather پر
+feathered-wing بال پردار
+fedora کلاه شاپو
+fire-ace آس آتشین
+fire-bowl کاسه آتش
+fire-breath نفس آتشین
+fire-ring حلقه آتش
+fire-shield سپر آتش
+fire-silhouette مرد آتشین
+fire-tail دم آتشین
+fire-wave موج آتش
+fireball گوی آتش
+fish-corpse ماهی مرده
+fishbone استخوان ماهی
+fishhook-fork چنگال قلابی
+fishing-hook قلاب ماهیگیری
+fishing-net تور ماهیگیری
+fist مشت
+flame-claws پنجه آتشین
+flame-spin چرخش شعله
+flamed-leaf برگ آتشین
+flaming-claw چنگال شعله‌ور
+flaming-trident سه‌شاخه شعله‌ور
+flat-paw-print رد پنجه
+flat-star ستاره تخت
+floating-crystal بلور شناور
+flower-pot گلدان گل
+flower-twirl گل چرخان
+flowers گل‌ها
+fluffy-cloud ابر پفکی
+fluffy-flame شعله پفکی
+fluffy-swirl چرخش پفکی
+fluffy-trefoil سه‌برگ پفکی
+fluffy-wing بال پفکی
+flying-dagger خنجر پرنده
+flying-flag پرچم در باد
+focused-lightning صاعقه متمرکز
+food-chain زنجیره غذا
+fossil فسیل
+fountain-pen خودنویس
+fountain فواره
+fox-head سر روباه
+fragmented-meteor شهاب تکه‌تکه
+fragmented-sword شمشیر تکه‌تکه
+fragrance رایحه
+frankenstein-creature هیولای فرانکنشتاین
+freedom-dove کبوتر آزادی
+frog قورباغه
+frostfire آتش یخی
+frozen-orb گوی یخی
+galleon کشتی گالیون
+gas-mask ماسک گاز
+gaze نگاه خیره
+gears چرخ‌دنده‌ها
+gecko مارمولک خانگی
+gem-chain زنجیر نگین
+gem-necklace گردنبند نگین
+gem-pendant آویز نگین
+gems نگین‌ها
+ghost-ally روح همراه
+ghost روح سرگردان
+glass-heart قلب شیشه‌ای
+gluttonous-smile لبخند حریص
+gold-scarab سوسک طلایی
+gold-shell صدف طلایی
+goo-skull جمجمه لزج
+gooey-daemon دیو لزج
+gooey-eyed-sun خورشید چشم‌دار
+gothic-cross صلیب گوتیک
+grapes انگور
+grasping-claws چنگال‌های گیرنده
+grim-reaper فرشته مرگ
+guillotine گیوتین
+guitar گیتار
+halberd-shuriken شوریکن تبرزین
+halberd تبرزین
+half-heart نیمه قلب
+half-tornado نیمه گردباد
+hammer-drop ضربه چکش
+hand دست
+handcuffs دستبند پلیس
+hanging-spider عنکبوت آویزان
+happy-skull جمجمه خندان
+harpoon-trident نیزه سه‌شاخه
+harpy هارپی
+haunting تسخیر
+hawk-emblem نشان شاهین
+heart-drop قطره قلب
+heart-inside قلب درون
+heart-tower برج قلب
+heat-haze موج گرما
+hidden پنهان
+hollow-cat گربه توخالی
+holy-grail جام مقدس
+holy-symbol نماد مقدس
+honeycomb شان عسل
+hood شنل کلاه‌دار
+horned-helm کلاهخود شاخ‌دار
+horned-skull جمجمه شاخ‌دار
+hound سگ شکاری
+hourglass ساعت شنی
+hunting-horn شیپور شکار
+hydra هیدرا
+hydra-shot هجوم هیدرا
+ice-bolt تیر یخ
+ice-shield سپر یخ
+icebergs کوه‌های یخ
+icicles-aura هاله قندیل
+ifrit عفریت
+imp-laugh خنده جنی
+imp جن کوچک
+implosion فروپاشی
+incense عود
+ink-swirl چرخش جوهر
+inner-self خود درون
+insect-jaws آرواره حشره
+interlaced-tentacles بازوهای درهم
+interleaved-claws پنجه‌های درهم
+interstellar-path راه میان‌ستاره‌ای
+iron-mask نقاب آهنین
+jawbone استخوان فک
+jeweled-chalice جام جواهرنشان
+juggler شعبده‌باز
+justice-star ستاره عدالت
+kaleidoscope-pearls مرواریدهای رنگین
+key کلید
+king پادشاه
+knife-thrust ضربه چاقو
+lamprey-mouth دهان لامپری
+lantern-flame شعله فانوس
+lantern فانوس
+laurel-crown تاج برگ بو
+laurels برگ بو
+law-star ستاره قانون
+leaf-skeleton اسکلت برگ
+leaf-swirl چرخش برگ
+leaky-skull جمجمه چکان
+life-in-the-balance زندگی در تعادل
+life-tap جان‌ستان
+light-thorny-triskelion سه‌پای خاردار
+lightning-arc کمان صاعقه
+lightning-bow کمان آذرخش
+lightning-branches شاخه‌های صاعقه
+lightning-mask نقاب صاعقه
+lightning-saber شمشیر صاعقه
+lightning-shield سپر آذرخش
+lightning-storm طوفان صاعقه
+lightning-tree درخت صاعقه
+lightning-trio سه صاعقه
+linden-leaf برگ نمدار
+linked-rings حلقه‌های پیوسته
+lion شیر
+lips لب
+lit-candelabra شمعدان روشن
+lizard-tongue زبان مارمولک
+lizardman مرد مارمولکی
+long-antennae-bug حشره شاخک‌بلند
+lotus-flower گل نیلوفر
+lotus نیلوفر آبی
+love-howl زوزه عشق
+love-song آواز عشق
+lyre چنگ یونانی
+mace-head سر گرز
+magic-gate دروازه جادو
+magic-lamp چراغ جادو
+magic-palm کف دست جادویی
+magic-portal پورتال جادو
+magic-shield سپر جادو
+magic-swirl چرخش جادو
+mailed-fist مشت زره‌پوش
+manacles غل و زنجیر
+masked-spider عنکبوت نقاب‌دار
+medal-skull مدال جمجمه
+medal مدال
+meditation مدیتیشن
+metal-scales فلس فلزی
+meteor-impact برخورد شهاب
+midnight-claw پنجه نیمه‌شب
+mineral-heart قلب سنگی
+minotaur مینوتور
+mirror-mirror آینه آینه
+moebius-star ستاره موبیوس
+moebius-trefoil سه‌برگ موبیوس
+moebius-triangle مثلث موبیوس
+monkey میمون
+monster-grasp چنگ هیولا
+moon-claws پنجه ماه
+moon هلال ماه
+morbid-humour طنز سیاه
+mountains کوه‌ها
+mountaintop قله کوه
+mushroom-gills زیر قارچ
+mushroom قارچ
+music-spell طلسم موسیقی
+needle-jaws آرواره سوزنی
+night-sky آسمان شب
+ninja-mask نقاب نینجا
+oak درخت بلوط
+octogonal-eye چشم هشت‌ضلعی
+octoman مرد اختاپوسی
+octopus اختاپوس
+omega امگا
+one-eyed یک‌چشم
+open-book کتاب باز
+opening-shell صدف باز
+orbital مدار
+orbital-rays پرتوهای مداری
+ouroboros اوروبوروس
+over-infinity فراتر از بی‌نهایت
+owl جغد
+padlock قفل
+parachute چتر نجات
+paranoia پارانویا
+parrot-head سر طوطی
+paw-front پنجه جلو
+paw-heart پنجه و قلب
+paw-print جای پنجه حیوان
+paw پنجه
+peaks قله‌های تیز
+pentagram-rose رز پنج‌پر
+perpendicular-rings حلقه‌های عمود
+piece-skull تکه جمجمه
+pierced-body تن تیرخورده
+pierced-heart قلب تیرخورده
+piercing-sword شمشیر نافذ
+pig-face صورت خوک
+pincers گازانبرک
+pine-tree درخت کاج
+pointy-hat کلاه نوک‌تیز
+pointy-sword شمشیر نوک‌تیز
+portal پورتال
+portculis دروازه آهنی
+potion-ball گوی معجون
+pouring-chalice جام ریزان
+prayer دعا
+pretty-fangs نیش‌های زیبا
+psychic-waves موج ذهن
+pumpkin-lantern فانوس کدو
+pumpkin-mask نقاب کدو
+puppet عروسک خیمه‌شب‌بازی
+queen-crown تاج ملکه
+quill-ink پر و جوهر
+quill قلم پر
+radial-balance تعادل شعاعی
+rainbow-star ستاره رنگین‌کمان
+raining باران
+ram قوچ
+raven کلاغ سیاه
+razor-blade تیغ
+reaper-scythe داس مرگ
+relic-blade تیغه عتیقه
+ribbon روبان
+ribcage قفسه سینه
+ringing-bell ناقوس
+robe ردا
+rogue یاغی
+rosa-shield سپر رز
+rose رز خاردار
+royal-love عشق شاهانه
+saber-slash ضربه قداره
+saber-tooth دندان خنجری
+sacrificial-dagger خنجر قربانی
+sad-crab خرچنگ غمگین
+salamander سمندر
+sands-of-time شن‌های زمان
+saphir یاقوت کبود
+scale-mail زره فلسی
+scales ترازو
+scallop صدف شانه‌ای
+scarab-beetle سوسک مقدس
+scarecrow مترسک
+scorpion-tail دم عقرب
+scorpion عقرب
+screaming جیغ
+scroll-unfurled طومار باز
+scythe داس بلند
+sea-dragon اژدهای دریا
+sea-serpent مار دریایی
+seated-mouse موش نشسته
+self-love عشق به خود
+semi-closed-eye چشم نیمه‌باز
+sensuousness بوسه
+serrated-slash برش دندانه‌دار
+sewed-shell صدف دوخته
+shadow-follower سایه
+shadow-grasp چنگ سایه
+shard-sword شمشیر شیشه‌ای
+shark-jaws آرواره کوسه
+sharp-crown تاج تیز
+sharp-lips لب‌های تیز
+sharp-smile لبخند تیز
+sharped-teeth-skull جمجمه دندان‌تیز
+shatter خرد شدن
+shattered-glass شیشه شکسته
+shattered-sword شمشیر شکسته
+shining-claw پنجه درخشان
+shining-heart قلب درخشان
+shining-sword شمشیر درخشان
+shiny-iris زنبق درخشان
+shiny-omega امگای درخشان
+shuriken-aperture شوریکن چرخان
+shuriken شوریکن
+shut-rose رز بسته
+silence سکوت
+sing آواز
+six-eyes شش چشم
+skeleton-inside اسکلت درون
+skeleton-key شاه‌کلید
+skull-bolt جمجمه و صاعقه
+skull-crack جمجمه ترک‌دار
+skull-crossed-bones جمجمه و استخوان
+skull-mask نقاب جمجمه
+skull-ring انگشتر جمجمه
+skull-shield سپر جمجمه
+skull-slices جمجمه برش‌خورده
+sly مکار
+small-fire آتش کوچک
+smitten دل‌باخته
+snake-bite نیش مار
+snake-totem توتم مار
+snake مار پیچان
+snowflake-1 دانه برف
+snowflake-2 دانه برف بلوری
+snowman آدم‌برفی
+spade-skull جمجمه پیک
+spade پیک
+spark-spirit روح جرقه
+sparkling-sabre قداره درخشان
+spartan اسپارتی
+spears نیزه‌ها
+spectacles عینک
+spectre شبح
+spiked-collar قلاده میخی
+spiked-halo هاله خاردار
+spiked-mace گرز میخ‌دار
+spiked-shell صدف خاردار
+spiked-tail دم خاردار
+spiked-tentacle بازوی خاردار
+spinal-coil ستون فقرات پیچان
+spinning-blades تیغه‌های چرخان
+spinning-ribbons روبان‌های چرخان
+spinning-sword شمشیر چرخان
+spiral-bloom شکوفه مارپیچ
+spiral-shell صدف مارپیچ
+spiral-tentacle بازوی مارپیچ
+spiral-thrust ضربه مارپیچ
+splash پاشش
+split-cross صلیب دوپاره
+spoted-flower گل خال‌دار
+spotted-mushroom قارچ خال‌دار
+sprout جوانه نو
+spyglass دوربین دریایی
+squid-head سر ماهی مرکب
+squid ماهی مرکب
+stag-head سر گوزن شاخ‌دار
+stalagtite استالاگتیت
+star-cycle چرخه ستاره
+star-prominences زبانه‌های ستاره
+star-pupil مردمک ستاره‌ای
+star-skull جمجمه ستاره‌ای
+star-swirl چرخش ستاره
+steelwing-emblem نشان بال فولادی
+stiletto دشنه
+stitched-wound زخم دوخته
+stomp-tornado گردباد کوبنده
+stone-axe تبر سنگی
+stone-spear نیزه سنگی
+stone-sphere گوی سنگی
+stone-tablet لوح سنگی
+stone-throne تخت سنگی
+stone-tower برج سنگی
+stoned-skull جمجمه سنگی
+striking-diamonds الماس‌های کوبنده
+striped-sword شمشیر راه‌راه
+suckered-tentacle بازوی مکنده‌دار
+sun-radiations تابش خورشید
+sun خورشید
+sunbeams پرتو خورشید
+sundial ساعت آفتابی
+sunken-eye چشم گودرفته
+surprised-skull جمجمه متعجب
+surrounded-eye چشم محصور
+surrounded-shield سپر محصور
+swan-breeze نسیم قو
+swan قو
+swirl-ring حلقه چرخان
+swirl-string رشته چرخان
+sword-array ردیف شمشیر
+sword-break شکستن شمشیر
+sword-clash برخورد شمشیرها
+sword-hilt قبضه شمشیر
+sword-in-stone شمشیر در سنگ
+sword-slice برش شمشیر
+sword-smithing شمشیرسازی
+sword-spade پیک و شمشیر
+sword-spin چرخش شمشیر
+sword-tie شمشیر گره‌خورده
+swords-emblem نشان شمشیرها
+tattered-banner پرچم پاره
+techno-heart قلب ماشینی
+templar-eye چشم معبد
+templar-heart قلب معبد
+temptation وسوسه
+tension-snowflake برف تیز
+tentacle-heart قلب اختاپوسی
+tentacle-strike ضربه بازو
+tentacles-skull جمجمه اختاپوسی
+tentacurl بازوی فر
+terror وحشت مطلق
+third-eye چشم سوم
+thor-fist مشت ثور
+thorny-tentacle بازوی تیغ‌دار
+thorny-vine پیچک خاردار
+three-keys سه کلید
+three-leaves سه برگ
+thrown-daggers خنجرهای پرتابی
+thunder-blade تیغه رعد
+thunder-skull جمجمه رعد
+thunderball گوی رعد
+tick کنه
+tied-scroll طومار بسته
+time-trap تله زمان
+toad-teeth دندان وزغ
+tombstone سنگ قبر
+tooth دندان
+top-hat کلاه سیلندر
+tornado گردباد
+totem-head سر توتم
+totem-mask نقاب توتم
+tower-fall سقوط برج
+trap-mask نقاب تله
+tree-branch شاخه درخت
+trefoil-lily زنبق سه‌برگ
+trefoil-shuriken شوریکن سه‌برگ
+tribal-mask نقاب قبیله
+trident نیزه پوزئیدون
+trilobite تریلوبیت
+triorb سه گوی
+triple-beak سه منقار
+triple-claws سه پنجه
+triple-lock سه قفل
+triple-needle سه سوزن
+triple-scratches سه خراش
+triple-shells سه صدف
+triple-skulls سه جمجمه
+triple-yin سه یین
+triton-head سر تریتون
+turtle-shell لاک لاک‌پشت
+turtle لاک‌پشت
+twin-shell صدف دوقلو
+twirl-center مرکز چرخش
+twirly-flower گل پیچان
+twister گردباد پیچان
+two-feathers دو پر
+two-shadows دو سایه
+umbrella چتر
+unlit-candelabra شمعدان خاموش
+unlocking گشودن قفل
+vanilla-flower گل وانیل
+vine-flower گل پیچک
+vine-leaf برگ مو
+viola ویولا
+visored-helm کلاهخود نقاب‌دار
+volcano آتشفشان خروشان
+voodoo-doll عروسک وودو
+vortex گرداب
+vulture لاشخور
+wasp-sting نیش زنبور
+water-splash پاشش آب
+wave-crest تاج موج
+wave-strike کوبش موج
+waves موج‌ها
+wax-seal مهر موم
+web-spit پرتاب تار
+werewolf گرگینه
+wheat گندم
+whirlwind گردباد تند
+white-tower برج سفید
+wildfires آتش جنگل
+wind-hole حفره باد
+windy-stripes نوارهای باد
+wing-cloak شنل بال‌دار
+winged-emblem نشان بال‌دار
+winged-leg پای بال‌دار
+winged-shield سپر بال‌دار
+winged-sword شمشیر بال‌دار
+witch-flight پرواز جادوگر
+wizard-staff عصای جادوگر
+wolf-head سر گرگ
+wolf-howl زوزه گرگ
+world جهان
+worm-mouth دهان کرم
+worried-eyes چشم‌های نگران
+wrapped-heart قلب پیچیده
+wrapping-star ستاره پیچیده
+wyvern وایورن
+zebra-shield سپر گورخری
+zeus-sword شمشیر زئوس
+zigzag-cage قفس زیگزاگ
+zigzag-leaf برگ زیگزاگ
+necklace گردنبند
+cloak شنل
+elven-castle قلعه الف‌ها
+poppy شقایق
+clover-spiked شبدر خاردار
+death-skull جمجمه مرگ
+evil-wings بال شیطانی
+fireflake برف آتشین
+flake برف‌دانه
+lava گدازه
+water-drop قطره آب
+amethyst آمتیست
+big-diamond-ring انگشتر الماس بزرگ
+breaking-chain زنجیر پاره
+burning-skull جمجمه سوزان
+evil-eyes چشم‌های شیطانی
+fangs نیش‌ها
+gladius شمشیر گلادیوس
+goat بز
+hasty-grave گور
+hearts دل
+long-legged-spider عنکبوت پابلند
+mounted-knight شوالیه سوار
+pegasus پگاسوس
+pentacle پنتاکل
+pocket-watch ساعت جیبی
+raise-skeleton برخاستن اسکلت
+raise-zombie برخاستن زامبی
+sea-creature موجود دریایی
+siren سیرن
+skeleton اسکلت کامل
+spades خال پیک
+swirled-shell صدف پیچان
+topaz توپاز
+troll ترول
+zeppelin زپلین
+bear-face صورت خرس
+potion-of-madness معجون جنون
+infinity بی‌نهایت
+salmon ماهی آزاد
+violin ویولن

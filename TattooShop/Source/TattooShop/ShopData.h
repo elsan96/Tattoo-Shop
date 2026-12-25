@@ -56,8 +56,15 @@ namespace Shop
 	/** Blender metres (Y forward, right-handed) to Unreal centimetres. */
 	inline FVector Pos(float X, float Y, float Z = 0) { return FVector(X * 100, -Y * 100, Z * 100); }
 
-	struct FDesign { FString Name; TArray<TArray<FVector2f>> Strokes; };
+	/** One ready tattoo. Harder ones come with a higher level and pay more. */
+	struct FDesign { FString Name, Fa; int32 Level = 1, Pay = 100; float Length = 0; TArray<TArray<FVector2f>> Strokes; };
 	const TArray<FDesign>& Designs();
+	FString DesignName(int32 I);
+	/** 1 easy .. 5 master work */
+	int32 Stars(int32 I);
+	/** How many designs a shop of exactly this level gets. */
+	int32 NewDesigns(int32 Level);
+	constexpr int32 DesignLevels = 30;
 	/** Walkable route between two points, following the shop's fixed aisles. */
 	TArray<FVector> Route(const FVector& From, const FVector& To);
 	FVector QueueSpot(int32 I);

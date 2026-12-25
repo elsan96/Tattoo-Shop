@@ -1,6 +1,6 @@
 # Tattoo Shop
 
-A tattoo shop simulator for Windows, in the style of Supermarket Simulator: start with one chair and a few hundred dollars, tattoo, pierce and remove tattoos by hand, sell punk accessories and aftercare, hire people, decorate the shop and buy supplies in the open neighbourhood. One to four players. Persian and English.
+A tattoo shop simulator for Windows, in the style of Supermarket Simulator: start with one chair and a few hundred dollars, tattoo, pierce and remove tattoos by hand right on the customer's body (more than 1500 designs that unlock level by level), sell punk accessories and aftercare, hire people, decorate the shop and buy supplies in the open neighbourhood. One to four players. Persian and English.
 
 ![The shop](Pictures/10_full_hall.png)
 

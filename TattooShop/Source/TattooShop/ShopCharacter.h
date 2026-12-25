@@ -53,7 +53,7 @@ public:
 	UFUNCTION(Server, Reliable) void ServerDismiss(FName Duty);
 	UFUNCTION(Server, Reliable) void ServerPrice(int32 Product, int32 Delta);
 	UFUNCTION(Server, Reliable) void ServerNextDay();
-	UFUNCTION(Server, Reliable) void ServerFinish(AStation* Station, float Quality, bool bCancelled);
+	UFUNCTION(Server, Reliable) void ServerFinish(AStation* Station, float Quality, bool bCancelled, const TArray<uint32>& Lines);
 	UFUNCTION(Server, Reliable) void ServerLook(FLook L);
 	UFUNCTION(Server, Reliable) void ServerStand();
 	UFUNCTION(Server, Reliable) void ServerStyle(uint8 Slot, uint8 I);
@@ -62,8 +62,8 @@ public:
 	UFUNCTION(Server, Reliable) void ServerPack(int32 I);
 	UFUNCTION(Server, Reliable) void ServerUnload(class AScooter* K);
 	UFUNCTION(Server, Reliable) void ServerMix(int32 Recipe, int32 Times);
-	UFUNCTION(Server, Reliable) void ServerMark(AStation* Station, uint8 What, uint8 Ink, uint8 Spot);
-	UFUNCTION(Client, Reliable) void ClientStart(AStation* Station, EService Service, uint8 Design, uint8 Ink);
+	UFUNCTION(Server, Reliable) void ServerMark(AStation* Station, int32 What, uint8 Ink, uint8 Spot);
+	UFUNCTION(Client, Reliable) void ClientStart(AStation* Station, EService Service, int32 Design, uint8 Ink, uint8 Spot);
 	/** Opens the choice of design, ink and place for a friend on the chair. */
 	UFUNCTION(Client, Reliable) void ClientPick(AStation* Station);
 	/** Marks belong to the player, so their own computer remembers them. */
@@ -71,11 +71,15 @@ public:
 	/** Message id plus a number, so each player reads it in their own language. */
 	UFUNCTION(Client, Reliable) void ClientNote(uint8 Msg, int32 N);
 
-	void OpenComputer(int32 Tab = 0); void OpenLook(); void CloseUI(); void FinishMiniGame(float Quality, bool bCancelled); void TogglePause();
+	void OpenComputer(int32 Tab = 0); void OpenLook(); void CloseUI(); void FinishMiniGame(float Quality, bool bCancelled, const TArray<uint32>& Lines = {}); void TogglePause();
 	FString PromptText; TArray<TPair<FString, double>> Notes;
 	UPROPERTY() TObjectPtr<AStation> Job;
 	float LastQuality = 0;
+	/** The close view of the skin while this player works; null otherwise. */
+	UPROPERTY() TObjectPtr<class AInkStage> Work;
+	UPROPERTY() TObjectPtr<UShopBody> WorkOn;
 private:
+	void Hide(bool b);		// the artist's own body is not in the way of the close view
 	friend class AShopTest; friend class AShopNetTest;
 	TSharedPtr<SShopHUD> HUD; TSharedPtr<SShopComputer> Computer; TSharedPtr<SMiniGame> Mini; TSharedPtr<SPauseMenu> Pause; TSharedPtr<SDesignPicker> Picker; TSharedPtr<SLookEditor> Editor;
 	UPROPERTY() TObjectPtr<ALookPreview> Stage;

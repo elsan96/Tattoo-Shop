@@ -20,12 +20,12 @@ public:
 	void Buy(AShopController* PC, FName Upgrade);
 	void Learn(AShopController* PC, FName Skill);
 	void Price(int32 Product, int32 Delta);
-	void Finish(AShopCharacter* C, AStation* St, float Quality, bool bCancelled);
+	void Finish(AShopCharacter* C, AStation* St, float Quality, bool bCancelled, const TArray<uint32>& Lines = {});
 	void NextDay();
 	void Dismiss(FName Duty);
 	void Mix(class AShopController* PC, int32 Recipe, int32 Times);
 	/** A player starts working on the player lying at this station. */
-	void Mark(AShopController* PC, AShopCharacter* C, AStation* St, uint8 What, uint8 Ink, uint8 Spot);
+	void Mark(AShopController* PC, AShopCharacter* C, AStation* St, int32 What, uint8 Ink, uint8 Spot);
 	void Stand(AShopCharacter* C);
 	void Style(AShopController* PC, int32 Slot, int32 I);
 	void NameShop(const FString& N);
@@ -48,13 +48,15 @@ private:
 	void Unpack(ADeliveryBox* B);
 	void Note(uint8 Msg, int32 N = 0);
 	void SpawnCustomer();
+	/** What this customer wants and where on the body. */
+	void Wish(ACustomer* C);
 	void Think(ACustomer* C, float Dt);
 	void Book(ACustomer* C);
 	bool Seat(ACustomer* C);
 	void CheckOut(ACustomer* C);
 	void Leave(ACustomer* C, bool bAngry);
 	void ToRegister(ACustomer* C);
-	void Complete(AStation* St, float Quality);
+	void Complete(AStation* St, float Quality, const TArray<uint32>& Lines = {});
 	bool TakeSupplies(EService Sv, int32 Ink = -1);
 	TMap<TWeakObjectPtr<AStation>, FBodyMark> Pending;
 	void Staff(float Dt);

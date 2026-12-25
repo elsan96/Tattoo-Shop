@@ -201,7 +201,7 @@ FTx BranchTitle(EBranch B)
 	static const FTx N[] = {{TEXT("Ink Master Studio"),TEXT("استودیوی استادان تتو")},{TEXT("Body-Mod Parlour"),TEXT("پارلر پیرسینگ")},{TEXT("Laser Removal Clinic"),TEXT("کلینیک تتو ریموور")},{TEXT("Punk Boutique"),TEXT("بوتیک پانک")},{TEXT("Five-Star Studio"),TEXT("استودیوی پنج‌ستاره")}};
 	return N[(int32)B];
 }
-int32 XPForLevel(int32 L) { return 60 + (L - 1) * 70 + (L - 1) * (L - 1) * 15; }
+int32 XPForLevel(int32 L) { return 60 + (L - 1) * 40 + (L - 1) * (L - 1) * 2; }		// thirty levels of designs should be within reach
 FString Money(int64 V) { return (V < 0 ? TEXT("-$") : TEXT("$")) + FText::AsNumber(FMath::Abs(V), nullptr, FInternationalization::Get().GetInvariantCulture()).ToString(); }
 
 const TArray<FDesign>& Designs()
@@ -209,26 +209,29 @@ const TArray<FDesign>& Designs()
 	static TArray<FDesign> D;
 	if (D.IsEmpty())
 	{
-		FString Raw; TSharedPtr<FJsonObject> Root;
-		if (FFileHelper::LoadFileToString(Raw, *(FPaths::ProjectContentDir() / TEXT("Data/designs.json"))) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Raw), Root) && Root)
-			for (const auto& KV : Root->Values)
-			{
-				FDesign& X = D.AddDefaulted_GetRef(); X.Name = FString(*KV.Key);
-				for (const auto& S : KV.Value->AsArray())
-				{
-					TArray<FVector2f>& Out = X.Strokes.AddDefaulted_GetRef();
-					for (const auto& P : S->AsArray()) Out.Add(FVector2f(P->AsArray()[0]->AsNumber(), -P->AsArray()[1]->AsNumber()));
-				}
-			}
-		if (D.IsEmpty())	// never leave the minigame without something to trace
+		TArray<FString> Rows; FFileHelper::LoadFileToStringArray(Rows, *(FPaths::ProjectContentDir() / TEXT("Data/tattoos.txt"))); D.Reserve(Rows.Num());
+		for (const FString& R : Rows)
 		{
-			UE_LOG(LogTemp, Error, TEXT("Content/Data/designs.json is missing or unreadable"));
-			FDesign& X = D.AddDefaulted_GetRef(); X.Name = TEXT("Circle"); TArray<FVector2f>& S = X.Strokes.AddDefaulted_GetRef();
+			TArray<FString> F; R.ParseIntoArray(F, TEXT("|"), false); if (F.Num() < 5) continue; FDesign& X = D.AddDefaulted_GetRef(); X.Name = F[0]; X.Fa = F[1]; X.Level = FMath::Clamp(FCString::Atoi(*F[2]), 1, DesignLevels); X.Pay = FCString::Atoi(*F[3]);
+			TArray<FVector2f>* S = &X.Strokes.AddDefaulted_GetRef(); const TCHAR* C = *F[4];		// x,y x,y;x,y ... in thousandths, y up
+			while (*C)
+			{
+				TCHAR* E; const int32 A = FCString::Strtoi(C, &E, 10); if (E == C || *E != TEXT(',')) break; C = E + 1; const int32 B = FCString::Strtoi(C, &E, 10); if (E == C) break; C = E; const FVector2f P(A / 1000.f, -B / 1000.f);
+				if (S->Num()) X.Length += (P - S->Last()).Size(); S->Add(P); if (*C == TEXT(';')) S = &X.Strokes.AddDefaulted_GetRef(); if (*C) ++C;
+			}
+		}
+		if (D.IsEmpty())	// never leave the needle without something to trace
+		{
+			UE_LOG(LogTemp, Error, TEXT("Content/Data/tattoos.txt is missing or unreadable"));
+			FDesign& X = D.AddDefaulted_GetRef(); X.Name = TEXT("Circle"); X.Fa = TEXT("دایره"); TArray<FVector2f>& S = X.Strokes.AddDefaulted_GetRef();
 			for (int32 i = 0; i <= 40; ++i) S.Add(FVector2f(FMath::Cos(i * PI / 20), FMath::Sin(i * PI / 20)) * .8f);
 		}
 	}
 	return D;
 }
+FString DesignName(int32 I) { const auto& D = Designs(); return D.IsValidIndex(I) ? (bPersian ? D[I].Fa : D[I].Name) : FString(); }
+int32 Stars(int32 I) { const auto& D = Designs(); const int32 P = D.IsValidIndex(I) ? D[I].Pay : 100; return P < 140 ? 1 : P < 185 ? 2 : P < 235 ? 3 : P < 300 ? 4 : 5; }
+int32 NewDesigns(int32 L) { static TArray<int32> N; if (N.IsEmpty()) { N.SetNumZeroed(DesignLevels + 1); for (const FDesign& D : Designs()) ++N[D.Level]; } return N.IsValidIndex(L) ? N[L] : 0; }
 
 FVector QueueSpot(int32 I) { return Pos(2.55f - I * .75f, -1.45f - (I % 2) * .12f); }
 FVector SofaSpot(int32 I) { return Pos(-4.15f, -1.4f + (I % 2 ? -.44f : .44f)); }

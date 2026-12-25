@@ -94,6 +94,10 @@ public:
 	bool TagUnlocked(const FString& Tag) const;
 	bool Unlocked(EService S) const;
 	int32 ServicePrice(EService S) const;
+	/** With the design and the ink of this customer. */
+	int32 JobPrice(EService S, int32 Design, int32 Ink) const;
+	/** A design that has to be found in the neighbourhood instead of earned with levels. */
+	static bool StreetArt(int32 I);
 	int32 ProductPrice(int32 I) const;
 	int32 OrderCost(int32 I) const;
 	bool CanSell(int32 I) const;
@@ -143,6 +147,8 @@ public:
 	UPROPERTY() bool bLanguageChosen = false;
 	UPROPERTY() float Sensitivity = 1.f;
 	UPROPERTY() float MusicVolume = .7f;
+	/** How much the needle is drawn to the stencil, 0..1. It never does all the work. */
+	UPROPERTY() float Assist = .6f;
 	UPROPERTY() FLook Look;
 	UPROPERTY() bool bLookChosen = false;
 	UPROPERTY() FString LastAddress = TEXT("127.0.0.1");

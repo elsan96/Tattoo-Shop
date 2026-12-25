@@ -23,3 +23,6 @@ setup_result.txt
 /Music/
 /TattooShop/Content/Music/
 /Art/Export/Music/
+
+# the keys of the online service stay on this computer
+/Online/

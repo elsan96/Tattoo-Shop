@@ -1,6 +1,7 @@
 #include "ShopGameMode.h"
 #include "ShopGameState.h"
 #include "ShopTest.h"
+#include "ShopInk.h"
 #include "Misc/CommandLine.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -33,7 +34,7 @@ void AShopGameMode::Logout(AController* C)
 	}
 	Super::Logout(C);
 }
-void AShopGameMode::Gain(int32 XP) { const int32 L = S()->Level; S()->AddXP(XP); if (S()->Level > L) Note(3); }
+void AShopGameMode::Gain(int32 XP) { const int32 L = S()->Level; S()->AddXP(XP); if (S()->Level > L) { Note(3); int32 N = 0; for (int32 l = L + 1; l <= S()->Level; ++l) N += Shop::NewDesigns(l); if (N) Note(35, N); } }
 
 // ------------------------------------------------------------------ the day
 void AShopGameMode::Tick(float Dt)
@@ -77,6 +78,23 @@ static uint8 PickInk(const AShopGameState* G)
 	if (Special.Num() && FMath::FRand() < .4f) return Special[FMath::RandHelper(Special.Num())];
 	return Plain.Num() && FMath::FRand() < .6f ? Plain[FMath::RandHelper(Plain.Num())] : Shop::ProductIndex(TEXT("InkBlack"));
 }
+void AShopGameMode::Wish(ACustomer* C)
+{
+	const AShopGameState* G = S(); const auto& D = Shop::Designs(); const FLook L = FLook::Random(C->Look); C->Marks.Reset();
+	// people come for what the shop is known for: mostly the newest designs, sometimes anything it can do
+	TArray<int32> All, New; const int32 Top = FMath::Min(G->Level, Shop::DesignLevels); for (int32 i = 0; i < D.Num(); ++i) if (G->KnowsDesign(i)) { All.Add(i); if (D[i].Level >= Top - 3) New.Add(i); }
+	auto Any = [&] { const TArray<int32>& P = New.Num() && FMath::FRand() < .65f ? New : All; return P.Num() ? P[FMath::RandHelper(P.Num())] : 0; };
+	C->Design = Any(); TArray<int32> Big, Free; for (int32 i = 0; i < Look::TattooSpots; ++i) if (Ink::Bare(L, i)) { Free.Add(i); if (i < 2 || i > 4) Big.Add(i); }
+	auto Place = [&](int32 Not) { TArray<int32>& P = Big.Num() && FMath::FRand() < .75f ? Big : Free; int32 I = P.Num() ? P[FMath::RandHelper(P.Num())] : 2; for (int32 k = 0; k < 8 && I == Not; ++k) I = Free.Num() ? Free[FMath::RandHelper(Free.Num())] : 3; return I; };
+	auto Old = [&](int32 Spot) { FBodyMark M; M.Kind = 1; M.What = FMath::RandHelper(FMath::Min(D.Num(), 400)); M.Spot = Spot; M.Ink = Shop::ProductIndex(FMath::FRand() < .75f ? TEXT("InkBlack") : TEXT("InkRed")); M.Quality = FMath::RandRange(70, 95); C->Marks.Add(M); };
+	if (C->Want == EService::Piercing)
+	{
+		TArray<int32> P; for (int32 i = 0; i < Look::PierceSpots; ++i) if ((i < 4 || (!Look::LongHair(L) && !L.Hat)) && !L.Marks.ContainsByPredicate([&](const FBodyMark& M) { return M.Kind == 2 && M.Spot == i; })) P.Add(i);
+		C->Spot = P.Num() ? P[FMath::RandHelper(P.Num())] : FMath::RandHelper(4); C->Design = Look::Fitting(C->Spot, FMath::RandHelper(2)); return;
+	}
+	C->Spot = Place(-1); if (C->Want == EService::Laser) { Old(C->Spot); C->Design = C->Marks[0].What; C->Ink = C->Marks[0].Ink; }
+	if (FMath::FRand() < .3f) { const int32 P = Place(C->Spot); if (P != C->Spot) Old(P); }
+}
 void AShopGameMode::SpawnCustomer()
 {
 	AShopGameState* G = S(); const bool bLeft = FMath::RandBool();
@@ -86,7 +104,7 @@ void AShopGameMode::SpawnCustomer()
 	const float A[] = { bShelves ? W(EBranch::Retail, G->Skilled("Ret1") ? 1.35f : 1.f) : 0, W(EBranch::Ink, 1.f), G->Unlocked(EService::Piercing) ? W(EBranch::Piercing, .8f) : 0, G->Unlocked(EService::Laser) ? W(EBranch::Laser, .6f) : 0 };
 	float R = FMath::FRand() * (A[0] + A[1] + A[2] + A[3]); int32 K = 0; while (K < 3 && (R -= A[K]) > 0) ++K; if (A[K] <= 0) K = 1;
 	ACustomer* C = GetWorld()->SpawnActorDeferred<ACustomer>(ACustomer::StaticClass(), FTransform(Shop::Pos(bLeft ? -11 : 11, -5.7f, .92f)));
-	C->Want = (EService)K; C->Look = FMath::FRand() < .25f ? FMath::RandHelper(6) : 6 + FMath::RandHelper(249); C->Ink = PickInk(G); do C->Design = FMath::RandHelper(Shop::Designs().Num()); while (!G->KnowsDesign(C->Design));
+	C->Want = (EService)K; C->Look = FMath::FRand() < .25f ? FMath::RandHelper(6) : 6 + FMath::RandHelper(249); C->Ink = PickInk(G); Wish(C);
 	C->MaxWait = FMath::FRandRange(75.f, 110.f) * (G->Skilled("Car2") ? 1.5f : 1.f) * (G->Event == EDayEvent::Rain ? 1.4f : 1.f);
 	if (Vip && K == 1) { --Vip; C->Special = 1; } if (Thieves && K == 0) { --Thieves; C->bThief = true; }
 	C->FinishSpawning(FTransform(Shop::Pos(bLeft ? -11 : 11, -5.7f, .92f)));
@@ -189,7 +207,7 @@ void AShopGameMode::Use(AShopController* PC, AShopCharacter* C, AActor* What)
 		}
 		if (St->bDirty) { St->bDirty = false; G->Hygiene = FMath::Min(100.f, G->Hygiene + 4); Gain(2); return; }
 		if (!St->Client || St->Artist || St->Client->State != ECustomerState::OnStation || !TakeSupplies(St->Service(), St->Client->Ink)) return;
-		St->Artist = C; C->bWorking = true; St->Client->State = ECustomerState::InService; PC->ClientStart(St, St->Service(), St->Client->Design, St->Client->Ink); return;
+		St->Artist = C; C->bWorking = true; St->Client->State = ECustomerState::InService; PC->ClientStart(St, St->Service(), St->Client->Design, St->Client->Ink, St->Client->Spot); return;
 	}
 	if (AScooter* K = Cast<AScooter>(What))
 	{
@@ -233,7 +251,13 @@ bool AShopGameMode::TakeSupplies(EService Sv, int32 InkI)
 	if (N < 1 || Gl < 1 || (Sv == EService::Tattoo && I < 1)) return false;
 	--N; --Gl; if (Sv == EService::Tattoo) --I; G->Touch(); return true;
 }
-void AShopGameMode::Finish(AShopCharacter* C, AStation* St, float Q, bool bCancel)
+/** A good session takes nearly everything; what is left can be treated again. */
+static void Lasered(TArray<FBodyMark>& Marks, uint8 Spot, float Q)
+{
+	for (FBodyMark& M : Marks) if (M.Kind == 1 && M.Spot == Spot) M.Fade = FMath::Min(255, M.Fade + FMath::RoundToInt(Q * 270));
+	Marks.RemoveAll([&](const FBodyMark& M) { return M.Kind == 1 && M.Spot == Spot && M.Fade >= 225; });
+}
+void AShopGameMode::Finish(AShopCharacter* C, AStation* St, float Q, bool bCancel, const TArray<uint32>& Lines)
 {
 	if (!C || !St || St->Artist != C) return;	// only the artist who started this job can end it
 	St->Artist = nullptr; C->bWorking = false; Q = FMath::IsFinite(Q) ? FMath::Clamp(Q, 0.f, 1.f) : 0.f;
@@ -241,9 +265,8 @@ void AShopGameMode::Finish(AShopCharacter* C, AStation* St, float Q, bool bCance
 	{
 		FBodyMark M; if (!Pending.RemoveAndCopyValue(St, M) || bCancel) return;
 		AShopCharacter* P = St->Guest; M.Quality = FMath::RoundToInt(Q * 100);
-		const uint8 Kind = M.Kind == (uint8)EService::Laser ? 1 : M.Kind;
-		if (M.Kind != (uint8)EService::Laser || Q > .5f) P->Look.Marks.RemoveAll([&](const FBodyMark& X) { return X.Kind == Kind && X.Spot == M.Spot; });
-		if (M.Kind != (uint8)EService::Laser) P->Look.Marks.Add(M);
+		if (M.Kind == (uint8)EService::Laser) Lasered(P->Look.Marks, M.Spot, Q);
+		else { P->Look.Marks.RemoveAll([&](const FBodyMark& X) { return X.Kind == M.Kind && X.Spot == M.Spot; }); if (M.Kind == 1) { M.Lines = Lines; M.bFresh = true; if (M.Lines.Num() > Ink::MaxPoints) M.Lines.SetNum(Ink::MaxPoints); } P->Look.Marks.Add(M); }
 		P->OnRep_Look(); P->ForceNetUpdate(); if (AShopController* PC = Cast<AShopController>(P->GetController())) PC->ClientKeepLook(P->Look); St->bDirty = true; Gain(12);
 		for (AShopCharacter* W : {C, P}) if (AShopController* PC = Cast<AShopController>(W->GetController())) PC->ClientNote(Q > .8f ? 4 : 5, M.Quality);
 		return;
@@ -251,12 +274,19 @@ void AShopGameMode::Finish(AShopCharacter* C, AStation* St, float Q, bool bCance
 	if (!St->Client) return;
 	if (bCancel) { St->Client->State = ECustomerState::OnStation; St->Client->Patience = FMath::Min(St->Client->Patience, .5f); return; }
 	if (Q >= .85f) Count(EGoal::Quality, 1);
-	Complete(St, Q); if (AShopController* PC = Cast<AShopController>(C->GetController())) PC->ClientNote(Q > .8f ? 4 : 5, FMath::RoundToInt(Q * 100));
+	Complete(St, Q, Lines); if (AShopController* PC = Cast<AShopController>(C->GetController())) PC->ClientNote(Q > .8f ? 4 : 5, FMath::RoundToInt(Q * 100));
 }
-void AShopGameMode::Complete(AStation* St, float Q)
+void AShopGameMode::Complete(AStation* St, float Q, const TArray<uint32>& Lines)
 {
 	AShopGameState* G = S(); ACustomer* C = St->Client; if (!C) return;
-	const int32 Base = FMath::RoundToInt(G->ServicePrice(C->Want) * (C->Want == EService::Tattoo ? Shop::InkPay(C->Ink) : 1.f));
+	const int32 Base = G->JobPrice(C->Want, C->Design, C->Ink);
+	if (C->Want == EService::Laser) Lasered(C->Marks, C->Spot, Q);
+	else
+	{
+		FBodyMark M; M.Kind = (uint8)C->Want; M.What = C->Design; M.Spot = C->Spot; M.Ink = C->Ink; M.Quality = FMath::RoundToInt(Q * 100); C->Marks.RemoveAll([&](const FBodyMark& X) { return X.Kind == M.Kind && X.Spot == M.Spot; });
+		if (M.Kind == 1) { M.bFresh = true; M.Lines = Lines; if (M.Lines.Num() > Ink::MaxPoints) M.Lines.SetNum(Ink::MaxPoints); } C->Marks.Add(M);
+	}
+	C->OnRep_Marks(); C->ForceNetUpdate();
 	C->Quality = Q; C->Bill = FMath::RoundToInt(Base * FMath::GetMappedRangeValueClamped(FVector2D(.2, .7), FVector2D(.4, 1), Q));
 	C->Tip = Q > .75f ? FMath::RoundToInt(Base * (Q - .7f) * (G->Skilled("Car3") ? 2.f : 1.f)) : 0; C->Bill += C->Tip;
 	if (C->Want == EService::Piercing && Q > .7f && G->Skilled("Prc2"))
@@ -267,7 +297,7 @@ void AShopGameMode::Complete(AStation* St, float Q)
 	if (C->Special == 1) { const bool bGood = Q >= .8f; C->Special = 0; G->Reputation = FMath::Clamp(G->Reputation + (bGood ? .3f : -.2f), 1.f, 5.f); if (bGood) { C->Bill += 60; Gain(40); } Note(bGood ? 24 : 25); }
 	++G->Today.Services; St->Client = nullptr; St->bDirty = true; C->Station = nullptr;
 	G->Hygiene = FMath::Max(0.f, G->Hygiene - (G->Skilled("Car1") ? 4 : 8));
-	Gain(FMath::RoundToInt((C->Want == EService::Laser ? 34 : C->Want == EService::Piercing ? 20 : 26) * (.4f + Q * .8f)));
+	Gain(FMath::RoundToInt((C->Want == EService::Laser ? 34 : C->Want == EService::Piercing ? 20 : 26 * Shop::Designs()[C->Design % Shop::Designs().Num()].Pay / 100.f) * (.4f + Q * .8f)));
 	ToRegister(C);
 }
 void AShopGameMode::CheckOut(ACustomer* C)
@@ -302,9 +332,10 @@ void AShopGameMode::Mix(AShopController* PC, int32 R, int32 Times)
 	const int32 N = FMath::Min(FMath::Clamp(Times, 1, 10), FMath::Min(B, M)); if (N < 1) { PC->ClientNote(14, 0); return; }
 	B -= N; M -= N; G->Stock[Shop::ProductIndex(D.Out)] += N * D.Qty; Gain(3 * N); PC->ClientNote(15, N * D.Qty); Count(EGoal::Mix, N * D.Qty); G->Touch();
 }
-void AShopGameMode::Mark(AShopController* PC, AShopCharacter* C, AStation* St, uint8 What, uint8 Ink, uint8 Spot)
+void AShopGameMode::Mark(AShopController* PC, AShopCharacter* C, AStation* St, int32 What, uint8 Ink, uint8 Spot)
 {
 	if (!C || !St || !St->Guest || St->Guest == C || St->Artist || St->bDirty || C->bWorking || C->Box || FVector::Dist2D(C->GetActorLocation(), St->GetActorLocation()) > 420) return;
+	if (What < 0 || What > MAX_uint16) return;
 	const EService Sv = St->Service(); FBodyMark M; M.Kind = (uint8)Sv; M.What = What; M.Ink = Ink; M.Spot = Spot;
 	if (Sv == EService::Piercing ? (Spot >= Look::PierceSpots || What >= Look::Jewels) : (Spot >= Look::TattooSpots || (Sv == EService::Tattoo && !S()->KnowsDesign(What)))) return;
 	if (Sv == EService::Laser)
@@ -313,7 +344,7 @@ void AShopGameMode::Mark(AShopController* PC, AShopCharacter* C, AStation* St, u
 		M.What = Old->What; M.Ink = Old->Ink;
 	}
 	if (!TakeSupplies(Sv, Ink)) { PC->ClientNote(14, 0); return; }
-	Pending.Add(St, M); St->Artist = C; C->bWorking = true; PC->ClientStart(St, Sv, M.What, M.Ink);
+	Pending.Add(St, M); St->Artist = C; C->bWorking = true; PC->ClientStart(St, Sv, M.What, M.Ink, Spot);
 }
 void AShopGameMode::Stand(AShopCharacter* C)
 {

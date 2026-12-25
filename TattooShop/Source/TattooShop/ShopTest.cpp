@@ -4,6 +4,7 @@
 #include "ShopGameMode.h"
 #include "ShopGameState.h"
 #include "ShopTown.h"
+#include "ShopInk.h"
 #include "ShopMusic.h"
 #include "ShopUI.h"
 #include "Input/Events.h"
@@ -102,9 +103,17 @@ void AShopTest::BeginPlay()
 				PC()->Stage->Show(L); PC()->Stage->Face(c == 1); return 3.f; });
 			Add([=, this] { Shot(FString::Printf(TEXT("08_body_%d%d"), g, c)); return .4f; }); Add([this] { PC()->CloseUI(); return .3f; });
 		}
-		Mini(EService::Tattoo, 0, .55f, .012f, TEXT("a careful first tattoo"), .8f, 1); Mini(EService::Tattoo, 0, .9f, .11f, TEXT("a shaky tattoo is worse"), .15f, .75f);
-		for (int32 i = 1; i < Shop::Designs().Num(); ++i) Mini(EService::Tattoo, i, 1.6f, .012f, FString::Printf(TEXT("design %d can be finished"), i), .75f, 1);
-		Mini(EService::Piercing, 0, 1, 0, TEXT("a careful piercing"), .8f, 1); Mini(EService::Laser, 0, 1.1f, .01f, TEXT("a careful removal"), .8f, 1); return;
+		{
+			// the whole catalogue: every design is there, fits its square, has a name in both languages and gets harder and dearer
+			Add([this] { const auto& D = Shop::Designs(); int32 Bad = 0, Low = 0, High = 0; float LowP = 0, HighP = 0; TSet<FString> En, Fa; for (const auto& X : D) { bool b = X.Name.IsEmpty() || X.Fa.IsEmpty() || X.Length < 1 || X.Length > 30; for (const auto& L : X.Strokes) { b |= L.Num() < 2; for (const auto& P : L) b |= FMath::Max(FMath::Abs(P.X), FMath::Abs(P.Y)) > 1.02f; } Bad += b; En.Add(X.Name); Fa.Add(X.Fa); if (X.Level <= 5) { ++Low; LowP += X.Pay; } if (X.Level >= 26) { ++High; HighP += X.Pay; } }
+				Check(D.Num() >= 1000 && !Bad && En.Num() == D.Num() && Fa.Num() == D.Num(), FString::Printf(TEXT("%d different designs, %d bad"), D.Num(), Bad)); Check(LowP / Low * 2 < HighP / High, FString::Printf(TEXT("the last designs pay much more than the first: %.0f%% and %.0f%%"), HighP / High, LowP / Low));
+				int32 Prev = 0; bool bUp = true; const int32 Lv = G()->Level; for (int32 l = 1; l <= Shop::DesignLevels; ++l) { G()->Level = l; int32 N = 0; for (int32 i = 0; i < D.Num(); ++i) N += G()->KnowsDesign(i); bUp &= N > Prev; Prev = N; } G()->Level = Lv; Check(bUp && Prev >= 1000, FString::Printf(TEXT("every level unlocks more, %d at the top"), Prev)); return .1f; });
+			Mini(EService::Tattoo, 0, 0, .55f, .015f, TEXT("a careful first tattoo"), .85f, 1); Mini(EService::Tattoo, 0, 0, .9f, .11f, TEXT("a careless tattoo is worse"), 0, .6f); Mini(EService::Tattoo, 0, 0, .55f, .05f, TEXT("an ordinary hand with the assist"), .7f, .93f, .6f); Mini(EService::Tattoo, 0, 0, .55f, .05f, TEXT("the same hand without it"), .2f, .7f, 0); Mini(EService::Tattoo, 0, 0, 6, .012f, TEXT("rushing it"), 0, .85f);
+			if (FParse::Param(FCommandLine::Get(), TEXT("ShopTestQuick"))) { Mini(EService::Tattoo, 1217, 4, 1.4f, .012f, TEXT("neck"), .7f, 1); Mini(EService::Tattoo, 1217, 7, 1.4f, .012f, TEXT("calf"), .7f, 1); Mini(EService::Piercing, 0, 0, 1, 0, TEXT("nostril"), .8f, 1); Mini(EService::Piercing, 2, 2, 1, 0, TEXT("eyebrow"), .8f, 1); return; }
+			const int32 N = Shop::Designs().Num(); int32 k = 0; for (int32 Sp = 0; Sp < Look::TattooSpots; ++Sp) for (int32 g = 0; g < 2; ++g) { if (!Ink::Spot(!g, Sp).Ok()) continue; const int32 D = (++k * N) / 19 + 3; Add([=, this] { I1 = g; return 0.f; }); Mini(EService::Tattoo, D % N, Sp, 1.4f, .012f, FString::Printf(TEXT("design %d on the %s, %s"), D % N, *Look::SpotName(EService::Tattoo, Sp), g ? TEXT("man") : TEXT("woman")), .7f, 1); }
+			for (int32 Sp = 0; Sp < 4; ++Sp) { Add([=, this] { I1 = Sp % 2; return 0.f; }); Mini(EService::Piercing, Sp, Sp, 1, 0, FString::Printf(TEXT("a careful piercing: %s"), *Look::SpotName(EService::Piercing, Sp)), .8f, 1); }
+			Mini(EService::Laser, 5, 0, 1.1f, .01f, TEXT("a careful removal"), .8f, 1); return;
+		}
 	}
 	// ---- first minutes
 	Add([this] { PC()->OpenLook(); return 3.f; }); Add([this] { Shot(TEXT("01_creator")); return .5f; }); Add([this] { PC()->CloseUI(); return .5f; });
@@ -131,8 +140,8 @@ void AShopTest::BeginPlay()
 	Add([this] { Check(Cust && Cust->State == ECustomerState::OnStation, TEXT("the customer lies down on the chair")); if (Cust && Cust->Station) { Me()->TeleportTo(Cust->Station->StandSpot() + FVector(0, 0, 93), FRotator::ZeroRotator, false, true); PC()->SetControlRotation((Cust->Station->GetActorLocation() + FVector(0, 0, 70) - Me()->GetActorLocation() - FVector(0, 0, 76)).Rotation()); Check(Me()->Focus() != nullptr, TEXT("the tattoo can be started from beside the chair")); } return 2.f; });
 	Add([this] { Shot(TEXT("07_on_chair")); return .4f; }); Add([this] { if (Cust && Cust->Station) M()->Use(PC(), Me(), Cust->Station); return 1.5f; });
 	Add([this] { Shot(TEXT("08_minigame")); return .4f; });
-	Add([this] { I0 = G()->Money; PC()->FinishMiniGame(.9f, false); return 9.f; });
-	Add([this] { Check(Cust && Cust->State == ECustomerState::AtRegister && Cust->Bill > 0, TEXT("after the tattoo the customer goes to pay")); if (Cust) M()->Use(PC(), Me(), Cust); Check(G()->Money > I0, TEXT("the money arrives")); for (TActorIterator<AStation> It(GetWorld()); It; ++It) if (It->bDirty) { M()->Use(PC(), Me(), *It); Check(!It->bDirty, TEXT("the chair can be cleaned")); } return 1.f; });
+	Add([this] { I0 = G()->Money; I1 = G()->ServicePrice(EService::Tattoo); FInkLines L; if (PC()->Mini) L = PC()->Mini->Lines; PC()->FinishMiniGame(.9f, false, Ink::Pack(L)); return 9.f; });
+	Add([this] { Check(Cust && Cust->State == ECustomerState::AtRegister && Cust->Bill > 0, TEXT("after the tattoo the customer goes to pay")); Check(Cust && Cust->Marks.ContainsByPredicate([this](const FBodyMark& M) { return M.Kind == 1 && M.Spot == Cust->Spot && M.What == Cust->Design && M.Lines.Num() > 1; }), TEXT("the tattoo is still on the body at the till")); Check(Cust && Shop::Designs()[Cust->Design].Level <= 1, TEXT("a new shop is only asked for designs it can do")); if (Cust) M()->Use(PC(), Me(), Cust); Check(G()->Money > I0, TEXT("the money arrives")); for (TActorIterator<AStation> It(GetWorld()); It; ++It) if (It->bDirty) { M()->Use(PC(), Me(), *It); Check(!It->bDirty, TEXT("the chair can be cleaned")); } return 1.f; });
 	// ---- buy everything
 	Add([this]
 	{
@@ -169,7 +178,7 @@ void AShopTest::BeginPlay()
 	Add([this] { const uint8 Want[] = {5, 6, 6, 4, 0, 1}; for (int32 s = 0; s < 6; ++s) M()->Style(PC(), s, Want[s]); M()->NameShop(Shop::T(TEXT("Sara Ink"), TEXT("تتوی سارا"))); Check(G()->Style[0] == 5 && G()->Style[1] == 6 && G()->ShopName.Len() >= 8, TEXT("floor, wallpaper, colours and name can be changed")); G()->Event = EDayEvent::None; return 1.f; });
 	View1(TEXT("20_decor_skulls"), 4.2f, 3.4f, 125, -10); View1(TEXT("21_front_named"), .5f, -11.5f, -90, 8);
 	Add([this] { const uint8 Want[] = {6, 7, 3, 3, 0, 4}; for (int32 s = 0; s < 6; ++s) M()->Style(PC(), s, Want[s]); return 1.f; }); View1(TEXT("22_decor_roses"), -4.2f, -3.3f, -45, -8);
-	for (int32 T : {0, 1, 2, 3, 4, 5, 6, 7, 10}) { Add([this, T] { PC()->OpenComputer(T); return 1.f; }); Add([this, T] { Shot(FString::Printf(TEXT("30_laptop_%02d"), T)); return .4f; }); }
+	for (int32 T : {0, 1, 2, 3, 4, 5, 6, 7, 8, 10}) { Add([this, T] { PC()->OpenComputer(T); return 1.f; }); Add([this, T] { Shot(FString::Printf(TEXT("30_laptop_%02d"), T)); return .4f; }); }
 	// ---- staff run the shop for a while
 	Add([this]
 	{
@@ -208,39 +217,44 @@ void AShopTest::Tick(float Dt)
 }
 
 // ------------------------------------------------------------------ minigames
-void AShopTest::Mini(EService Sv, int32 D, float Sp, float Sh, const FString& Name, float Min, float Max)
+/** Somebody to work on: lies on the chair at once, in clothes that leave the place bare. */
+void AShopTest::Patient(bool bF, EService Sv, int32 Spot)
 {
-	Steps.Add([=, this] { PC()->ClientStart_Implementation(nullptr, Sv, D, Shop::ProductIndex(TEXT("InkBlack"))); Line = 0; Along = 0; Speed = Sp; Shake = Sh; Sec = 0; bRest = false; return .4f; });
+	for (TActorIterator<ACustomer> It(GetWorld()); It; ++It) { if (It->Station) It->Station->Client = nullptr; It->Destroy(); } Cust = nullptr; for (TActorIterator<AStation> It(GetWorld()); It; ++It) if (It->Service() == Sv) { Bed = *It; break; }
+	if (!Bed) return; Bed->bDirty = false; Bed->Artist = nullptr; int32 Seed = 0; for (; Seed < 250; ++Seed) { const FLook L = FLook::Random(Seed); if (L.bFemale == bF && (Sv == EService::Piercing ? !L.Hat && !L.bGlasses && !L.Marks.ContainsByPredicate([&](const FBodyMark& M) { return M.Kind == 2 && M.Spot == Spot; }) : Ink::Bare(L, Spot))) break; }
+	const FTransform T(FRotator(0, 90, 0), Bed->SeatSpot() + FVector(0, 0, 92)); ACustomer* C = GetWorld()->SpawnActorDeferred<ACustomer>(ACustomer::StaticClass(), T, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn); C->Want = Sv; C->Look = Seed; C->Spot = Spot; C->Ink = Shop::ProductIndex(TEXT("InkBlack")); C->State = ECustomerState::OnStation; C->MaxWait = 9999; C->Station = Bed; C->FinishSpawning(T); Bed->Client = C; Cust = C;
+	Me()->TeleportTo(Bed->StandSpot() + FVector(0, 0, 93), FRotator(0, 180, 0), false, true);
+}
+void AShopTest::Mini(EService Sv, int32 D, int32 Spot, float Sp, float Sh, const FString& Name, float Min, float Max, float As)
+{
+	Steps.Add([=, this] { Patient(!I1, Sv, Spot); if (!Cust) { Check(false, Name + TEXT(": nobody to work on")); return 0.f; } Cust->Design = D; if (Sv == EService::Laser) { FBodyMark M; M.What = D; M.Spot = Spot; M.Ink = Cust->Ink; Cust->Marks.Add(M); Cust->OnRep_Marks(); } for (int32& N : G()->Stock) N = FMath::Max(N, 9); GetGameInstance<UShopGameInstance>()->Settings->Assist = As; return 1.2f; });
+	Steps.Add([=, this] { if (Bed) { Bed->Artist = Me(); Me()->bWorking = true; Cust->State = ECustomerState::InService; PC()->ClientStart_Implementation(Bed, Sv, D, Shop::ProductIndex(TEXT("InkBlack")), Spot); } Line = 0; Along = 0; Speed = Sp; Shake = Sh; Sec = 0; bRest = false; return .4f; });
 	Steps.Add([this] { return Hand(GetWorld()->GetDeltaSeconds()); });
-	Steps.Add([=, this] { Check(PC()->LastQuality >= Min && PC()->LastQuality <= Max, FString::Printf(TEXT("%s: quality %.0f%% in %.0f s"), *Name, PC()->LastQuality * 100, Sec)); return .2f; });
+	Steps.Add([=, this] { const FBodyMark* M = Cust ? Cust->Marks.FindByPredicate([&](const FBodyMark& X) { return X.Kind == (Sv == EService::Piercing ? 2 : 1) && X.Spot == Spot; }) : nullptr;
+		Check(PC()->LastQuality >= Min && PC()->LastQuality <= Max, FString::Printf(TEXT("%s: quality %.0f%% in %.0f s"), *Name, PC()->LastQuality * 100, Sec)); Check(Sv == EService::Laser ? !M : M && (Sv == EService::Piercing || (M->Lines.Num() > 5 && M->Lines.Num() <= Ink::MaxPoints)), FString::Printf(TEXT("and it %s (%d points)"), Sv == EService::Laser ? TEXT("is gone from the body") : TEXT("stays on the body"), M ? M->Lines.Num() : 0)); return .2f; });
 }
 float AShopTest::Hand(float Dt)
 {
-	TSharedPtr<SMiniGame> W = PC()->Mini; if (!W) return 0; Sec += Dt; if (Sec > 90) { W->End(); return 0; }
-	if (Sec > 4 && Sec - Dt <= 4) Shot(FString::Printf(TEXT("09_mini_%d_%d"), (int32)W->Sv, At));
-	const FGeometry Geo = W->GetTickSpaceGeometry();
-	auto Ev = [&](FVector2f P, bool bButton) { const FVector2f S(Geo.GetLocalSize()); const FVector2D At2(Geo.LocalToAbsolute(S / 2 + P * (S.Y * .36f))); TSet<FKey> K; if (bButton) K.Add(EKeys::LeftMouseButton); return FPointerEvent(0, At2, At2, K, EKeys::LeftMouseButton, 0, FModifierKeysState()); };
+	TSharedPtr<SMiniGame> W = PC()->Mini; if (!W) return 0; AInkStage* View = PC()->Work; if (!View) return 0; Dt = FMath::Min(Dt, .1f);
+	if (W->bDone) { if (W->Shown > 1.3f && W->Shown - Dt <= 1.3f) Shot(FString::Printf(TEXT("09_done_%d_%03d"), (int32)W->Sv, At)); return -1; }
+	Sec += Dt; if (Sec > 120) { W->End(); return -1; } if (Sec > 4 && Sec - Dt <= 4) Shot(FString::Printf(TEXT("09_mini_%d_%03d"), (int32)W->Sv, At));
+	const FGeometry Geo = W->GetTickSpaceGeometry();	// the mouse is where that point of the skin is on the screen
+	auto Ev = [&](FVector2f P, bool bButton) { const FVector2f S(Geo.GetLocalSize()); const FVector2D At2(Geo.LocalToAbsolute(S / 2 + View->ToView(P) * S.Y / 2)); TSet<FKey> K; if (bButton) K.Add(EKeys::LeftMouseButton); return FPointerEvent(0, At2, At2, K, EKeys::LeftMouseButton, 0, FModifierKeysState()); };
 	auto Down = [&](FVector2f P) { W->OnMouseButtonDown(Geo, Ev(P, true)); }; auto Up = [&] { W->OnMouseButtonUp(Geo, Ev(W->Mouse, false)); };
-	if (W->Sv == EService::Piercing)
-	{
-		if (W->Stage == 0 ? (W->Aim - W->Mark).Size() < .06f : FMath::Abs(FMath::Sin(W->Time * 3.1f)) < .1f) Down(W->Mark);
-		return PC()->Mini ? -1 : 0;
-	}
-	if (W->Pain > .75f) { bRest = true; Up(); } if (bRest) { if (W->Pain > .1f) return -1; bRest = false; }
-	const FVector2f J(FMath::FRandRange(-Shake, Shake), FMath::FRandRange(-Shake, Shake));
+	if (W->Sv == EService::Piercing) { if (W->Stage == 0 ? (W->Aim - W->Mark).Size() < .08f : FMath::Abs(FMath::Sin(W->Time * 3.1f)) < .1f) Down(W->Mark); return -1; }
+	if (W->Pain > .6f) { bRest = true; Up(); } if (bRest) { if (W->Pain > .1f) return -1; bRest = false; }
+	const FVector2f J = FVector2f(FMath::Sin(Sec * 5.1f) + .6f * FMath::Sin(Sec * 11.3f + 1), FMath::Cos(Sec * 4.3f) + .6f * FMath::Sin(Sec * 9.1f)) * Shake * .8f;	// a hand drifts, it does not flicker
 	if (W->Sv == EService::Laser)
 	{
 		const SMiniGame::FDot* Best = nullptr; for (const auto& D : W->Dots) if (D.V > 0 && (!Best || (D.P - W->Mouse).Size() < (Best->P - W->Mouse).Size())) Best = &D;
-		if (!Best) return -1; const FVector2f To = Best->P - W->Mouse, P = W->Mouse + To.GetSafeNormal() * FMath::Min(To.Size(), Speed * Dt) + J; if (!W->bDown) Down(P); else W->OnMouseMove(Geo, Ev(P, true));
-		return PC()->Mini ? -1 : 0;
+		if (!Best) return -1; const FVector2f To = Best->P - W->Mouse, P = W->Mouse + To.GetSafeNormal() * FMath::Min(To.Size(), Speed * Dt) + J; if (!W->bDown) Down(P); else W->OnMouseMove(Geo, Ev(P, true)); return -1;
 	}
 	for (float Left = Speed * Dt; Left > 0; Left -= .02f)
 	{
-		if (Line >= W->Lines.Num()) { Up(); W->End(); return 0; }
+		if (Line >= W->Lines.Num()) { Up(); W->End(); return -1; }
 		const auto& L = W->Lines[Line]; Along += FMath::Min(Left, .02f); float A = Along; int32 i = 1; for (; i < L.Num() && A > (L[i] - L[i - 1]).Size(); ++i) A -= (L[i] - L[i - 1]).Size();
 		if (i >= L.Num()) { if (L.Num()) W->OnMouseMove(Geo, Ev(L.Last(), true)); Up(); ++Line; Along = 0; continue; }
-		const FVector2f P = L[i - 1] + (L[i] - L[i - 1]).GetSafeNormal() * A + J; if (!W->bDown) Down(P); else W->OnMouseMove(Geo, Ev(P, true));
-		if (!PC()->Mini) return 0;
+		const FVector2f P = L[i - 1] + (L[i] - L[i - 1]).GetSafeNormal() * A + J; if (!W->bDown) Down(P); else W->OnMouseMove(Geo, Ev(P, true)); if (W->bDone) return -1;
 	}
 	return -1;
 }

@@ -1,6 +1,7 @@
 #include "ShopUI.h"
 #include "ShopCharacter.h"
 #include "ShopGameState.h"
+#include "ShopInk.h"
 #include "Brushes/SlateColorBrush.h"
 #include "Brushes/SlateRoundedBoxBrush.h"
 #include "Engine/Texture2D.h"
@@ -81,7 +82,7 @@ FString SShopHUD::Task() const
 }
 void SShopHUD::Construct(const FArguments& A)
 {
-	PC = A._PC; SetVisibility(EVisibility::HitTestInvisible);
+	PC = A._PC; SetVisibility(TAttribute<EVisibility>::CreateLambda([this] { return PC.IsValid() && PC->Work ? EVisibility::Collapsed : EVisibility::HitTestInvisible; }));	// nothing over the skin while working
 	auto Stat = [&](TAttribute<FString> V, FLinearColor C) { const TSharedRef<SWidget> X = UI::Text(V, 17, C, true); StaticCastSharedRef<STextBlock>(X)->SetAutoWrapText(false); return SNew(SBox).Padding(FMargin(12, 0))[X]; };
 	TSharedRef<SVerticalBox> Notes = SNew(SVerticalBox);
 	for (int32 i = 0; i < 4; ++i) Notes->AddSlot().AutoHeight().Padding(0, 3)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(14, 7)).Visibility_Lambda([this, i] { return PC.IsValid() && PC->Notes.IsValidIndex(i) && FPlatformTime::Seconds() - PC->Notes[i].Value < 5 ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
@@ -116,17 +117,18 @@ uint32 SShopComputer::Hash() const
 {
 	const AShopGameState* S = State.Get(); if (!S) return 0;
 	uint32 X = HashCombine(GetTypeHash(S->Money), GetTypeHash(S->Level * 1000 + S->SkillPoints)); X = HashCombine(X, S->Owned.Num() * 100 + S->SkillsOwned.Num() + S->bDayOver * 7777);
-	for (int32 V : S->Style) X = HashCombine(X, V); X = HashCombine(X, S->StyleOwned.Num() * 13 + S->Web.Num() * 501 + (int32)S->Event); for (const FGoal& V : S->Goals) X = HashCombine(X, V.Have); X = HashCombine(X, GetTypeHash(S->ShopName));
+	for (int32 V : S->Style) X = HashCombine(X, V); X = HashCombine(X, S->Art.Num() * 977 + S->Level); X = HashCombine(X, S->StyleOwned.Num() * 13 + S->Web.Num() * 501 + (int32)S->Event); for (const FGoal& V : S->Goals) X = HashCombine(X, V.Have); X = HashCombine(X, GetTypeHash(S->ShopName));
 	for (int32 V : S->Stock) X = HashCombine(X, V); for (int32 V : S->PricePct) X = HashCombine(X, V); return HashCombine(X, S->Reviews.Num() * 31 + S->Today.Income + S->Today.Lost);
 }
 void SShopComputer::Construct(const FArguments& A)
 {
 	PC = A._PC; Tab = A._Tab; State = PC.IsValid() ? PC->GetWorld()->GetGameState<AShopGameState>() : nullptr;
 	if (State.IsValid()) { H = State->Changed.AddSP(this, &SShopComputer::Build); if (State->bDayOver) Tab = 3; }
-	const FTx Tabs[] = {{TEXT("Order stock"), TEXT("سفارش جنس")}, {TEXT("Grow the shop"), TEXT("خرید و ارتقا")}, {TEXT("Skills"), TEXT("تخصص‌ها")}, {TEXT("Report"), TEXT("گزارش")}, {TEXT("Mix inks"), TEXT("ترکیب جوهر")}, {TEXT("Staff"), TEXT("کارمندها")}, {TEXT("Decor"), TEXT("دکور")}, {TEXT("Online"), TEXT("سفارش آنلاین")}};
+	const FTx Tabs[] = {{TEXT("Order stock"), TEXT("سفارش جنس")}, {TEXT("Grow the shop"), TEXT("خرید و ارتقا")}, {TEXT("Skills"), TEXT("تخصص‌ها")}, {TEXT("Report"), TEXT("گزارش")}, {TEXT("Mix inks"), TEXT("ترکیب جوهر")}, {TEXT("Staff"), TEXT("کارمندها")}, {TEXT("Decor"), TEXT("دکور")}, {TEXT("Online"), TEXT("سفارش آنلاین")}, {TEXT("Designs"), TEXT("طرح‌های تتو")}};
 	TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
 	if (Tab >= 10) Row->AddSlot().AutoWidth().VAlign(VAlign_Center)[UI::Text(T(Shop::SupplierName(Tab - 10)), 22, UI::Pink, true)];
-	else for (int32 i : {0, 4, 1, 6, 5, 7, 2, 3}) Row->AddSlot().AutoWidth().Padding(4)[UI::Btn(T(Tabs[i]), [this, i] { Tab = i; Shown = 0; Build(); }, false, true, 13)];
+	if (State.IsValid()) Leaf = FMath::Clamp(State->Level, 1, Shop::DesignLevels);
+	if (Tab < 10) for (int32 i : {0, 8, 4, 1, 6, 5, 7, 2, 3}) Row->AddSlot().AutoWidth().Padding(4)[UI::Btn(T(Tabs[i]), [this, i] { Tab = i; Shown = 0; Build(); }, false, true, 13)];
 	Row->AddSlot().FillWidth(1)[SNullWidget::NullWidget];
 	Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(12, 0)[UI::Text(LIVE(return State.IsValid() ? Shop::Money(State->Money) : FString()), 18, UI::Good, true)];
 	Row->AddSlot().AutoWidth().Padding(4)[UI::Btn(T(TEXT("Close"), TEXT("بستن")), [this] { if (PC.IsValid()) PC->CloseUI(); }, true)];
@@ -138,7 +140,7 @@ void SShopComputer::Build()
 {
 	const uint32 X = Hash(); if (!State.IsValid() || !Page || (X == Shown && X) || (NameBox && NameBox->HasKeyboardFocus())) return; Shown = X; NameBox.Reset();
 	TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
-	if (Tab == 0) Orders(*V); else if (Tab == 1 || Tab == 5) Upgrades(*V); else if (Tab == 2) SkillTree(*V); else if (Tab == 4) Mixing(*V); else if (Tab == 6) Decor(*V); else if (Tab == 7) WebOrders(*V); else if (Tab >= 10) Supplier(*V, Tab - 10); else Report(*V);
+	if (Tab == 0) Orders(*V); else if (Tab == 1 || Tab == 5) Upgrades(*V); else if (Tab == 2) SkillTree(*V); else if (Tab == 4) Mixing(*V); else if (Tab == 6) Decor(*V); else if (Tab == 7) WebOrders(*V); else if (Tab == 8) Designs(*V); else if (Tab >= 10) Supplier(*V, Tab - 10); else Report(*V);
 	Page->SetContent(SNew(SScrollBox) + SScrollBox::Slot()[V]);
 }
 static TSharedRef<SWidget> CardRow(TSharedRef<SWidget> L, TSharedRef<SWidget> R)
@@ -266,6 +268,40 @@ void SShopComputer::SkillTree(SVerticalBox& V)
 	}
 	V.AddSlot().AutoHeight()[Cols];
 }
+static FString StarsText(int32 I) { const int32 N = Shop::Stars(I); return FString::ChrN(N, TEXT('★')) + FString::ChrN(5 - N, TEXT('☆')); }
+/** ‹ Level 7 ›: turns the pages of the catalogue, one level each. */
+static TSharedRef<SWidget> Leaves(int32 At, int32 Max, const FString& Title, TFunction<void(int32)> Go)
+{
+	return SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().AutoWidth().Padding(2)[UI::Btn(FString(TEXT("−5")), [Go, At] { Go(FMath::Max(1, At - 5)); }, false, At > 1, 13)] + SHorizontalBox::Slot().AutoWidth().Padding(2)[UI::Btn(FString(TEXT("−")), [Go, At] { Go(At - 1); }, false, At > 1, 13)]
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(260).HAlign(HAlign_Center)[UI::Text(Title, 17, UI::Cyan, true)]]
+		+ SHorizontalBox::Slot().AutoWidth().Padding(2)[UI::Btn(FString(TEXT("+")), [Go, At] { Go(At + 1); }, false, At < Max, 13)] + SHorizontalBox::Slot().AutoWidth().Padding(2)[UI::Btn(FString(TEXT("+5")), [Go, At, Max] { Go(FMath::Min(Max, At + 5)); }, false, At < Max, 13)];
+}
+int32 SDesignThumb::OnPaint(const FPaintArgs&, const FGeometry& Geo, const FSlateRect&, FSlateWindowElementList& Out, int32 L, const FWidgetStyle& Style, bool) const
+{
+	const FVector2f Z = FVector2f(Geo.GetLocalSize()); const float K = FMath::Min(Z.X, Z.Y) * .46f; const FLinearColor Col = C * Style.GetColorAndOpacityTint();
+	for (const auto& P : Shop::Designs()[D % Shop::Designs().Num()].Strokes) { if (P.Num() < 2) continue; TArray<FVector2f> Q; Q.Reserve(P.Num()); for (const FVector2f& X : P) Q.Add(Z / 2 + X * K); FSlateDrawElement::MakeLines(Out, L, Geo.ToPaintGeometry(), MoveTemp(Q), ESlateDrawEffect::None, Col, true, 1.6f); }
+	return L + 1;
+}
+void SShopComputer::Designs(SVerticalBox& V)
+{
+	const AShopGameState* S = State.Get(); const auto& D = Shop::Designs(); int32 Know = 0; for (int32 i = 0; i < D.Num(); ++i) Know += S->KnowsDesign(i);
+	V.AddSlot().AutoHeight().Padding(4)[UI::Text(FString::Printf(TEXT("%s: %d / %d"), *T(TEXT("Designs you can do"), TEXT("طرح‌هایی که می‌تونی بزنی")), Know, D.Num()), 18, UI::Pink, true)];
+	V.AddSlot().AutoHeight().Padding(4)[UI::Text(T(TEXT("Every level brings new designs. Harder ones take a steadier hand and pay more."), TEXT("هر لول طرح‌های جدید میاره. طرح‌های سخت‌تر دقت بیشتری می‌خوان و پول بیشتری میدن.")), 13, UI::Dim)];
+	V.AddSlot().AutoHeight().Padding(4, 8).HAlign(HAlign_Center)[Leaves(Leaf, Shop::DesignLevels, T(TEXT("Level "), TEXT("سطح ")) + FString::FromInt(Leaf) + (Leaf > S->Level ? T(TEXT("  (locked)"), TEXT("  (قفل)")) : FString()), [this](int32 L) { Leaf = L; Shown = 0; Build(); })];
+	TSharedRef<SWrapBox> W = SNew(SWrapBox).UseAllottedSize(true);
+	auto Card = [&](int32 i)
+	{
+		const bool bOk = S->KnowsDesign(i), bStreet = AShopGameState::StreetArt(i);
+		W->AddSlot().Padding(5)[SNew(SBorder).BorderImage(UI::Card()).Padding(10)[SNew(SBox).WidthOverride(150)[SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[SNew(SDesignThumb).Design(i).Size(112).Color(bOk ? FLinearColor(.93f, .9f, .86f) : FLinearColor(.25f, .25f, .29f))]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 6, 0, 0)[UI::Text(Shop::DesignName(i), 13, bOk ? FLinearColor::White : UI::Dim, true)]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(StarsText(i), 11, FLinearColor(1, .7f, .15f))]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(bOk ? Shop::Money(S->JobPrice(EService::Tattoo, i, Shop::ProductIndex(TEXT("InkBlack")))) : bStreet ? T(TEXT("Find it outside"), TEXT("بیرون پیداش کن")) : T(TEXT("Level "), TEXT("سطح ")) + FString::FromInt(D[i].Level), 13, bOk ? UI::Good : UI::Dim)]]]];
+	};
+	for (int32 i = 0; i < D.Num(); ++i) if (AShopGameState::StreetArt(i) ? Leaf == 1 : D[i].Level == Leaf) Card(i);
+	V.AddSlot().AutoHeight()[W];
+}
 void SShopComputer::Report(SVerticalBox& V)
 {
 	const AShopGameState* S = State.Get(); const FDayStats& D = S->Today; auto C = PC;
@@ -301,13 +337,18 @@ void SDesignPicker::Build()
 	auto Marked = [&](int32 i) { return St->Guest->Look.Marks.ContainsByPredicate([&](const FBodyMark& M) { return M.Kind == 1 && M.Spot == i; }); };
 	if (Sv == EService::Tattoo)
 	{
-		static const TMap<FString, FString> Fa = {{TEXT("Heart"), TEXT("قلب")}, {TEXT("Bolt"), TEXT("صاعقه")}, {TEXT("Star"), TEXT("ستاره")}, {TEXT("Anchor"), TEXT("لنگر")}, {TEXT("Skull"), TEXT("اسکلت")}, {TEXT("Rose"), TEXT("رز")}, {TEXT("Dagger"), TEXT("خنجر")}, {TEXT("Snake"), TEXT("مار")}, {TEXT("Butterfly"), TEXT("پروانه")}, {TEXT("Eye"), TEXT("چشم")}, {TEXT("Mandala"), TEXT("ماندالا")}, {TEXT("Wave"), TEXT("موج")}};
-		Head(T(TEXT("Design"), TEXT("طرح"))); Choices(Shop::Designs().Num(), What, [](int32 i) { const FString& N = Shop::Designs()[i].Name; const FString* F = Fa.Find(N); return Shop::bPersian && F ? *F : N; }, [S](int32 i) { return S->KnowsDesign(i); });
+		const auto& D = Shop::Designs(); const int32 Max = FMath::Clamp(S->Level, 1, Shop::DesignLevels); if (!Leaf) Leaf = Max; TArray<int32> Can; for (int32 i = 0; i < D.Num(); ++i) if (S->KnowsDesign(i) && (AShopGameState::StreetArt(i) ? Leaf == 1 : D[i].Level == Leaf)) Can.Add(i);
+		if (Can.Num() && !Can.Contains(What)) What = Can[0];
+		Head(T(TEXT("Design"), TEXT("طرح")) + TEXT(": ") + Shop::DesignName(What) + TEXT("  ") + StarsText(What));
+		V->AddSlot().AutoHeight().HAlign(HAlign_Center)[Leaves(Leaf, Max, T(TEXT("Level "), TEXT("سطح ")) + FString::FromInt(Leaf), [this](int32 L) { Leaf = L; Build(); })];
+		TSharedRef<SWrapBox> W = SNew(SWrapBox).UseAllottedSize(true);
+		for (int32 i : Can) W->AddSlot().Padding(3)[SNew(SButton).ButtonStyle(What == i ? UI::Accent() : UI::Button()).ContentPadding(FMargin(-8, 0)).IsFocusable(false).ToolTipText(FText::FromString(Shop::DesignName(i))).OnClicked_Lambda([this, i] { What = i; Build(); return FReply::Handled(); })[SNew(SDesignThumb).Design(i).Size(72)]];
+		V->AddSlot().AutoHeight().Padding(0, 6)[SNew(SBox).HeightOverride(250)[SNew(SScrollBox) + SScrollBox::Slot()[W]]];
 		Head(T(TEXT("Ink"), TEXT("جوهر"))); Choices(P.Num(), Ink, [&](int32 i) { return FString::Printf(TEXT("%s (%d)"), *T(P[i].Name), S->Stock[i]); }, HasInk);
 	}
 	if (Sv == EService::Piercing) { Head(T(TEXT("Jewellery"), TEXT("زیور"))); Choices(Look::Jewels, What, [](int32 i) { return Look::JewelName(i); }, [](int32) { return true; }); }
 	Head(Sv == EService::Laser ? T(TEXT("Which tattoo should go?"), TEXT("کدوم تتو پاک بشه؟")) : T(TEXT("Place"), TEXT("جای کار")));
-	Choices(Sv == EService::Piercing ? Look::PierceSpots : Look::TattooSpots, Spot, [&](int32 i) { return Look::SpotName(Sv, i); }, [&](int32 i) { return Sv != EService::Laser || Marked(i); });
+	Choices(Sv == EService::Piercing ? Look::PierceSpots : Look::TattooSpots, Spot, [&](int32 i) { return Look::SpotName(Sv, i); }, [&](int32 i) { return Sv == EService::Laser ? Marked(i) && Ink::Bare(St->Guest->Look, i) : Sv != EService::Tattoo || Ink::Bare(St->Guest->Look, i); });
 	const bool bReady = Spot >= 0 && (Sv != EService::Tattoo || Ink >= 0);
 	if (!bReady) V->AddSlot().AutoHeight().Padding(4)[UI::Text(Sv == EService::Laser ? T(TEXT("No tattoos to remove."), TEXT("تتویی برای پاک کردن نیست.")) : T(TEXT("You are out of ink."), TEXT("جوهر نداری.")), 14, UI::Bad)];
 	V->AddSlot().AutoHeight().Padding(4, 20, 4, 0)[SNew(SHorizontalBox)
@@ -380,6 +421,8 @@ void SPauseMenu::Construct(const FArguments& A)
 		+ SVerticalBox::Slot().AutoHeight()[SNew(SSlider).MinValue(.2f).MaxValue(3.f).Value(GI.IsValid() ? GI->Settings->Sensitivity : 1.f).OnValueChanged_Lambda([GI](float V) { if (GI.IsValid()) GI->Settings->Sensitivity = V; }).OnMouseCaptureEnd_Lambda([GI] { if (GI.IsValid()) GI->SaveSettings(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Music volume"), TEXT("بلندی موزیک")), 13, UI::Dim)]
 		+ SVerticalBox::Slot().AutoHeight()[MusicSlider(GI)]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Tattoo assist: how much it steadies your hand"), TEXT("دستیار تتو: چقدر دستت رو ثابت نگه داره")), 13, UI::Dim)]
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SSlider).Value(GI.IsValid() ? GI->Settings->Assist : .6f).OnValueChanged_Lambda([GI](float V) { if (GI.IsValid()) GI->Settings->Assist = V; }).OnMouseCaptureEnd_Lambda([GI] { if (GI.IsValid()) GI->SaveSettings(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 5)[LanguageButton(GI, [PC] { if (PC.IsValid()) PC->CloseUI(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Quit to the main menu"), TEXT("خروج به منوی اصلی")), [PC] { if (PC.IsValid()) UGameplayStatics::OpenLevel(PC.Get(), TEXT("/Game/Maps/L_Menu")); })]]]];
 }
@@ -440,29 +483,48 @@ void SMainMenu::Build()
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Quit"), TEXT("خروج")), [Me] { if (Me.IsValid()) UKismetSystemLibrary::QuitGame(Me->GetWorld(), nullptr, EQuitPreference::Quit, false); })]]]]];
 }
 
-// ================================================================== minigames
+// ================================================================== working on the body
 bool SMiniGame::Skilled(const TCHAR* Id) const { const AShopGameState* S = PC.IsValid() ? PC->GetWorld()->GetGameState<AShopGameState>() : nullptr; return S && S->Skilled(Id); }
 bool SMiniGame::Owned(const TCHAR* Id) const { const AShopGameState* S = PC.IsValid() ? PC->GetWorld()->GetGameState<AShopGameState>() : nullptr; return S && S->Has(Id); }
-void SMiniGame::NewMark() { Mark = FVector2f(FMath::FRandRange(-.35f, .35f), FMath::FRandRange(-.35f, .35f)); }
+AInkStage* SMiniGame::View() const { return PC.IsValid() ? PC->Work.Get() : nullptr; }
+FInkCanvas* SMiniGame::Skin() const { return PC.IsValid() && IsValid(PC->WorkOn) ? PC->WorkOn->Canvas() : nullptr; }
 void SMiniGame::Construct(const FArguments& A)
 {
-	PC = A._PC; Sv = A._Service; Ink = A._Ink; const auto& D = Shop::Designs(); Lines = D[A._Design % D.Num()].Strokes;
-	Tol = .045f * (Skilled(TEXT("Ink1")) ? 1.35f : 1.f) * (Owned(TEXT("ProMachine")) ? 1.3f : 1.f); NewMark();
-	if (Sv != EService::Piercing) for (auto& L : Lines) for (FVector2f& P : L) P *= .82f;
+	PC = A._PC; Sv = A._Service; const auto& D = Shop::Designs(); if (Sv != EService::Piercing) Lines = D[A._Design % D.Num()].Strokes;
+	if (const UShopGameInstance* GI = PC.IsValid() ? PC->GetGameInstance<UShopGameInstance>() : nullptr) Assist = FMath::Clamp(GI->Settings->Assist, 0.f, 1.f);
+	Hard = Sv == EService::Tattoo ? (Shop::Stars(A._Design) - 1) / 4.f : 0; Tol = FMath::Lerp(.042f, .036f, Hard) * (Skilled(TEXT("Ink1")) ? 1.35f : 1.f) * (Owned(TEXT("ProMachine")) ? 1.3f : 1.f);
+	if (Sv != EService::Piercing && IsValid(PC->WorkOn))
+	{
+		PC->WorkOn->Work(A._Look, A._Spot, A._InkI);
+		if (FInkCanvas* C = Skin())
+		{
+			if (Sv == EService::Tattoo) { for (const auto& L : Lines) for (int32 i = 1; i < L.Num(); ++i) C->Line(C->StencilA, L[i - 1], L[i], .011f, .008f, 1); }
+			else if (const FBodyMark* M = A._Look.Marks.FindByPredicate([&](const FBodyMark& X) { return X.Kind == 1 && X.Spot == A._Spot; })) { FBodyMark K = *M; K.bFresh = false; FInkCanvas::Finished(*C, K); Lines = Ink::Shape(K); }
+			PC->WorkOn->Push();
+		}
+	}
 	// even spacing, so every part of the design counts the same
-	if (Sv != EService::Piercing) for (const auto& L : Lines) for (int32 i = 1; i < L.Num(); ++i) { const float Len = (L[i] - L[i - 1]).Size(); const int32 N = FMath::Max(1, FMath::CeilToInt(Len / .03f)); for (int32 k = 0; k < N; ++k) Dots.Add({FMath::Lerp(L[i - 1], L[i], (float)k / N), Sv == EService::Laser ? 1.f : 0.f}); }
+	for (const auto& L : Lines) for (int32 i = 1; i < L.Num(); ++i) { const float Len = (L[i] - L[i - 1]).Size(); const int32 N = FMath::Max(1, FMath::CeilToInt(Len / .03f)); for (int32 k = 0; k < N; ++k) Dots.Add({FMath::Lerp(L[i - 1], L[i], (float)k / N), Sv == EService::Laser ? 1.f : 0.f}); }
+	What = A._Design; Where = A._Spot; bLady = A._Look.bFemale;
+	const FString Title = Sv == EService::Piercing ? Look::JewelName(A._Design) + TEXT("   ") + Look::SpotName(Sv, A._Spot) : Shop::DesignName(A._Design) + TEXT(" ") + StarsText(A._Design) + TEXT("   ") + Look::SpotName(Sv, A._Spot);
+	auto Work = [this] { return bDone ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible; };
 	ChildSlot[SNew(SOverlay)
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 24)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(22, 10))[SNew(SBox).MaxDesiredWidth(820)[UI::Text(LIVE(return Help()), 17)]]]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 24)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(22, 12))[SNew(SHorizontalBox)
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 20)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(22, 9)).Visibility_Lambda(Work)[SNew(SBox).MinDesiredWidth(640).MaxDesiredWidth(900)[SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(Title, 15, UI::Pink, true)] + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(LIVE(return Help()), 15)]]]]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 20)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(22, 10)).Visibility_Lambda(Work)[SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)[UI::Text(T(TEXT("Progress"), TEXT("پیشرفت")), 14)]
-			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(220)[UI::Bar(TAttribute<float>::CreateLambda([this] { return Progress(); }), UI::Good, 10)]]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(200)[UI::Bar(TAttribute<float>::CreateLambda([this] { return Progress(); }), UI::Good, 10)]]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(26, 0, 10, 0)[UI::Text(Sv == EService::Laser ? T(TEXT("Skin heat"), TEXT("داغی پوست")) : T(TEXT("Pain"), TEXT("درد مشتری")), 14)]
-			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(220)[UI::Bar(TAttribute<float>::CreateLambda([this] { return Pain; }), UI::Bad, 10)]]
-			+ SHorizontalBox::Slot().AutoWidth().Padding(26, 0, 0, 0)[UI::Btn(T(TEXT("Finish"), TEXT("تموم شد")), [this] { End(); }, true, TAttribute<bool>::CreateLambda([this] { return Sv != EService::Piercing && Progress() > .5f; }))]]]];
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(200)[UI::Bar(TAttribute<float>::CreateLambda([this] { return Pain; }), UI::Bad, 10)]]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(26, 0, 0, 0)[UI::Text(T(TEXT("Wheel: zoom   Right button: turn"), TEXT("چرخ ماوس: زوم   کلیک راست: چرخش دید")), 12, UI::Dim)]
+			+ SHorizontalBox::Slot().AutoWidth().Padding(26, 0, 0, 0)[UI::Btn(T(TEXT("Finish"), TEXT("تموم شد")), [this] { End(); }, true, TAttribute<bool>::CreateLambda([this] { return Sv != EService::Piercing && Progress() > .5f; }))]]]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 60)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(30, 14)).Visibility_Lambda([this] { return bDone ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			[UI::Text(LIVE(return FString::Printf(TEXT("%s  %d%%"), *(Final > .85f ? T(TEXT("Beautiful work!"), TEXT("عالی شد!")) : Final > .6f ? T(TEXT("Good work"), TEXT("خوب شد")) : T(TEXT("Could be cleaner"), TEXT("می‌تونست تمیزتر باشه"))), FMath::RoundToInt(Final * 100))), 24, FLinearColor::White, true)]]];
 }
 FString SMiniGame::Help() const
 {
 	if (Pain > .8f) return T(TEXT("Careful, let the customer rest!"), TEXT("مواظب باش، بذار مشتری استراحت کنه!"));
+	if (Sv == EService::Tattoo && bDown && Rate > 2.2f) return T(TEXT("Slower: a fast hand shakes"), TEXT("آروم‌تر: دست تند می‌لرزه"));
 	if (Sv == EService::Tattoo) return T(TEXT("Hold the left button and trace the purple stencil. Release to let the pain drop."), TEXT("کلیک چپ رو نگه دار و روی خط بنفش بکش. ول کنی، درد کم میشه."));
 	if (Sv == EService::Laser) return T(TEXT("Hold the left button and sweep over the ink. Don't stay in one place: skin burns."), TEXT("کلیک چپ رو نگه دار و روی جوهر حرکت بده. یه جا نمون، پوست می‌سوزه."));
 	return Stage == 0 ? T(TEXT("Click when the needle is right on the mark"), TEXT("وقتی سوزن دقیقاً روی علامته کلیک کن")) : T(TEXT("Click when the bar is in the green zone"), TEXT("وقتی نشونگر توی ناحیه سبزه کلیک کن"));
@@ -474,91 +536,112 @@ float SMiniGame::Progress() const
 }
 void SMiniGame::End()
 {
-	if (bDone) return; bDone = true; float Q;
+	if (bDone) return; bDone = true; bDown = false; float Q;
 	if (Sv == EService::Piercing) Q = (Score[0] + Score[1] + Score[2]) / 3;
-	else if (Sv == EService::Tattoo) Q = Progress() * (1 - 1.1f * (Travel > 0 ? Off / Travel : 1)) - Slips * .08f;
+	else if (Sv == EService::Tattoo) Q = Progress() * (1 - 1.1f * (Travel > 0 ? Off / Travel : 1)) - Slips * .08f - .4f * FMath::Clamp((Travel > 0 ? Wander / Travel : 1) / (Tol * 1.1f) - .15f, 0.f, 1.f);	// beside the line, and wobbly on it
 	else Q = Progress() * 1.05f - Slips * .15f;
-	if (PC.IsValid()) PC->FinishMiniGame(FMath::Clamp(Q, 0.f, 1.f), false);
+	Final = FMath::Clamp(Q, 0.f, 1.f); Shown = 0; if (AInkStage* W = View()) { W->HideTool(); W->Back(); if (Sv == EService::Piercing && IsValid(PC->WorkOn)) PC->WorkOn->Jewel(W->Target, bLady, Where, What); }		// lean back and look at it
+	if (FInkCanvas* C = Skin()) { C->Clear(C->StencilA, FIntRect(0, 0, C->Size, C->Size)); C->Dirty = FIntRect(0, 0, C->Size, C->Size); PC->WorkOn->Push(); }
 }
-FVector2f SMiniGame::ToCanvas(const FGeometry& Geo, const FVector2D& Screen) const
+void SMiniGame::Close() { if (PC.IsValid()) PC->FinishMiniGame(Final, false, Sv == EService::Tattoo ? Ink::Pack(Drawn) : TArray<uint32>()); }
+FVector2f SMiniGame::ToView(const FGeometry& Geo, const FVector2D& Screen) { const FVector2f L = FVector2f(Geo.AbsoluteToLocal(Screen)), S = FVector2f(Geo.GetLocalSize()); return (L - S / 2) / FMath::Max(S.Y / 2, 1.f); }
+FVector2f SMiniGame::Nearest(FVector2f P) const
 {
-	const FVector2f L = FVector2f(Geo.AbsoluteToLocal(Screen)), S = FVector2f(Geo.GetLocalSize()); return (L - S / 2) / (S.Y * .36f);
+	float Best = MAX_flt; FVector2f O = P;
+	for (const auto& L : Lines) for (int32 i = 1; i < L.Num(); ++i) { const FVector2f D = L[i] - L[i - 1]; const float Q = D.SizeSquared(); const FVector2f X = L[i - 1] + D * (Q > 1e-9f ? FMath::Clamp(((P - L[i - 1]) | D) / Q, 0.f, 1.f) : 0.f); const float R = (X - P).SizeSquared(); if (R < Best) { Best = R; O = X; } }
+	return O;
+}
+/** The assist: close to the stencil the needle leans towards it, further away the hand is on its own. */
+FVector2f SMiniGame::Guided(FVector2f H) const { const FVector2f N = Nearest(H); const float D = (N - H).Size(), Reach = .13f; return D < Reach ? H + (N - H) * (.75f * Assist * (1 - FMath::Square(D / Reach))) : H; }
+void SMiniGame::Draw(FVector2f To)
+{
+	const float Len = (To - Last).Size(); if (Len < .004f || Drawn.IsEmpty()) return; const int32 N = FMath::Clamp(FMath::CeilToInt(Len / .015f), 1, 64);
+	for (int32 k = 1; k <= N; ++k)
+	{
+		const FVector2f P = FMath::Lerp(Last, To, (float)k / N); const float Best = (Nearest(P) - P).Size(); for (FDot& D : Dots) if ((D.P - P).SizeSquared() < Tol * Tol) D.V = 1;
+		Travel += Len / N; Wander += FMath::Min(Best, .1f) * Len / N; if (Best > Tol) Off += Len / N;
+	}
+	if (FInkCanvas* C = Skin()) { C->Line(C->InkA, Last, To, Ink::LineR, .008f, 1); C->Line(C->RedA, Last, To, Ink::LineR, .07f, .75f); }
+	Drawn.Last().Add(To); Moved += Len; Last = To;
 }
 FReply SMiniGame::OnMouseButtonDown(const FGeometry& Geo, const FPointerEvent& E)
 {
-	if (E.GetEffectingButton() != EKeys::LeftMouseButton || bDone) return FReply::Unhandled();
-	Mouse = Last = ToCanvas(Geo, E.GetScreenSpacePosition()); bDown = true;
+	AInkStage* W = View(); if (bDone) { if (Shown > .6f) Close(); return FReply::Handled(); } if (!W) return FReply::Unhandled();
+	if (E.GetEffectingButton() == EKeys::RightMouseButton) { if (bDown) return FReply::Handled(); bTurn = true; return FReply::Handled().CaptureMouse(SharedThis(this)); }
+	if (E.GetEffectingButton() != EKeys::LeftMouseButton || bTurn) return FReply::Unhandled();
 	if (Sv == EService::Piercing)
 	{
 		if (Stage == 0) { AimScore = FMath::Clamp(1.12f - (Aim - Mark).Size() * 3.2f, 0.f, 1.f); Stage = 1; Time = 0; }
-		else { const float X = FMath::Abs(FMath::Sin(Time * 3.1f)); Score[Round] = AimScore * .5f + FMath::Clamp(1.1f - X * 1.7f, 0.f, 1.f) * .5f; Pain = FMath::Min(1.f, Pain + .15f + (1 - Score[Round]) * .3f); Stage = 0; Time = 0; NewMark(); if (++Round >= 3) { Round = 2; Stage = 2; End(); } }
+		else { const float X = FMath::Abs(FMath::Sin(Time * 3.1f)); Score[Round] = AimScore * .5f + FMath::Clamp(1.1f - X * 1.7f, 0.f, 1.f) * .5f; Pain = FMath::Min(1.f, Pain + .15f + (1 - Score[Round]) * .3f); Stage = 0; Time = 0; if (++Round >= 3) { Round = 2; Stage = 2; End(); } }
 		return FReply::Handled();
 	}
-	if (Sv == EService::Tattoo) Drawn.AddDefaulted_GetRef().Add(Mouse);
+	FVector2f P; bOver = W->FromView(ToView(Geo, E.GetScreenSpacePosition()), P); if (!bOver) return FReply::Handled();
+	Mouse = P; Needle = Last = Sv == EService::Tattoo ? Guided(P) : P; bDown = true; Shake = FVector2f::ZeroVector; if (Sv == EService::Tattoo) Drawn.AddDefaulted_GetRef().Add(Needle);
 	return FReply::Handled().CaptureMouse(SharedThis(this));
 }
-FReply SMiniGame::OnMouseButtonUp(const FGeometry&, const FPointerEvent&) { bDown = false; return HasMouseCapture() ? FReply::Handled().ReleaseMouseCapture() : FReply::Handled(); }
+FReply SMiniGame::OnMouseButtonUp(const FGeometry&, const FPointerEvent& E)
+{
+	if (E.GetEffectingButton() == EKeys::RightMouseButton) bTurn = false; else bDown = false;
+	return HasMouseCapture() && !bDown && !bTurn ? FReply::Handled().ReleaseMouseCapture() : FReply::Handled();
+}
+FReply SMiniGame::OnMouseWheel(const FGeometry&, const FPointerEvent& E) { if (AInkStage* W = View()) if (!bDone && !bDown) W->Zoom(E.GetWheelDelta()); return FReply::Handled(); }
 FReply SMiniGame::OnMouseMove(const FGeometry& Geo, const FPointerEvent& E)
 {
-	Mouse = ToCanvas(Geo, E.GetScreenSpacePosition()); if (!bDown || Sv != EService::Tattoo || Drawn.IsEmpty()) return FReply::Handled();
-	const float Len = (Mouse - Last).Size(); if (Len < .006f) return FReply::Handled();
-	const int32 N = FMath::Clamp(FMath::CeilToInt(Len / .015f), 1, 64);
-	for (int32 k = 1; k <= N; ++k)
-	{
-		const FVector2f P = FMath::Lerp(Last, Mouse, (float)k / N); float Best = 9;
-		for (FDot& D : Dots) { const float R = (D.P - P).Size(); Best = FMath::Min(Best, R); if (R < Tol) D.V = 1; }
-		Travel += Len / N; if (Best > Tol) Off += Len / N;
-	}
-	Drawn.Last().Add(Mouse); Last = Mouse; return FReply::Handled();
+	AInkStage* W = View(); if (!W || bDone) return FReply::Handled();
+	if (bTurn) { W->Orbit(FVector2f(E.GetCursorDelta()) * FVector2f(.25f, -.25f)); return FReply::Handled(); }
+	FVector2f P; bOver = W->FromView(ToView(Geo, E.GetScreenSpacePosition()), P); if (!bOver) { bDown &= Sv != EService::Tattoo; return FReply::Handled(); }		// off the skin: the needle lifts
+	Mouse = P; if (Sv != EService::Tattoo) { Needle = P; return FReply::Handled(); }
+	Needle = Guided(P) + (bDown ? Shake : FVector2f::ZeroVector); if (bDown) Draw(Needle); return FReply::Handled();
 }
 void SMiniGame::Tick(const FGeometry& Geo, const double Now, const float Dt)
 {
-	SCompoundWidget::Tick(Geo, Now, Dt); if (bDone) return; Time += Dt;
-	if (Sv == EService::Piercing) { const float V = Skilled(TEXT("Prc1")) ? .7f : 1.f; Aim = Mark + FVector2f(FMath::Sin(Time * 2.3f * V) * .42f, FMath::Sin(Time * 3.4f * V + .6f) * .3f); return; }
-	if (Sv == EService::Tattoo) Pain += bDown ? Dt * .085f : -Dt * .30f;
+	SCompoundWidget::Tick(Geo, Now, Dt); AInkStage* W = View(); if (W) W->Aspect = FMath::Max(.2f, (float)(Geo.GetLocalSize().X / FMath::Max(Geo.GetLocalSize().Y, 1.f)));
+	if (bDone) { if ((Shown += Dt) > 2.6f) Close(); return; } Time += Dt;
+	if (Sv == EService::Piercing) { const float V = Skilled(TEXT("Prc1")) ? .7f : 1.f; if (Stage == 0) Aim = Mark + FVector2f(FMath::Sin(Time * 2.3f * V) * .62f, FMath::Sin(Time * 3.4f * V + .6f) * .45f); if (W) W->HoldTool(Aim, Stage == 1, Pain); return; }
+	if (Sv == EService::Tattoo)
+	{
+		Pain += bDown ? Dt * .085f : -Dt * .30f; Rate = FMath::Lerp(Rate, Moved / FMath::Max(Dt, .001f), FMath::Min(1.f, Dt * 8)); Moved = 0;
+		// skin is never quite still, fine work shows it more; a rushing hand trembles, and a customer in pain does not lie still
+		const float Amp = FMath::Lerp(.006f, .014f, Hard) + FMath::Clamp((Rate - 1.7f) * .022f, 0.f, .05f) + FMath::Clamp((Pain - .65f) * .11f, 0.f, .04f); Shake = FVector2f(FMath::Sin(Time * 23) + .7f * FMath::Sin(Time * 41 + 1), FMath::Cos(Time * 19) + .7f * FMath::Sin(Time * 37)) * Amp * .7f;
+	}
 	else if (bDown)
 	{
-		const float R = Skilled(TEXT("Las2")) ? .17f : .115f; bool bInk = false;
-		for (FDot& D : Dots) if ((D.P - Mouse).Size() < R && D.V > 0) { D.V = FMath::Max(0.f, D.V - Dt * 2.4f); bInk = true; }
+		const float R = Skilled(TEXT("Las2")) ? .19f : .135f, Take = Dt * 2.4f; bool bInk = false; if (FInkCanvas* C = Skin()) C->Burn(Mouse, R * 1.15f, Take);
+		for (FDot& D : Dots) if ((D.P - Mouse).Size() < R && D.V > 0) { D.V = FMath::Max(0.f, D.V - Take); bInk = true; }
 		const float Move = (Mouse - Last).Size() / FMath::Max(Dt, .001f); Last = Mouse;	// staying still or firing at bare skin heats faster
 		Pain += Dt * (Move < .15f ? .5f : .15f) * (bInk ? 1.f : 1.35f) * (Skilled(TEXT("Las1")) ? .65f : 1.f);
 	}
 	else Pain -= Dt * .32f;
 	if (Pain >= 1) { ++Slips; Pain = .55f; bDown = false; }
-	Pain = FMath::Clamp(Pain, 0.f, 1.f); if (Progress() > .985f) End();
+	Pain = FMath::Clamp(Pain, 0.f, 1.f); if (W && Sv == EService::Tattoo) { if (bOver && !bTurn) W->HoldTool(Needle, bDown, Pain); else W->HideTool(); }
+	if (IsValid(PC->WorkOn)) PC->WorkOn->Push(); if (Progress() > .985f) End();
 }
 int32 SMiniGame::OnPaint(const FPaintArgs& Args, const FGeometry& Geo, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 L, const FWidgetStyle& Style, bool bEn) const
 {
-	const FVector2f S = FVector2f(Geo.GetLocalSize()); const float K = S.Y * .36f; auto At = [&](FVector2f P) { return S / 2 + P * K; };
+	const AInkStage* W = View(); if (bDone || !W) return SCompoundWidget::OnPaint(Args, Geo, Cull, Out, L, Style, bEn);
+	const FVector2f S = FVector2f(Geo.GetLocalSize()); const float K = S.Y * .36f; auto At = [&](FVector2f P) { return S / 2 + W->ToView(P) * S.Y / 2; };
 	auto Box = [&](FVector2f C, FVector2f H, const FSlateBrush* B, FLinearColor Col) { FSlateDrawElement::MakeBox(Out, L, Geo.ToPaintGeometry(H * 2, FSlateLayoutTransform(C - H)), B, ESlateDrawEffect::None, Col); };
-	auto Line = [&](const TArray<FVector2f>& P, FLinearColor Col, float W) { if (P.Num() < 2) return; TArray<FVector2f> Q; Q.Reserve(P.Num()); for (const auto& X : P) Q.Add(At(X)); FSlateDrawElement::MakeLines(Out, L, Geo.ToPaintGeometry(), MoveTemp(Q), ESlateDrawEffect::None, Col, true, W); };
-	auto Ring = [&](FVector2f C, float R, FLinearColor Col, float W) { TArray<FVector2f> P; for (int32 i = 0; i <= 40; ++i) P.Add(C + FVector2f(FMath::Cos(i * PI / 20), FMath::Sin(i * PI / 20)) * R); Line(P, Col, W); };
-	static FSlateRoundedBoxBrush Skin(FLinearColor::White, 60.f); static FSlateRoundedBoxBrush Round8(FLinearColor::White, 6.f);
-	Box(S / 2, S / 2, UI::Solid(), FLinearColor(0, 0, 0, .72f)); ++L;
-	const FLinearColor Tone = FMath::Lerp(FLinearColor(.72f, .42f, .29f), FLinearColor(.80f, .20f, .15f), Pain * .55f);
-	Box(S / 2 + FVector2f(0, 8), FVector2f(K * 1.27f, K * 1.13f), &Skin, FLinearColor(0, 0, 0, .5f)); ++L; Box(S / 2, FVector2f(K * 1.25f, K * 1.1f), &Skin, Tone); ++L;
-	for (int32 i = 0; i < 70; ++i) Box(At(FVector2f(FMath::Frac(i * .618034f) * 2.3f - 1.15f, FMath::Frac(i * .754877f) * 2 - 1)), FVector2f(1.2f, 1.2f), &Round8, FLinearColor(.42f, .19f, .11f, .35f));	// pores
-	++L;
+	auto Ring = [&](FVector2f C, float R, FLinearColor Col, float Wd) { TArray<FVector2f> Q; for (int32 i = 0; i <= 40; ++i) Q.Add(At(C + FVector2f(FMath::Cos(i * PI / 20), FMath::Sin(i * PI / 20)) * R)); FSlateDrawElement::MakeLines(Out, L, Geo.ToPaintGeometry(), MoveTemp(Q), ESlateDrawEffect::None, Col, true, Wd); };
+	static FSlateRoundedBoxBrush Round8(FLinearColor::White, 6.f);
 	if (Sv == EService::Tattoo)
 	{
-		for (const auto& P : Lines) Line(P, FLinearColor(.25f, .08f, .55f, .55f), 3.f); ++L;
-		for (const auto& P : Drawn) Line(P, FLinearColor(.15f, .02f, .03f, .30f), 9.f); ++L; for (const auto& P : Drawn) Line(P, Ink, 4.5f); ++L;
-		const FVector2f N = At(Mouse), J = bDown ? FVector2f(FMath::FRandRange(-1.f, 1.f), FMath::FRandRange(-1.f, 1.f)) : FVector2f::ZeroVector;	// needle vibration
-		TArray<FVector2f> A = {N + J, N + J + FVector2f(24, -46)}, B = {A[1], A[1] + FVector2f(48, -92)};
-		FSlateDrawElement::MakeLines(Out, L, Geo.ToPaintGeometry(), A, ESlateDrawEffect::None, FLinearColor(.75f, .76f, .8f), true, 4.f); FSlateDrawElement::MakeLines(Out, L, Geo.ToPaintGeometry(), B, ESlateDrawEffect::None, FLinearColor(.62f, .36f, .08f), true, 22.f);
+		if (!bDown && Assist > 0 && Dots.Num())	// where to go on: the nearest bit of the stencil without ink
+		{
+			const FDot* B = nullptr; float Best = MAX_flt; for (const FDot& D : Dots) if (D.V < 1) { const float R = (D.P - Mouse).SizeSquared(); if (R < Best) { Best = R; B = &D; } }
+			if (B) Ring(B->P, .05f + .02f * FMath::Sin(Time * 6), UI::Cyan.CopyWithNewOpacity(.9f), 2.5f);
+		}
 	}
 	else if (Sv == EService::Laser)
 	{
-		for (const FDot& D : Dots) if (D.V > .02f) Box(At(D.P), FVector2f(5.5f, 5.5f), &Round8, Ink.CopyWithNewOpacity(D.V * .92f)); ++L;
-		const float R = Skilled(TEXT("Las2")) ? .17f : .115f; Ring(Mouse, R, UI::Cyan, 3); if (bDown && FMath::Frac(Time * 9) < .5f) Box(At(Mouse), FVector2f(R * K * .8f), &Skin, FLinearColor(.5f, .9f, 1, .75f));
+		if (bOver) { const float R = Skilled(TEXT("Las2")) ? .19f : .135f; Ring(Mouse, R, UI::Cyan, 3); if (bDown && FMath::Frac(Time * 9) < .5f) Ring(Mouse, R * .5f, FLinearColor(.7f, .95f, 1, .8f), S.Y * .02f); }
 	}
 	else
 	{
-		Box(At(Mark), FVector2f(6, 6), &Round8, FLinearColor(.2f, .05f, .5f)); Ring(Mark, .10f, FLinearColor(.2f, .05f, .5f, .5f), 2); ++L;
-		if (Stage == 0) { Ring(Aim, .07f, UI::Pink, 3); Line({Aim - FVector2f(.12f, 0), Aim + FVector2f(.12f, 0)}, UI::Pink, 2); Line({Aim - FVector2f(0, .12f), Aim + FVector2f(0, .12f)}, UI::Pink, 2); }
+		Box(At(Mark), FVector2f(5, 5), &Round8, FLinearColor(.2f, .05f, .5f)); Ring(Mark, .14f, FLinearColor(.35f, .12f, .8f, .8f), 2); ++L;
+		if (Stage == 0) Ring(Aim, .09f, UI::Pink, 3);
 		else
 		{
-			const FVector2f C = At(FVector2f(0, .8f)); Box(C, FVector2f(K * .8f, 15), &Round8, FLinearColor(.02f, .02f, .03f)); ++L; Box(C, FVector2f(K * .8f * .28f, 15), &Round8, FLinearColor(.75f, .55f, .05f)); ++L;
+			const FVector2f C = S / 2 + FVector2f(0, K * .8f); Box(C, FVector2f(K * .8f, 15), &Round8, FLinearColor(.02f, .02f, .03f)); ++L; Box(C, FVector2f(K * .8f * .28f, 15), &Round8, FLinearColor(.75f, .55f, .05f)); ++L;
 			Box(C, FVector2f(K * .8f * .1f, 15), &Round8, UI::Good); ++L; Box(C + FVector2f(FMath::Sin(Time * 3.1f) * K * .8f, 0), FVector2f(4, 22), &Round8, FLinearColor::White);
 		}
 	}

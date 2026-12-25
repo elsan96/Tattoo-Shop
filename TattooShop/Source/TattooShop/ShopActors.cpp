@@ -137,7 +137,7 @@ FString AStation::Prompt(const AShopCharacter* Who) const
 	{
 		if (Service() != EService::Laser && (S->Stock[Shop::ProductIndex(TEXT("Needle"))] < 1 || S->Stock[Shop::ProductIndex(TEXT("Glove"))] < 1)) return Shop::T(TEXT("Out of needles or gloves: order more"), TEXT("سوزن یا دستکش تموم شده، سفارش بده"));
 		if (Service() == EService::Tattoo && S->Stock[Client->Ink] < 1) return Shop::T(TEXT("You are out of: "), TEXT("تموم شده: ")) + Shop::T(Shop::Products()[Client->Ink].Name);
-		return Service() == EService::Tattoo ? Shop::T(TEXT("Start the tattoo: "), TEXT("شروع تتو: ")) + Shop::T(Shop::Products()[Client->Ink].Name) : Service() == EService::Piercing ? Shop::T(TEXT("Start the piercing"), TEXT("شروع پیرسینگ")) : Shop::T(TEXT("Start the laser session"), TEXT("شروع لیزر"));
+		return Service() == EService::Tattoo ? Shop::T(TEXT("Start the tattoo: "), TEXT("شروع تتو: ")) + Shop::DesignName(Client->Design) + Shop::T(TEXT(", "), TEXT("، ")) + Look::SpotName(EService::Tattoo, Client->Spot) + Shop::T(TEXT(", "), TEXT("، ")) + Shop::T(Shop::Products()[Client->Ink].Name) : Service() == EService::Piercing ? Shop::T(TEXT("Start the piercing"), TEXT("شروع پیرسینگ")) : Shop::T(TEXT("Start the laser session"), TEXT("شروع لیزر"));
 	}
 	if (Client || Artist) return {};
 	if (Guest) return Guest == Who ? FString() : Service() == EService::Tattoo ? Shop::T(TEXT("Tattoo your friend"), TEXT("تتو زدن برای دوستت")) : Service() == EService::Piercing ? Shop::T(TEXT("Pierce your friend"), TEXT("پیرسینگ زدن برای دوستت")) : Shop::T(TEXT("Remove your friend's tattoo"), TEXT("پاک کردن تتوی دوستت"));
@@ -187,7 +187,7 @@ ACustomer::ACustomer()
 void ACustomer::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-	DOREPLIFETIME(ACustomer, Look); DOREPLIFETIME(ACustomer, State); DOREPLIFETIME(ACustomer, Want); DOREPLIFETIME(ACustomer, Design); DOREPLIFETIME(ACustomer, Ink); DOREPLIFETIME(ACustomer, Patience);
+	DOREPLIFETIME(ACustomer, Look); DOREPLIFETIME(ACustomer, State); DOREPLIFETIME(ACustomer, Want); DOREPLIFETIME(ACustomer, Design); DOREPLIFETIME(ACustomer, Spot); DOREPLIFETIME(ACustomer, Marks); DOREPLIFETIME(ACustomer, Ink); DOREPLIFETIME(ACustomer, Patience);
 	DOREPLIFETIME(ACustomer, MoveSpeed); DOREPLIFETIME(ACustomer, Basket); DOREPLIFETIME(ACustomer, Bill); DOREPLIFETIME(ACustomer, Special); DOREPLIFETIME(ACustomer, Station);
 }
 void ACustomer::BeginPlay()
@@ -199,8 +199,14 @@ void ACustomer::BeginPlay()
 void ACustomer::OnRep_Look()
 {
 	if (Look == 255) return;
-	const FLook L = FLook::Random(Look); Dress->Dress(Body, L); Anims.Reset(); for (int32 i = 0; i < 4; ++i) Anims.Add(UShopBody::Anim(L, i));	// the same wardrobe the players use
+	const FLook L = Shown(); Jewels = 0; for (const FBodyMark& M : Marks) Jewels += M.Kind == 2; Dress->Dress(Body, L); Anims.Reset(); for (int32 i = 0; i < 4; ++i) Anims.Add(UShopBody::Anim(L, i));	// the same wardrobe the players use
 	Playing = -1;
+}
+FLook ACustomer::Shown() const { FLook L = FLook::Random(Look); L.Marks.Append(Marks); return L; }
+void ACustomer::OnRep_Marks()
+{
+	if (Look == 255 || !Body->GetSkeletalMeshAsset()) return; int32 N = 0; for (const FBodyMark& M : Marks) N += M.Kind == 2;
+	if (N != Jewels) OnRep_Look(); else Dress->EndWork(Shown());	// new jewellery needs new parts, ink only a new picture
 }
 void ACustomer::Go(ECustomerState S, const FVector& To, float FaceYaw)
 {
@@ -245,7 +251,7 @@ FString ACustomer::Prompt(const AShopCharacter* Who) const
 	if (State == ECustomerState::AtDesk && MoveSpeed < 1)
 	{
 		const FString W = Want == EService::Tattoo ? Shop::T(TEXT("Book the tattoo"), TEXT("قبول مشتری تتو")) : Want == EService::Piercing ? Shop::T(TEXT("Book the piercing"), TEXT("قبول مشتری پیرسینگ")) : Shop::T(TEXT("Book the laser session"), TEXT("قبول مشتری لیزر"));
-		const AShopGameState* S = GS(this); return !S ? W : (Special == 1 ? FString(TEXT("★ ")) : FString()) + W + (Want == EService::Tattoo ? TEXT(" - ") + Shop::T(Shop::Products()[Ink].Name) : FString()) + TEXT(" (") + Shop::Money(FMath::RoundToInt(S->ServicePrice(Want) * (Want == EService::Tattoo ? Shop::InkPay(Ink) : 1.f))) + TEXT(")");
+		const AShopGameState* S = GS(this); return !S ? W : (Special == 1 ? FString(TEXT("★ ")) : FString()) + W + (Want == EService::Tattoo ? TEXT(" - ") + Shop::DesignName(Design) + TEXT(" ") + FString::ChrN(Shop::Stars(Design), TEXT('★')) + Shop::T(TEXT(", "), TEXT("، ")) + Shop::T(Shop::Products()[Ink].Name) : FString()) + TEXT(" (") + Shop::Money(S->JobPrice(Want, Design, Ink)) + TEXT(")");
 	}
 	if (State == ECustomerState::AtRegister && Bill > 0 && MoveSpeed < 1) return Shop::T(TEXT("Check out: "), TEXT("حساب کردن: ")) + Shop::Money(Bill);
 	if (State == ECustomerState::OnStation && Station) return Station->Prompt(Who);

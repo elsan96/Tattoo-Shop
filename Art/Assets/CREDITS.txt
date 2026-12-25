@@ -20,6 +20,12 @@ Clothes and shoes, from the asset packs of the MakeHuman community (http://www.m
   EWS: striped shirt; DressUpDoc: Mary Jane shoes; Scailman: platform boots - from packs published as CC BY
   MRT (toigo), Namuhekam, Cortu and the MakeHuman team: other clothes, shoes, hats and the bodies - CC0
 
+Tattoo designs
+  Most of the ready tattoo designs are line drawings made from icons of https://game-icons.net (CC BY 3.0), changed for this game: traced, simplified and turned into strokes.
+  Icons made by Lorc (http://lorcblog.blogspot.com), Delapouite (http://delapouite.com), Andy Meneely (http://www.se.rit.edu/~andy/), Carl Olsen (https://twitter.com/unstoppableCarl),
+    Caro Asercion, Cathelineau, DarkZaitzev (http://darkzaitzev.deviantart.com), Faithtoken (http://fungustoken.deviantart.com), Kier Heyl, Lucas, Pepijn Poolman, Quoting,
+    Sbed (http://opengameart.org/content/95-game-icons), Skoll, Sparker (http://citizenparker.com), Starseeker, Zajkonur and various artists
+
 Hair
   Based on the MakeHuman hair editor pack by Tomas Klecer - CC0
 

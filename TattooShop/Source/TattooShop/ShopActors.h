@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "ShopData.h"
+#include "ShopBody.h"
 #include "ShopActors.generated.h"
 
 class ACustomer; class AShopCharacter; class AShopGameState; class UStaticMeshComponent; class USkeletalMeshComponent; class UInstancedStaticMeshComponent; class UAnimSequence;
@@ -113,7 +114,9 @@ public:
 	UPROPERTY(ReplicatedUsing = OnRep_Look) uint8 Look = 255;
 	UPROPERTY(Replicated) ECustomerState State = ECustomerState::Arriving;
 	UPROPERTY(Replicated) EService Want = EService::None;
-	UPROPERTY(Replicated) uint8 Design = 0;
+	UPROPERTY(Replicated) uint16 Design = 0;
+	UPROPERTY(Replicated) uint8 Spot = 0;		// where on the body the work happens
+	UPROPERTY(ReplicatedUsing = OnRep_Marks) TArray<FBodyMark> Marks;	// tattoos this customer has, the ones made here included
 	UPROPERTY(Replicated) uint8 Ink = 0;			// product index of the ink this customer wants
 	UPROPERTY(Replicated) float Patience = 1;		// 1..0
 	UPROPERTY(Replicated) float MoveSpeed = 0;
@@ -125,6 +128,9 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = Shop) TObjectPtr<USkeletalMeshComponent> Body;
 	UPROPERTY() TObjectPtr<class UShopBody> Dress;
 	UFUNCTION() void OnRep_Look();
+	UFUNCTION() void OnRep_Marks();
+	/** The person as dressed, with every mark. */
+	FLook Shown() const;
 	FString Prompt(const AShopCharacter* Who) const;
 
 	// server only
@@ -137,6 +143,6 @@ public:
 private:
 	TArray<FVector> Path; float EndYaw = 0;
 	UPROPERTY() TArray<TObjectPtr<UAnimSequence>> Anims;	// idle walk sit lie
-	int32 Playing = -1; FVector LastPos; float ShownSpeed = 0;
+	int32 Playing = -1, Jewels = 0; FVector LastPos; float ShownSpeed = 0;
 	void Animate(float Dt);
 };

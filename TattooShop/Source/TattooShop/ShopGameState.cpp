@@ -18,8 +18,16 @@ void AShopGameState::BeginPlay() { Super::BeginPlay(); if (GetNetMode() != NM_De
 bool AShopGameState::KnowsDesign(int32 I) const
 {
 	const auto& D = Shop::Designs(); if (!D.IsValidIndex(I)) return false;
+	return StreetArt(I) ? Art.Contains(FName(*D[I].Name)) : D[I].Level <= Level;
+}
+bool AShopGameState::StreetArt(int32 I)
+{
 	static const TSet<FString> Street = {TEXT("Rose"), TEXT("Dagger"), TEXT("Snake"), TEXT("Butterfly"), TEXT("Eye"), TEXT("Mandala"), TEXT("Wave")};
-	return !Street.Contains(D[I].Name) || Art.Contains(FName(*D[I].Name));
+	return I >= 0 && I < 12 && Street.Contains(Shop::Designs()[I].Name);
+}
+int32 AShopGameState::JobPrice(EService S, int32 Design, int32 Ink) const
+{
+	const auto& D = Shop::Designs(); return FMath::RoundToInt(ServicePrice(S) * (S == EService::Tattoo && D.IsValidIndex(Design) ? D[Design].Pay / 100.f * Shop::InkPay(Ink) : 1.f));
 }
 float AShopGameState::DayFactor(int32 I) const { FRandomStream R(Day * 7919 + I * 104729); R.FRand(); return R.FRandRange(.85f, 1.2f); }
 int32 AShopGameState::Deal() const
@@ -113,7 +121,7 @@ void UShopGameInstance::Init()
 	Super::Init();
 	Settings = Cast<UShopSettings>(UGameplayStatics::LoadGameFromSlot(Slot(TEXT("Settings")), 0));
 	if (!Settings) Settings = NewObject<UShopSettings>(this);
-	Shop::bPersian = Settings->bPersian && !FParse::Param(FCommandLine::Get(), TEXT("ShopEnglish"));
+	Shop::bPersian = (Settings->bPersian || FParse::Param(FCommandLine::Get(), TEXT("ShopPersian"))) && !FParse::Param(FCommandLine::Get(), TEXT("ShopEnglish"));
 	if (GEngine) GEngine->OnNetworkFailure().AddWeakLambda(this, [this](UWorld*, UNetDriver*, ENetworkFailure::Type, const FString& E) { LastError = E; });
 	if (GEngine) GEngine->OnTravelFailure().AddWeakLambda(this, [this](UWorld*, ETravelFailure::Type, const FString& E) { LastError = E; });
 }
