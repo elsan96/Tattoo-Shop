@@ -1,0 +1,513 @@
+{
+ "Black": {
+  "color": [
+   0.012,
+   0.012,
+   0.015
+  ],
+  "metal": 0,
+  "rough": 0.55,
+  "glow": 0
+ },
+ "Leather": {
+  "color": [
+   0.02,
+   0.018,
+   0.02
+  ],
+  "metal": 0,
+  "rough": 0.38,
+  "glow": 0,
+  "tex": [
+   "Leather",
+   2.2,
+   0,
+   1,
+   0.1053
+  ]
+ },
+ "RedLeather": {
+  "color": [
+   0.3,
+   0.012,
+   0.02
+  ],
+  "metal": 0,
+  "rough": 0.36,
+  "glow": 0,
+  "tex": [
+   "Leather",
+   2.2,
+   0,
+   0.9,
+   0.1053
+  ]
+ },
+ "Charcoal": {
+  "color": [
+   0.045,
+   0.047,
+   0.055
+  ],
+  "metal": 0,
+  "rough": 0.6,
+  "glow": 0
+ },
+ "White": {
+  "color": [
+   0.78,
+   0.78,
+   0.76
+  ],
+  "metal": 0,
+  "rough": 0.45,
+  "glow": 0
+ },
+ "Cream": {
+  "color": [
+   0.62,
+   0.52,
+   0.38
+  ],
+  "metal": 0,
+  "rough": 0.7,
+  "glow": 0
+ },
+ "Chrome": {
+  "color": [
+   0.72,
+   0.73,
+   0.75
+  ],
+  "metal": 1,
+  "rough": 0.16,
+  "glow": 0
+ },
+ "Steel": {
+  "color": [
+   0.38,
+   0.39,
+   0.41
+  ],
+  "metal": 1,
+  "rough": 0.36,
+  "glow": 0
+ },
+ "Gold": {
+  "color": [
+   0.85,
+   0.55,
+   0.17
+  ],
+  "metal": 1,
+  "rough": 0.22,
+  "glow": 0
+ },
+ "Wood": {
+  "color": [
+   0.2,
+   0.08,
+   0.03
+  ],
+  "metal": 0,
+  "rough": 0.55,
+  "glow": 0,
+  "tex": [
+   "Walnut",
+   0.9,
+   0,
+   1,
+   0.1591
+  ]
+ },
+ "DarkWood": {
+  "color": [
+   0.065,
+   0.028,
+   0.014
+  ],
+  "metal": 0,
+  "rough": 0.5,
+  "glow": 0,
+  "tex": [
+   "DarkWalnut",
+   0.9,
+   0,
+   1,
+   0.3178
+  ]
+ },
+ "Red": {
+  "color": [
+   0.55,
+   0.02,
+   0.025
+  ],
+  "metal": 0,
+  "rough": 0.45,
+  "glow": 0
+ },
+ "Teal": {
+  "color": [
+   0.01,
+   0.24,
+   0.25
+  ],
+  "metal": 0,
+  "rough": 0.45,
+  "glow": 0
+ },
+ "Purple": {
+  "color": [
+   0.16,
+   0.03,
+   0.36
+  ],
+  "metal": 0,
+  "rough": 0.45,
+  "glow": 0
+ },
+ "Green": {
+  "color": [
+   0.05,
+   0.22,
+   0.045
+  ],
+  "metal": 0,
+  "rough": 0.7,
+  "glow": 0
+ },
+ "Yellow": {
+  "color": [
+   0.8,
+   0.45,
+   0.03
+  ],
+  "metal": 0,
+  "rough": 0.45,
+  "glow": 0
+ },
+ "Pink": {
+  "color": [
+   0.75,
+   0.08,
+   0.28
+  ],
+  "metal": 0,
+  "rough": 0.45,
+  "glow": 0
+ },
+ "Blue": {
+  "color": [
+   0.03,
+   0.12,
+   0.5
+  ],
+  "metal": 0,
+  "rough": 0.45,
+  "glow": 0
+ },
+ "Cardboard": {
+  "color": [
+   0.4,
+   0.23,
+   0.1
+  ],
+  "metal": 0,
+  "rough": 0.85,
+  "glow": 0
+ },
+ "Paper": {
+  "color": [
+   0.76,
+   0.68,
+   0.52
+  ],
+  "metal": 0,
+  "rough": 0.85,
+  "glow": 0
+ },
+ "Terracotta": {
+  "color": [
+   0.42,
+   0.12,
+   0.05
+  ],
+  "metal": 0,
+  "rough": 0.8,
+  "glow": 0
+ },
+ "Glass": {
+  "color": [
+   0.75,
+   0.88,
+   0.92
+  ],
+  "metal": 0,
+  "rough": 0.05,
+  "glow": 0
+ },
+ "Mirror": {
+  "color": [
+   0.9,
+   0.9,
+   0.92
+  ],
+  "metal": 1,
+  "rough": 0.02,
+  "glow": 0
+ },
+ "NeonPink": {
+  "color": [
+   1,
+   0.05,
+   0.35
+  ],
+  "metal": 0,
+  "rough": 0.4,
+  "glow": 9
+ },
+ "NeonBlue": {
+  "color": [
+   0.05,
+   0.55,
+   1
+  ],
+  "metal": 0,
+  "rough": 0.4,
+  "glow": 9
+ },
+ "LightWarm": {
+  "color": [
+   1,
+   0.82,
+   0.58
+  ],
+  "metal": 0,
+  "rough": 0.4,
+  "glow": 7
+ },
+ "Screen": {
+  "color": [
+   0.06,
+   0.45,
+   0.62
+  ],
+  "metal": 0,
+  "rough": 0.3,
+  "glow": 1.8
+ },
+ "LedGreen": {
+  "color": [
+   0.1,
+   1,
+   0.25
+  ],
+  "metal": 0,
+  "rough": 0.4,
+  "glow": 5
+ },
+ "Skin": {
+  "color": [
+   0.62,
+   0.33,
+   0.21
+  ],
+  "metal": 0,
+  "rough": 0.55,
+  "glow": 0
+ },
+ "Hair": {
+  "color": [
+   0.035,
+   0.018,
+   0.012
+  ],
+  "metal": 0,
+  "rough": 0.6,
+  "glow": 0
+ },
+ "Shirt": {
+  "color": [
+   0.1,
+   0.1,
+   0.12
+  ],
+  "metal": 0,
+  "rough": 0.8,
+  "glow": 0,
+  "tex": [
+   "Jersey",
+   4,
+   0,
+   1,
+   0.4296
+  ]
+ },
+ "Pants": {
+  "color": [
+   0.035,
+   0.05,
+   0.1
+  ],
+  "metal": 0,
+  "rough": 0.8,
+  "glow": 0,
+  "tex": [
+   "Denim",
+   3,
+   0,
+   1,
+   0.1777
+  ]
+ },
+ "Shoes": {
+  "color": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "metal": 0,
+  "rough": 0.5,
+  "glow": 0
+ },
+ "Eye": {
+  "color": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "metal": 0,
+  "rough": 0.15,
+  "glow": 0
+ },
+ "Ink": {
+  "color": [
+   0.02,
+   0.02,
+   0.03
+  ],
+  "metal": 0,
+  "rough": 0.6,
+  "glow": 0
+ },
+ "Floor": {
+  "color": [
+   0.16,
+   0.075,
+   0.035
+  ],
+  "metal": 0,
+  "rough": 0.4,
+  "glow": 0,
+  "tex": [
+   "Floor",
+   0.55,
+   0,
+   0.95,
+   0.1856
+  ]
+ },
+ "Brick": {
+  "color": [
+   0.4,
+   0.2,
+   0.13
+  ],
+  "metal": 0,
+  "rough": 0.8,
+  "glow": 0,
+  "tex": [
+   "Brick",
+   0.45,
+   1,
+   1,
+   0.0891
+  ]
+ },
+ "Plaster": {
+  "color": [
+   0.035,
+   0.05,
+   0.052
+  ],
+  "metal": 0,
+  "rough": 0.8,
+  "glow": 0,
+  "tex": [
+   "Plaster",
+   0.4,
+   0,
+   1,
+   0.3751
+  ]
+ },
+ "Concrete": {
+  "color": [
+   0.4,
+   0.4,
+   0.4
+  ],
+  "metal": 0,
+  "rough": 0.8,
+  "glow": 0,
+  "tex": [
+   "Concrete",
+   0.35,
+   1,
+   1,
+   0.0553
+  ]
+ },
+ "Asphalt": {
+  "color": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "metal": 0,
+  "rough": 0.9,
+  "glow": 0,
+  "tex": [
+   "Asphalt",
+   0.35,
+   1,
+   1,
+   0.1132
+  ]
+ },
+ "Pavement": {
+  "color": [
+   0.3,
+   0.3,
+   0.3
+  ],
+  "metal": 0,
+  "rough": 0.9,
+  "glow": 0,
+  "tex": [
+   "Pavement",
+   0.45,
+   1,
+   1,
+   0.1843
+  ]
+ },
+ "Terrazzo": {
+  "color": [
+   0.6,
+   0.6,
+   0.6
+  ],
+  "metal": 0,
+  "rough": 0.4,
+  "glow": 0,
+  "tex": [
+   "Terrazzo",
+   0.6,
+   1,
+   0.7,
+   0.1779
+  ]
+ }
+}

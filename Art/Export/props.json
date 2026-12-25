@@ -1,0 +1,740 @@
+{
+ "TattooChair": {
+  "size": [
+   0.87,
+   1.878,
+   1.405
+  ],
+  "tris": 5264,
+  "mats": [
+   "M_Steel",
+   "M_Chrome",
+   "M_Black",
+   "M_Charcoal",
+   "M_Leather",
+   "M_RedLeather",
+   "M_Red"
+  ]
+ },
+ "PiercingBed": {
+  "size": [
+   0.7,
+   1.825,
+   1.03
+  ],
+  "tris": 4628,
+  "mats": [
+   "M_Chrome",
+   "M_Black",
+   "M_Steel",
+   "M_Purple",
+   "M_Paper",
+   "M_White"
+  ]
+ },
+ "LaserMachine": {
+  "size": [
+   0.536,
+   0.647,
+   1.941
+  ],
+  "tris": 4800,
+  "mats": [
+   "M_White",
+   "M_Charcoal",
+   "M_Black",
+   "M_Screen",
+   "M_Teal",
+   "M_Red",
+   "M_LedGreen",
+   "M_Steel"
+  ]
+ },
+ "Workstation": {
+  "size": [
+   0.72,
+   0.473,
+   0.99
+  ],
+  "tris": 9616,
+  "mats": [
+   "M_Steel",
+   "M_Red",
+   "M_Charcoal",
+   "M_Chrome",
+   "M_Black",
+   "M_Screen",
+   "M_White",
+   "M_Blue",
+   "M_Yellow",
+   "M_Green",
+   "M_Purple",
+   "M_Teal",
+   "M_Gold"
+  ]
+ },
+ "Stool": {
+  "size": [
+   0.54,
+   0.567,
+   0.588
+  ],
+  "tris": 4012,
+  "mats": [
+   "M_Chrome",
+   "M_Black",
+   "M_RedLeather"
+  ]
+ },
+ "Autoclave": {
+  "size": [
+   0.55,
+   0.46,
+   0.4
+  ],
+  "tris": 3296,
+  "mats": [
+   "M_White",
+   "M_Steel",
+   "M_Charcoal",
+   "M_Black",
+   "M_Screen",
+   "M_LedGreen",
+   "M_Red",
+   "M_Teal"
+  ]
+ },
+ "Sink": {
+  "size": [
+   0.76,
+   0.554,
+   1.134
+  ],
+  "tris": 2312,
+  "mats": [
+   "M_DarkWood",
+   "M_White",
+   "M_Steel",
+   "M_Chrome",
+   "M_Wood",
+   "M_Teal"
+  ]
+ },
+ "ReceptionDesk": {
+  "size": [
+   1.9,
+   0.8,
+   1.085
+  ],
+  "tris": 2628,
+  "mats": [
+   "M_DarkWood",
+   "M_Wood",
+   "M_Charcoal",
+   "M_NeonPink",
+   "M_Chrome"
+  ]
+ },
+ "Computer": {
+  "size": [
+   0.458,
+   0.315,
+   0.25
+  ],
+  "tris": 6512,
+  "mats": [
+   "M_Steel",
+   "M_Black",
+   "M_Charcoal",
+   "M_Screen",
+   "M_Red",
+   "M_Yellow"
+  ]
+ },
+ "CashRegister": {
+  "size": [
+   0.36,
+   0.387,
+   0.385
+  ],
+  "tris": 1848,
+  "mats": [
+   "M_Charcoal",
+   "M_Steel",
+   "M_Black",
+   "M_White",
+   "M_Red",
+   "M_LedGreen"
+  ]
+ },
+ "Shelf": {
+  "size": [
+   1.2,
+   0.426,
+   1.9
+  ],
+  "tris": 924,
+  "mats": [
+   "M_Black",
+   "M_Wood",
+   "M_Charcoal"
+  ]
+ },
+ "DisplayCase": {
+  "size": [
+   1.32,
+   0.54,
+   1.061
+  ],
+  "tris": 456,
+  "mats": [
+   "M_DarkWood",
+   "M_Black",
+   "M_Chrome",
+   "M_Glass",
+   "M_LightWarm",
+   "M_RedLeather"
+  ]
+ },
+ "Sofa": {
+  "size": [
+   2.16,
+   0.84,
+   0.87
+  ],
+  "tris": 8736,
+  "mats": [
+   "M_Leather",
+   "M_Chrome",
+   "M_Red"
+  ]
+ },
+ "CoffeeTable": {
+  "size": [
+   0.76,
+   0.76,
+   0.527
+  ],
+  "tris": 1636,
+  "mats": [
+   "M_Wood",
+   "M_Black",
+   "M_Red",
+   "M_Teal",
+   "M_Charcoal",
+   "M_White"
+  ]
+ },
+ "Mirror": {
+  "size": [
+   0.78,
+   0.48,
+   1.839
+  ],
+  "tris": 228,
+  "mats": [
+   "M_Black",
+   "M_Mirror"
+  ]
+ },
+ "FloorLamp": {
+  "size": [
+   0.476,
+   0.32,
+   1.978
+  ],
+  "tris": 2104,
+  "mats": [
+   "M_Black",
+   "M_LightWarm"
+  ]
+ },
+ "CeilingLamp": {
+  "size": [
+   0.42,
+   0.42,
+   0.825
+  ],
+  "tris": 1508,
+  "mats": [
+   "M_Black",
+   "M_LightWarm"
+  ]
+ },
+ "Plant": {
+  "size": [
+   0.922,
+   0.983,
+   1.077
+  ],
+  "tris": 1032,
+  "mats": [
+   "M_Terracotta",
+   "M_DarkWood",
+   "M_Green"
+  ]
+ },
+ "TrashBin": {
+  "size": [
+   0.36,
+   0.38,
+   0.52
+  ],
+  "tris": 548,
+  "mats": [
+   "M_Steel",
+   "M_Black"
+  ]
+ },
+ "NeonTattoo": {
+  "size": [
+   1.6,
+   0.07,
+   0.5
+  ],
+  "tris": 1788,
+  "mats": [
+   "M_Black",
+   "M_NeonPink",
+   "M_NeonBlue"
+  ]
+ },
+ "FlashFrame": {
+  "size": [
+   0.56,
+   0.04,
+   0.76
+  ],
+  "tris": 4120,
+  "mats": [
+   "M_Black",
+   "M_Paper",
+   "M_Red",
+   "M_Ink",
+   "M_Teal"
+  ]
+ },
+ "FlashFrameB": {
+  "size": [
+   0.56,
+   0.04,
+   0.76
+  ],
+  "tris": 3308,
+  "mats": [
+   "M_Black",
+   "M_Paper",
+   "M_Ink",
+   "M_Yellow",
+   "M_Blue"
+  ]
+ },
+ "FlashFrameC": {
+  "size": [
+   0.56,
+   0.04,
+   0.76
+  ],
+  "tris": 3848,
+  "mats": [
+   "M_Black",
+   "M_Paper",
+   "M_Ink"
+  ]
+ },
+ "FlashFrameD": {
+  "size": [
+   0.56,
+   0.04,
+   0.76
+  ],
+  "tris": 3888,
+  "mats": [
+   "M_Black",
+   "M_Paper",
+   "M_Purple",
+   "M_Ink"
+  ]
+ },
+ "FlashFrameE": {
+  "size": [
+   0.56,
+   0.04,
+   0.76
+  ],
+  "tris": 1644,
+  "mats": [
+   "M_Black",
+   "M_Paper",
+   "M_Ink"
+  ]
+ },
+ "FlashFrameF": {
+  "size": [
+   0.56,
+   0.04,
+   0.76
+  ],
+  "tris": 1756,
+  "mats": [
+   "M_Black",
+   "M_Paper",
+   "M_Blue"
+  ]
+ },
+ "Door": {
+  "size": [
+   1.06,
+   0.12,
+   2.24
+  ],
+  "tris": 324,
+  "mats": [
+   "M_Black"
+  ]
+ },
+ "DoorLeaf": {
+  "size": [
+   0.93,
+   0.124,
+   2.12
+  ],
+  "tris": 892,
+  "mats": [
+   "M_Red",
+   "M_Black",
+   "M_Glass",
+   "M_Chrome"
+  ]
+ },
+ "DeliveryBox": {
+  "size": [
+   0.462,
+   0.363,
+   0.322
+  ],
+  "tris": 132,
+  "mats": [
+   "M_Cardboard",
+   "M_Cream",
+   "M_White"
+  ]
+ },
+ "TattooMachine": {
+  "size": [
+   0.04,
+   0.169,
+   0.251
+  ],
+  "tris": 3592,
+  "mats": [
+   "M_Gold",
+   "M_Black",
+   "M_Charcoal",
+   "M_Steel",
+   "M_Chrome"
+  ]
+ },
+ "PiercingTool": {
+  "size": [
+   0.086,
+   0.008,
+   0.192
+  ],
+  "tris": 3620,
+  "mats": [
+   "M_Chrome",
+   "M_Steel"
+  ]
+ },
+ "LaserHandpiece": {
+  "size": [
+   0.048,
+   0.146,
+   0.264
+  ],
+  "tris": 1532,
+  "mats": [
+   "M_White",
+   "M_Teal",
+   "M_NeonBlue",
+   "M_LedGreen",
+   "M_Charcoal"
+  ]
+ },
+ "Mop": {
+  "size": [
+   0.275,
+   0.275,
+   1.318
+  ],
+  "tris": 3112,
+  "mats": [
+   "M_Wood",
+   "M_Red",
+   "M_White"
+  ]
+ },
+ "P_SpikedChoker": {
+  "size": [
+   0.204,
+   0.204,
+   0.033
+  ],
+  "tris": 1488,
+  "mats": [
+   "M_Leather",
+   "M_Chrome"
+  ]
+ },
+ "P_StuddedBelt": {
+  "size": [
+   0.184,
+   0.182,
+   0.045
+  ],
+  "tris": 4080,
+  "mats": [
+   "M_Black",
+   "M_Leather",
+   "M_Chrome"
+  ]
+ },
+ "P_WalletChain": {
+  "size": [
+   0.206,
+   0.124,
+   0.03
+  ],
+  "tris": 3072,
+  "mats": [
+   "M_Chrome"
+  ]
+ },
+ "P_BandTee": {
+  "size": [
+   0.24,
+   0.3,
+   0.041
+  ],
+  "tris": 1372,
+  "mats": [
+   "M_Black",
+   "M_Charcoal",
+   "M_White",
+   "M_Red"
+  ]
+ },
+ "P_PatchPins": {
+  "size": [
+   0.15,
+   0.048,
+   0.196
+  ],
+  "tris": 2100,
+  "mats": [
+   "M_Paper",
+   "M_Red",
+   "M_Teal",
+   "M_Yellow",
+   "M_Pink",
+   "M_Black",
+   "M_Purple"
+  ]
+ },
+ "P_Beanie": {
+  "size": [
+   0.188,
+   0.192,
+   0.16
+  ],
+  "tris": 616,
+  "mats": [
+   "M_Charcoal",
+   "M_Red"
+  ]
+ },
+ "P_CombatBoots": {
+  "size": [
+   0.225,
+   0.27,
+   0.245
+  ],
+  "tris": 2752,
+  "mats": [
+   "M_Black",
+   "M_Leather",
+   "M_White"
+  ]
+ },
+ "P_Barbell": {
+  "size": [
+   0.075,
+   0.015,
+   0.11
+  ],
+  "tris": 1508,
+  "mats": [
+   "M_Black",
+   "M_Red",
+   "M_Chrome"
+  ]
+ },
+ "P_HoopRing": {
+  "size": [
+   0.075,
+   0.012,
+   0.11
+  ],
+  "tris": 1368,
+  "mats": [
+   "M_Black",
+   "M_Red",
+   "M_Gold"
+  ]
+ },
+ "P_StudGem": {
+  "size": [
+   0.075,
+   0.016,
+   0.11
+  ],
+  "tris": 984,
+  "mats": [
+   "M_Black",
+   "M_Red",
+   "M_Chrome",
+   "M_Pink",
+   "M_Teal"
+  ]
+ },
+ "P_Septum": {
+  "size": [
+   0.075,
+   0.012,
+   0.11
+  ],
+  "tris": 1912,
+  "mats": [
+   "M_Black",
+   "M_Red",
+   "M_Steel"
+  ]
+ },
+ "P_GaugePlug": {
+  "size": [
+   0.075,
+   0.011,
+   0.11
+  ],
+  "tris": 2224,
+  "mats": [
+   "M_Black",
+   "M_Red",
+   "M_Purple"
+  ]
+ },
+ "P_AftercareBalm": {
+  "size": [
+   0.076,
+   0.076,
+   0.029
+  ],
+  "tris": 772,
+  "mats": [
+   "M_Gold",
+   "M_Teal"
+  ]
+ },
+ "P_AntibacterialSoap": {
+  "size": [
+   0.065,
+   0.072,
+   0.146
+  ],
+  "tris": 880,
+  "mats": [
+   "M_White",
+   "M_Teal",
+   "M_Charcoal"
+  ]
+ },
+ "P_SecondSkin": {
+  "size": [
+   0.07,
+   0.071,
+   0.15
+  ],
+  "tris": 132,
+  "mats": [
+   "M_Teal",
+   "M_White",
+   "M_Yellow"
+  ]
+ },
+ "P_Sunscreen": {
+  "size": [
+   0.06,
+   0.034,
+   0.145
+  ],
+  "tris": 632,
+  "mats": [
+   "M_Yellow",
+   "M_White"
+  ]
+ },
+ "P_SalineSpray": {
+  "size": [
+   0.043,
+   0.043,
+   0.129
+  ],
+  "tris": 772,
+  "mats": [
+   "M_Blue",
+   "M_White"
+  ]
+ },
+ "S_InkSet": {
+  "size": [
+   0.2,
+   0.1,
+   0.111
+  ],
+  "tris": 3428,
+  "mats": [
+   "M_Black",
+   "M_White",
+   "M_Red",
+   "M_Blue",
+   "M_Yellow",
+   "M_Green"
+  ]
+ },
+ "S_NeedleBox": {
+  "size": [
+   0.131,
+   0.09,
+   0.061
+  ],
+  "tris": 120,
+  "mats": [
+   "M_White",
+   "M_Red"
+  ]
+ },
+ "S_Gloves": {
+  "size": [
+   0.22,
+   0.12,
+   0.12
+  ],
+  "tris": 548,
+  "mats": [
+   "M_Purple",
+   "M_Charcoal",
+   "M_Black"
+  ]
+ }
+}

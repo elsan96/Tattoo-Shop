@@ -1,0 +1,1807 @@
+{
+ "CarG500_0": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_1_D",
+  "MR": "T_CarG500_2_ARM"
+ },
+ "CarG500_1": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_3_D",
+  "MR": "T_CarG500_4_ARM"
+ },
+ "CarG500_2": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_5_D",
+  "MR": "T_CarG500_6_ARM"
+ },
+ "CarG500_3": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_7_D",
+  "MR": "T_CarG500_8_ARM"
+ },
+ "CarG500_4": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_9_D",
+  "MR": "T_CarG500_10_ARM"
+ },
+ "CarG500_5": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_11_D",
+  "MR": "T_CarG500_12_ARM"
+ },
+ "CarG500_6": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_13_D",
+  "MR": "T_CarG500_14_ARM"
+ },
+ "CarG500_7": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_15_D",
+  "MR": "T_CarG500_16_ARM"
+ },
+ "CarG500_8": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_17_D",
+  "MR": "T_CarG500_18_ARM"
+ },
+ "CarG500_9": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarG500_19_D",
+  "MR": "T_CarG500_20_ARM"
+ },
+ "Car300SL_0": {
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "metal": 1.0,
+  "rough": 0.41,
+  "alpha": 0.86,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "Car300SL_1": {
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "metal": 0.0,
+  "rough": 0.5,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car300SL_2": {
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "metal": 1.0,
+  "rough": 0.04,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car300SL_3": {
+  "color": [
+   0.4,
+   0.42,
+   0.44
+  ],
+  "metal": 0.55,
+  "rough": 0.32,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 1
+ },
+ "Car300SL_4": {
+  "color": [
+   0.262,
+   0.262,
+   0.262
+  ],
+  "metal": 1.0,
+  "rough": 0.35,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car300SL_5": {
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "metal": 0.0,
+  "rough": 0.27,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car300SL_6": {
+  "color": [
+   1.0,
+   0.244,
+   0.0
+  ],
+  "metal": 0.0,
+  "rough": 0.04,
+  "alpha": 0.25,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "Car300SL_7": {
+  "color": [
+   0.006,
+   0.006,
+   0.006
+  ],
+  "metal": 0.48,
+  "rough": 0.5,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car300SL_8": {
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "metal": 0.0,
+  "rough": 0.04,
+  "alpha": 0.25,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0,
+  "N": "T_Car300SL_1_N"
+ },
+ "Car300SL_9": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1.0,
+  "rough": 0.18,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car300SL_2_D"
+ },
+ "Car300SL_10": {
+  "color": [
+   0.015,
+   0.019,
+   0.051
+  ],
+  "metal": 0.0,
+  "rough": 0.5,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car300SL_11": {
+  "color": [
+   0.8,
+   0.216,
+   0.0
+  ],
+  "metal": 0.0,
+  "rough": 0.5,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car300SL_12": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 0.85,
+  "rough": 0.29,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car300SL_3_D"
+ },
+ "Car300SL_13": {
+  "color": [
+   0.031,
+   0.031,
+   0.031
+  ],
+  "metal": 1.0,
+  "rough": 0.16,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE36_0": {
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "metal": 1.0,
+  "rough": 0.6,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE36_1": {
+  "color": [
+   0.015,
+   0.06,
+   0.2
+  ],
+  "metal": 0.55,
+  "rough": 0.32,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 1
+ },
+ "CarE36_2": {
+  "color": [
+   0.865,
+   0.865,
+   0.865
+  ],
+  "metal": 1.0,
+  "rough": 0.25,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE36_3": {
+  "color": [
+   0.453,
+   0.453,
+   0.453
+  ],
+  "metal": 1.0,
+  "rough": 0.26,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE36_4": {
+  "color": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "metal": 0.0,
+  "rough": 0.45,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE36_5": {
+  "color": [
+   0.004,
+   0.004,
+   0.004
+  ],
+  "metal": 0.0,
+  "rough": 0.04,
+  "alpha": 0.63,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "CarE36_6": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 0.4,
+  "rough": 0.11,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "cut",
+  "coat": 0,
+  "D": "T_CarE36_1_D",
+  "N": "T_CarE36_2_N"
+ },
+ "CarE36_7": {
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "metal": 0.0,
+  "rough": 0.6,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE36_8": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarE36_3_D",
+  "MR": "T_CarE36_4_ARM"
+ },
+ "CarE36_9": {
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "metal": 1.0,
+  "rough": 0.04,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE36_10": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 0.0,
+  "rough": 0.59,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarE36_5_D"
+ },
+ "CarE36_11": {
+  "color": [
+   0.893,
+   0.455,
+   0.174
+  ],
+  "metal": 1.0,
+  "rough": 0.04,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE36_12": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarE36_6_D",
+  "MR": "T_CarE36_7_ARM"
+ },
+ "CarE36_13": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 0.8,
+  "rough": 0.54,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarE36_8_D",
+  "N": "T_CarE36_9_N"
+ },
+ "Car911Turbo_0": {
+  "color": [
+   0.006,
+   0.006,
+   0.006
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911Turbo_1_ARM",
+  "N": "T_Car911Turbo_2_N"
+ },
+ "Car911Turbo_1": {
+  "color": [
+   0.01,
+   0.178,
+   0.058
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911Turbo_3_ARM",
+  "N": "T_Car911Turbo_4_N"
+ },
+ "Car911Turbo_2": {
+  "color": [
+   0.018,
+   0.018,
+   0.018
+  ],
+  "metal": 0.83,
+  "rough": 0.42,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911Turbo_3": {
+  "color": [
+   0.8,
+   0.44,
+   0.015
+  ],
+  "metal": 0.55,
+  "rough": 0.32,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 1,
+  "MR": "T_Car911Turbo_5_ARM"
+ },
+ "Car911Turbo_4": {
+  "color": [
+   0.251,
+   0.036,
+   0.036
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911Turbo_6_ARM"
+ },
+ "Car911Turbo_5": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_7_D",
+  "MR": "T_Car911Turbo_8_ARM"
+ },
+ "Car911Turbo_6": {
+  "color": [
+   0.256,
+   0.256,
+   0.256
+  ],
+  "metal": 1.0,
+  "rough": 0.25,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911Turbo_7": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_9_D",
+  "MR": "T_Car911Turbo_10_ARM"
+ },
+ "Car911Turbo_8": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_11_D",
+  "MR": "T_Car911Turbo_12_ARM",
+  "N": "T_Car911Turbo_13_N"
+ },
+ "Car911Turbo_9": {
+  "color": [
+   0.003,
+   0.003,
+   0.003
+  ],
+  "metal": 0.0,
+  "rough": 0.11,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911Turbo_10": {
+  "color": [
+   0.031,
+   0.031,
+   0.031
+  ],
+  "metal": 0.0,
+  "rough": 0.27,
+  "alpha": 0.2,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "Car911Turbo_11": {
+  "color": [
+   0.013,
+   0.013,
+   0.013
+  ],
+  "metal": 0.0,
+  "rough": 0.14,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "N": "T_Car911Turbo_14_N"
+ },
+ "Car911Turbo_12": {
+  "color": [
+   0.025,
+   0.025,
+   0.025
+  ],
+  "metal": 0.0,
+  "rough": 0.5,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "N": "T_Car911Turbo_15_N"
+ },
+ "Car911Turbo_13": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_16_D",
+  "MR": "T_Car911Turbo_17_ARM",
+  "N": "T_Car911Turbo_18_N"
+ },
+ "Car911Turbo_14": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_16_D",
+  "MR": "T_Car911Turbo_19_ARM",
+  "N": "T_Car911Turbo_20_N"
+ },
+ "Car911Turbo_15": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_16_D",
+  "MR": "T_Car911Turbo_21_ARM",
+  "N": "T_Car911Turbo_22_N"
+ },
+ "Car911Turbo_16": {
+  "color": [
+   0.016,
+   0.016,
+   0.016
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911Turbo_23_ARM",
+  "N": "T_Car911Turbo_18_N"
+ },
+ "Car911Turbo_17": {
+  "color": [
+   0.134,
+   0.134,
+   0.134
+  ],
+  "metal": 0.0,
+  "rough": 0.1,
+  "alpha": 0.23,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0,
+  "N": "T_Car911Turbo_24_N"
+ },
+ "Car911Turbo_18": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_25_D",
+  "MR": "T_Car911Turbo_26_ARM",
+  "N": "T_Car911Turbo_27_N"
+ },
+ "Car911Turbo_19": {
+  "color": [
+   0.545,
+   0.545,
+   0.545
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911Turbo_28_ARM"
+ },
+ "Car911Turbo_20": {
+  "color": [
+   0.021,
+   0.021,
+   0.021
+  ],
+  "metal": 0.0,
+  "rough": 0.07,
+  "alpha": 0.21,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "Car911Turbo_21": {
+  "color": [
+   0.395,
+   0.395,
+   0.395
+  ],
+  "metal": 1.0,
+  "rough": 0.15,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911Turbo_22": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 0.0,
+  "rough": 0.92,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_29_D"
+ },
+ "Car911Turbo_23": {
+  "color": [
+   0.283,
+   0.283,
+   0.283
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911Turbo_30_ARM"
+ },
+ "Car911Turbo_24": {
+  "color": [
+   0.005,
+   0.005,
+   0.005
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911Turbo_31_ARM"
+ },
+ "Car911Turbo_25": {
+  "color": [
+   0.015,
+   0.015,
+   0.015
+  ],
+  "metal": 0.0,
+  "rough": 0.13,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "N": "T_Car911Turbo_32_N"
+ },
+ "Car911Turbo_26": {
+  "color": [
+   0.018,
+   0.018,
+   0.018
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911Turbo_33_ARM"
+ },
+ "Car911Turbo_27": {
+  "color": [
+   0.004,
+   0.0,
+   0.001
+  ],
+  "metal": 0.0,
+  "rough": 0.92,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911Turbo_28": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1.0,
+  "rough": 0.38,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_34_D",
+  "N": "T_Car911Turbo_32_N"
+ },
+ "Car911Turbo_29": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_35_D",
+  "MR": "T_Car911Turbo_36_ARM",
+  "N": "T_Car911Turbo_37_N"
+ },
+ "Car911Turbo_30": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_Car911Turbo_38_D",
+  "MR": "T_Car911Turbo_39_ARM",
+  "N": "T_Car911Turbo_40_N"
+ },
+ "Car911Turbo_31": {
+  "color": [
+   0.025,
+   0.025,
+   0.025
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911Turbo_41_ARM"
+ },
+ "Car911Turbo_32": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 0.0,
+  "rough": 0.92,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "cut",
+  "coat": 0,
+  "D": "T_Car911Turbo_42_D"
+ },
+ "Car911Turbo_33": {
+  "color": [
+   0.001,
+   0.025,
+   0.017
+  ],
+  "metal": 0.0,
+  "rough": 0.1,
+  "alpha": 0.25,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "Car911Turbo_34": {
+  "color": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "metal": 0.0,
+  "rough": 0.96,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarBeetle_0": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarBeetle_1_D",
+  "MR": "T_CarBeetle_2_ARM",
+  "N": "T_CarBeetle_3_N"
+ },
+ "CarE30_0": {
+  "color": [
+   0.2,
+   0.2,
+   0.2
+  ],
+  "metal": 1.0,
+  "rough": 0.08,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE30_1": {
+  "color": [
+   0.683,
+   0.683,
+   0.683
+  ],
+  "metal": 1.0,
+  "rough": 0.21,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE30_2": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarE30_1_D",
+  "MR": "T_CarE30_2_ARM"
+ },
+ "CarE30_3": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1.0,
+  "rough": 0.14,
+  "alpha": 0.7,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0,
+  "D": "T_CarE30_3_D",
+  "N": "T_CarE30_4_N"
+ },
+ "CarE30_4": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarE30_5_D",
+  "MR": "T_CarE30_6_ARM",
+  "N": "T_CarE30_7_N"
+ },
+ "CarE30_5": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarE30_8_D",
+  "MR": "T_CarE30_9_ARM",
+  "N": "T_CarE30_10_N"
+ },
+ "CarE30_6": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarE30_11_D",
+  "MR": "T_CarE30_12_ARM",
+  "N": "T_CarE30_13_N"
+ },
+ "CarE30_7": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "D": "T_CarE30_14_D",
+  "MR": "T_CarE30_15_ARM",
+  "N": "T_CarE30_16_N"
+ },
+ "CarE30_8": {
+  "color": [
+   0.479,
+   0.01,
+   0.01
+  ],
+  "metal": 0.1,
+  "rough": 0.32,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 1,
+  "MR": "T_CarE30_17_ARM"
+ },
+ "CarE30_9": {
+  "color": [
+   0.007,
+   0.007,
+   0.007
+  ],
+  "metal": 0.0,
+  "rough": 0.27,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE30_10": {
+  "color": [
+   0.285,
+   0.285,
+   0.285
+  ],
+  "metal": 1.0,
+  "rough": 0.16,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE30_11": {
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "metal": 0.0,
+  "rough": 0.04,
+  "alpha": 0.63,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "CarE30_12": {
+  "color": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "metal": 1.0,
+  "rough": 1.0,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "CarE30_13": {
+  "color": [
+   0.8,
+   0.8,
+   0.8
+  ],
+  "metal": 1.0,
+  "rough": 0.21,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911_0": {
+  "color": [
+   0.1,
+   0.004,
+   0.008
+  ],
+  "metal": 0.55,
+  "rough": 0.32,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 1,
+  "MR": "T_Car911_1_ARM"
+ },
+ "Car911_1": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 1.0,
+  "rough": 0.54,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "cut",
+  "coat": 0,
+  "D": "T_Car911_2_D"
+ },
+ "Car911_2": {
+  "color": [
+   0.007,
+   0.016,
+   0.021
+  ],
+  "metal": 0.59,
+  "rough": 0.4,
+  "alpha": 0.92,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "Car911_3": {
+  "color": [
+   0.008,
+   0.008,
+   0.008
+  ],
+  "metal": 1.0,
+  "rough": 1.0,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911_4": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 0.89,
+  "rough": 0.34,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "cut",
+  "coat": 0,
+  "D": "T_Car911_3_D"
+ },
+ "Car911_5": {
+  "color": [
+   0.504,
+   0.504,
+   0.504
+  ],
+  "metal": 1.0,
+  "rough": 0.26,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911_6": {
+  "color": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "metal": 0.38,
+  "rough": 0.52,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911_7": {
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "metal": 1.0,
+  "rough": 0.04,
+  "alpha": 0.25,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "Car911_8": {
+  "color": [
+   0.006,
+   0.007,
+   0.007
+  ],
+  "metal": 0.26,
+  "rough": 0.35,
+  "alpha": 0.61,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "glass",
+  "coat": 0
+ },
+ "Car911_9": {
+  "color": [
+   0.003,
+   0.003,
+   0.003
+  ],
+  "metal": 1,
+  "rough": 1,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0,
+  "MR": "T_Car911_4_ARM",
+  "N": "T_Car911_5_N"
+ },
+ "Car911_10": {
+  "color": [
+   1.0,
+   0.512,
+   0.0
+  ],
+  "metal": 0.3,
+  "rough": 0.57,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "solid",
+  "coat": 0
+ },
+ "Car911_11": {
+  "color": [
+   1,
+   1,
+   1
+  ],
+  "metal": 0.34,
+  "rough": 0.14,
+  "alpha": 1,
+  "glow": [
+   0,
+   0,
+   0
+  ],
+  "kind": "cut",
+  "coat": 0,
+  "D": "T_Car911_6_D",
+  "N": "T_Car911_7_N"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "M_Person3_Body": {
+  "alpha": false,
+  "rough": 0.47999998927116394,
+  "tint": null,
+  "kind": "Body",
+  "D": "T_Person3_Body_D.png"
+ },
+ "M_Person3_Clothes": {
+  "alpha": false,
+  "rough": 0.800000011920929,
+  "tint": [
+   0.05,
+   0.22,
+   0.24
+  ],
+  "kind": "Clothes",
+  "D": "T_Person3_Clothes_D.png",
+  "N": "T_Person3_Clothes_N.png"
+ },
+ "M_Person3_Shoes": {
+  "alpha": false,
+  "rough": 0.41999998688697815,
+  "tint": null,
+  "kind": "Shoes",
+  "D": "T_Person3_Shoes_D.png",
+  "N": "T_Person3_Shoes_N.png"
+ },
+ "M_Person3_Hair": {
+  "alpha": true,
+  "rough": 0.550000011920929,
+  "tint": null,
+  "kind": "Hair",
+  "D": "T_Person3_Hair_D.png"
+ },
+ "M_Person3_Eyes": {
+  "alpha": false,
+  "rough": 0.07999999821186066,
+  "tint": null,
+  "kind": "Eyes",
+  "D": "T_Person3_Eyes_D.png"
+ },
+ "M_Person3_Brows": {
+  "alpha": true,
+  "rough": 0.800000011920929,
+  "tint": null,
+  "kind": "Brows",
+  "D": "T_Person3_Brows_D.png"
+ },
+ "M_Person3_Lashes": {
+  "alpha": true,
+  "rough": 0.800000011920929,
+  "tint": null,
+  "kind": "Lashes",
+  "D": "T_Person3_Lashes_D.png"
+ },
+ "M_Person3_Teeth": {
+  "alpha": false,
+  "rough": 0.25,
+  "tint": null,
+  "kind": "Teeth",
+  "D": "T_Person3_Teeth_D.png"
+ }
+}

@@ -1,0 +1,34 @@
+TATTOO SHOP - CREDITS FOR THIRD-PARTY ART
+
+Cars (all resized, simplified, repainted or otherwise changed for this game)
+  Mercedes-Benz G500 (2018) - arttujulin - https://sketchfab.com/arttujulin - CC BY 4.0
+  Mercedes-Benz 300 SL Gullwing - Lexyc16 - https://sketchfab.com/Lexyc16 - CC BY 4.0
+  [FREE] BMW M3 E30 - Martin Trafas - https://sketchfab.com/Bexxie - CC BY 4.0
+  BMW E36 M3 - Martin Trafas - https://sketchfab.com/Bexxie - CC BY 4.0
+  Porsche 911 with interior - n.brizitskaya - https://sketchfab.com/n.brizitskaya - CC BY 4.0
+  '60S Volkswagen Beetle - Virginia Vidonis - https://sketchfab.com/virginiavidonis - CC BY 4.0
+  This work is based on "(FREE) Porsche 911 Carrera 4S" (https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf)
+    by Karol Miklas (https://sketchfab.com/karolmiklas) licensed under CC BY-SA 4.0; the changed model is under the same licence.
+  Car names, badges and shapes belong to their makers; this game is not connected with or endorsed by them.
+
+Clothes and shoes, from the asset packs of the MakeHuman community (http://www.makehumancommunity.org), changed for this game
+  Elvaerwyn: disco pants, elephant pants, hooded sweat jacket, bootcut and straight jeans, tank tops, muscle shirt, shirts, trousers - CC BY
+  punkduck: sneakers, tennis shoes, tight jeans, classic jeans, crop tops, v-neck top - CC BY 3.0 / 4.0
+  Mindfront (Sweden): knitted sweater, lusekofta, trousers, oxford shoes - CC BY 4.0
+  culturalibre: sneakers - CC BY
+  EWS: striped shirt; DressUpDoc: Mary Jane shoes; Scailman: platform boots - from packs published as CC BY
+  MRT (toigo), Namuhekam, Cortu and the MakeHuman team: other clothes, shoes, hats and the bodies - CC0
+
+Hair
+  Based on the MakeHuman hair editor pack by Tomas Klecer - CC0
+
+Licence texts
+  CC BY 4.0      https://creativecommons.org/licenses/by/4.0/
+  CC BY 3.0      https://creativecommons.org/licenses/by/3.0/
+  CC BY-SA 4.0   https://creativecommons.org/licenses/by-sa/4.0/
+  CC0            https://creativecommons.org/publicdomain/zero/1.0/
+
+Textures and sky
+  Poly Haven (https://polyhaven.com) - CC0
+Fonts
+  Vazirmatn - SIL Open Font License 1.1 (Vazirmatn-OFL.txt); Droid Sans Fallback - Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
