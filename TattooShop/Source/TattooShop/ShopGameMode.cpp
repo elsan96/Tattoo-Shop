@@ -16,6 +16,7 @@ AShopGameState* AShopGameMode::S() const { return GetGameState<AShopGameState>()
 void AShopGameMode::Note(uint8 M, int32 N) { for (TActorIterator<AShopController> It(GetWorld()); It; ++It) It->ClientNote(M, N); }
 void AShopGameMode::StartPlay() { Super::StartPlay(); if (UShopGameInstance* GI = GetGameInstance<UShopGameInstance>()) { if (GI->bLoadSave) Load(); else if (!GI->NewName.IsEmpty()) NameShop(GI->NewName); } NewDay();
 	if (FParse::Param(FCommandLine::Get(), TEXT("ShopTest"))) GetWorld()->SpawnActor<AShopTest>();
+	if (FParse::Param(FCommandLine::Get(), TEXT("ShopOnline"))) if (UShopGameInstance* GI = GetGameInstance<UShopGameInstance>()) GI->GoOnline();
 }
 void AShopGameMode::RestartPlayer(AController* C)
 {

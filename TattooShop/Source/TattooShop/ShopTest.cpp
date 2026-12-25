@@ -1,4 +1,5 @@
 #include "ShopTest.h"
+#include "ShopOnline.h"
 #include "ShopActors.h"
 #include "ShopCharacter.h"
 #include "ShopGameMode.h"
@@ -273,6 +274,7 @@ void AShopNetTest::Tick(float Dt)
 		if (bHost && Mate && Total < 150) return;	// the host stays until the friend has left
 		Say(FString::Printf(TEXT("TEST DONE: %s, %d passed, %d failed, %.0f s"), bHost ? TEXT("host") : TEXT("friend"), Passes, Fails, Total)); FPlatformMisc::RequestExit(false); SetActorTickEnabled(false); return;
 	}
+	if (bHost && FParse::Param(FCommandLine::Get(), TEXT("ShopOnline"))) { const auto& O = GetGameInstance<UShopGameInstance>()->Online; static FString Told; if (O->State == FShopOnline::EState::Hosting && O->Code != Told) { Told = O->Code; FFileHelper::SaveStringToFile(Told, *(FPaths::ProjectSavedDir() / TEXT("ShopTest/code.txt"))); } if (!O->Error.IsEmpty()) { Check(false, *(TEXT("online: ") + O->Error)); O->Error.Empty(); At = 99; return; } }
 	if (!Me || !G || !St) return;
 	auto Walk = [&](FVector To, float Near) { FVector D = To - Me->GetActorLocation(); D.Z = 0; if (D.Size() < Near) return true; Me->AddMovementInput(D.GetSafeNormal()); return false; };
 	if (bHost) switch (At)

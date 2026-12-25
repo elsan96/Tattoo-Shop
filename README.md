@@ -26,6 +26,10 @@ The finished `.exe` is not in the repository, because it is over GitHub's 100 MB
 
 The songs are not in the repository either. The game runs without them; to add your own, put them in `Music/Menu`, `Music/Shop` and `Music/Street`, run `Art/Blender/build_music.py` in Blender and then `TattooShop/Tools/setup.bat`.
 
+## Playing online
+
+Friends on the same network, or with an open port 7777 (UDP), join by address. To join with a short room code instead, the game uses Epic Online Services. That needs your own keys, which are not in the repository: make a product and a Peer2Peer client in the Epic developer portal, and put `ProductId=`, `SandboxId=`, `DeploymentId=`, `ClientId=` and `ClientSecret=` in `Online/epic.txt`, one per line. `package.sh` puts them in the finished game. `TattooShop/Tools/onlinetest.sh` tests it with two copies of the game. The room codes have not been tested with real keys yet.
+
 ## Credits
 
 Cars, clothes, hair, textures and fonts by other people are listed with their licences in [Art/Assets/CREDITS.txt](Art/Assets/CREDITS.txt). Most need their authors named wherever the game is shared. Car names and badges belong to their makers.

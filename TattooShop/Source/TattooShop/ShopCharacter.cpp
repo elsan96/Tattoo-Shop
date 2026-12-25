@@ -1,4 +1,6 @@
 #include "ShopCharacter.h"
+#include "ShopOnline.h"
+#include "Misc/FileHelper.h"
 #include "ShopTest.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Paths.h"
@@ -241,11 +243,11 @@ void AShopController::ClientNote_Implementation(uint8 Msg, int32 N)
 
 void AMenuController::BeginPlay()
 {
-	Super::BeginPlay(); bShowMouseCursor = true; SetInputMode(FInputModeUIOnly());
+	Super::BeginPlay(); bShowMouseCursor = true; SetInputMode(FInputModeUIOnly()); if (UShopGameInstance* GI = GetGameInstance<UShopGameInstance>()) GI->Online->Leave();	// back in the menu: the room is closed
 	SAssignNew(Menu, SMainMenu).GI(GetGameInstance<UShopGameInstance>()).OnLook([this] { OpenLook(); }); GetWorld()->GetGameViewport()->AddViewportWidgetForPlayer(GetLocalPlayer(), Menu.ToSharedRef(), 5);
 	if (FParse::Param(FCommandLine::Get(), TEXT("ShopTest")) || FParse::Param(FCommandLine::Get(), TEXT("ShopNetTest")))	// the tests go in through the menu, like a player
 	{
-		static FTimerHandle T; GetWorldTimerManager().SetTimer(T, [this] { UShopGameInstance* GI = GetGameInstance<UShopGameInstance>(); if (FParse::Param(FCommandLine::Get(), TEXT("ShopJoin"))) GI->Join(TEXT("127.0.0.1")); else { GI->NewName = TEXT("Test Ink"); GI->Host(false); } }, 4, false);
+		static FTimerHandle T; GetWorldTimerManager().SetTimer(T, [this] { UShopGameInstance* GI = GetGameInstance<UShopGameInstance>(); if (FParse::Param(FCommandLine::Get(), TEXT("ShopJoin"))) { FString C; FFileHelper::LoadFileToString(C, *(FPaths::ProjectSavedDir() / TEXT("ShopTest/code.txt"))); GI->Join(FParse::Param(FCommandLine::Get(), TEXT("ShopOnlineFresh")) ? C.TrimStartAndEnd() : FString(TEXT("127.0.0.1"))); } else { GI->NewName = TEXT("Test Ink"); GI->Host(false); } }, 4, false);
 	}
 	if (FParse::Param(FCommandLine::Get(), TEXT("ShopMenuShot")))
 	{

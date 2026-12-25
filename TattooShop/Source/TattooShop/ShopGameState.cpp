@@ -1,5 +1,9 @@
 #include "ShopGameState.h"
 #include "ShopTown.h"
+#include "ShopOnline.h"
+#include "ShopGameMode.h"
+#include "Engine/NetDriver.h"
+#include "Engine/NetConnection.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "Misc/CommandLine.h"
@@ -118,7 +122,7 @@ void AShopGameState::Review(int32 Stars, uint8 Reason)
 
 void UShopGameInstance::Init()
 {
-	Super::Init();
+	Super::Init(); Online = MakeShared<FShopOnline>();
 	Settings = Cast<UShopSettings>(UGameplayStatics::LoadGameFromSlot(Slot(TEXT("Settings")), 0));
 	if (!Settings) Settings = NewObject<UShopSettings>(this);
 	Shop::bPersian = (Settings->bPersian || FParse::Param(FCommandLine::Get(), TEXT("ShopPersian"))) && !FParse::Param(FCommandLine::Get(), TEXT("ShopEnglish"));
@@ -128,9 +132,25 @@ void UShopGameInstance::Init()
 void UShopGameInstance::SaveSettings() { Settings->bPersian = Shop::bPersian; UGameplayStatics::SaveGameToSlot(Settings, Slot(TEXT("Settings")), 0); }
 bool UShopGameInstance::HasSave() { return UGameplayStatics::DoesSaveGameExist(Slot(TEXT("Shop")), 0); }
 FString UShopGameInstance::Slot(const TCHAR* N) { return FString(N) + (FParse::Param(FCommandLine::Get(), TEXT("ShopTest")) || FParse::Param(FCommandLine::Get(), TEXT("ShopNetTest")) || FParse::Param(FCommandLine::Get(), TEXT("ShopMenuShot")) ? TEXT("_Test") : TEXT("")); }
-void UShopGameInstance::Host(bool bContinue) { bLoadSave = bContinue; LastError.Empty(); UGameplayStatics::OpenLevel(this, TEXT("/Game/Maps/L_Shop"), true, TEXT("listen")); }
+void UShopGameInstance::Host(bool bContinue) { bLoadSave = bContinue; LastError.Empty(); UGameplayStatics::OpenLevel(this, TEXT("/Game/Maps/L_Shop"), true, TEXT("listen?bUseIPSockets")); }
+bool UShopGameInstance::Client() const { return GetWorld() && GetWorld()->GetNetMode() == NM_Client; }
+void UShopGameInstance::GoOnline()
+{
+	UWorld* W = GetWorld(); if (!W || !W->GetAuthGameMode<AShopGameMode>() || Online->State != FShopOnline::EState::Off) return;
+	if (W->GetNetDriver() && W->GetNetDriver()->ClientConnections.Num()) { Online->Error = Shop::T(FTx{TEXT("a friend is already here by address; ask them to leave first"), TEXT("یه دوست با آدرس IP وصله؛ اول باید بره بیرون")}); return; }
+	Online->Host([this](bool b)
+	{
+		UWorld* X = GetWorld(); if (!b) return; if (!X || !X->GetAuthGameMode<AShopGameMode>()) { Online->Leave(); return; }
+		auto Open = [X](bool bEpic) { GEngine->ShutdownWorldNetDriver(X); FURL U = X->URL; U.RemoveOption(TEXT("bUseIPSockets")); U.RemoveOption(TEXT("listen")); U.AddOption(TEXT("listen")); if (!bEpic) U.AddOption(TEXT("bUseIPSockets")); return X->Listen(U); };
+		if (!Open(true)) { Online->Leave(); Online->Error = Shop::T(FTx{TEXT("the room could not be opened"), TEXT("اتاق آنلاین باز نشد")}); Open(false); }
+	});
+}
 void UShopGameInstance::Join(const FString& Address)
 {
-	LastError.Empty(); Settings->LastAddress = Address; SaveSettings();
+	LastError.Empty(); Settings->LastAddress = Address; SaveSettings(); FString Code;
+	if (FShopOnline::IsCode(Address, Code))
+	{
+		Online->Find(Code, [this](const FString& To) { APlayerController* PC = GetFirstLocalPlayerController(); if (To.IsEmpty()) LastError = Online->Error; else if (PC) PC->ClientTravel(To, TRAVEL_Absolute); }); return;
+	}
 	if (APlayerController* PC = GetFirstLocalPlayerController()) PC->ClientTravel(Address, TRAVEL_Absolute);
 }

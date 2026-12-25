@@ -1,4 +1,6 @@
 #include "ShopUI.h"
+#include "ShopOnline.h"
+#include "HAL/PlatformApplicationMisc.h"
 #include "ShopCharacter.h"
 #include "ShopGameState.h"
 #include "ShopInk.h"
@@ -132,7 +134,7 @@ void SShopComputer::Construct(const FArguments& A)
 	Row->AddSlot().FillWidth(1)[SNullWidget::NullWidget];
 	Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(12, 0)[UI::Text(LIVE(return State.IsValid() ? Shop::Money(State->Money) : FString()), 18, UI::Good, true)];
 	Row->AddSlot().AutoWidth().Padding(4)[UI::Btn(T(TEXT("Close"), TEXT("بستن")), [this] { if (PC.IsValid()) PC->CloseUI(); }, true)];
-	ChildSlot.HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(1180).HeightOverride(720)[SNew(SBorder).BorderImage(UI::Panel()).Padding(20)[SNew(SVerticalBox)
+	ChildSlot.HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(1290).HeightOverride(720)[SNew(SBorder).BorderImage(UI::Panel()).Padding(20)[SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight()[Row] + SVerticalBox::Slot().FillHeight(1).Padding(0, 14, 0, 0)[SAssignNew(Page, SBox)]]]];
 	Build();
 }
@@ -410,12 +412,27 @@ static TSharedRef<SWidget> MusicSlider(TWeakObjectPtr<UShopGameInstance> GI)
 {
 	const TWeakObjectPtr<UShopGameInstance> G = GI; return SNew(SSlider).Value(GI.IsValid() ? GI->Settings->MusicVolume : 1.f).OnValueChanged_Lambda([G](float V) { if (G.IsValid()) G->Settings->MusicVolume = V; }).OnMouseCaptureEnd_Lambda([G] { if (G.IsValid()) G->SaveSettings(); });
 }
+/** Open the shop to friends: a button, then the code to give them. */
+static TSharedRef<SWidget> OnlineBox(TWeakObjectPtr<UShopGameInstance> GI)
+{
+	if (!GI.IsValid() || GI->Client() || !FShopOnline::Configured()) return SNullWidget::NullWidget;
+	auto Is = [GI](FShopOnline::EState S) { return GI.IsValid() && GI->Online->State == S; }; auto See = [](bool b) { return b ? EVisibility::Visible : EVisibility::Collapsed; };
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SBox).Visibility_Lambda([=] { return See(Is(FShopOnline::EState::Off)); })[UI::Btn(T(TEXT("Play online with friends"), TEXT("بازی آنلاین با دوستان")), [GI] { if (GI.IsValid()) GI->GoOnline(); })]]
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[SNew(SBox).Visibility_Lambda([=] { return See(Is(FShopOnline::EState::Working)); })[UI::Text(T(TEXT("Opening the shop..."), TEXT("دارم مغازه رو آنلاین می‌کنم...")), 14, UI::Dim)]]
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SBorder).BorderImage(UI::Card()).Padding(12).Visibility_Lambda([=] { return See(Is(FShopOnline::EState::Hosting)); })[SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(T(TEXT("Give your friends this code:"), TEXT("این کد رو به دوستات بده:")), 13, UI::Dim)]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(TAttribute<FString>::CreateLambda([GI]() -> FString { return GI.IsValid() ? GI->Online->Code : FString(); }), 30, UI::Cyan, true)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 0)[UI::Btn(T(TEXT("Copy the code"), TEXT("کپی کد")), [GI] { if (GI.IsValid()) FPlatformApplicationMisc::ClipboardCopy(*GI->Online->Code); })]]]
+		+ SVerticalBox::Slot().AutoHeight()[UI::Text(TAttribute<FString>::CreateLambda([GI]() -> FString { return GI.IsValid() && !GI->Online->Error.IsEmpty() ? T(TEXT("Online did not work: "), TEXT("آنلاین نشد: ")) + GI->Online->Error : FString(); }), 12, UI::Bad)];
+}
 void SPauseMenu::Construct(const FArguments& A)
 {
 	TWeakObjectPtr<AShopController> PC = A._PC; TWeakObjectPtr<UShopGameInstance> GI = PC->GetGameInstance<UShopGameInstance>();
 	ChildSlot.HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBorder).BorderImage(UI::Panel()).Padding(30)[SNew(SBox).WidthOverride(360)[SNew(SVerticalBox)
 		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 16)[UI::Text(T(TEXT("Paused"), TEXT("منو")), 24, UI::Pink, true)]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Back to the shop"), TEXT("برگشت به مغازه")), [PC] { if (PC.IsValid()) PC->CloseUI(); }, true, true, 16)]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[OnlineBox(GI)]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Change my look"), TEXT("تغییر ظاهر")), [PC] { if (PC.IsValid()) PC->OpenLook(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Mouse sensitivity"), TEXT("حساسیت ماوس")), 13, UI::Dim)]
 		+ SVerticalBox::Slot().AutoHeight()[SNew(SSlider).MinValue(.2f).MaxValue(3.f).Value(GI.IsValid() ? GI->Settings->Sensitivity : 1.f).OnValueChanged_Lambda([GI](float V) { if (GI.IsValid()) GI->Settings->Sensitivity = V; }).OnMouseCaptureEnd_Lambda([GI] { if (GI.IsValid()) GI->SaveSettings(); })]
@@ -472,11 +489,11 @@ void SMainMenu::Build()
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Continue"), TEXT("ادامه بازی")), [Me] { if (Me.IsValid()) Me->Host(true); }, true, bSave, 18)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("New shop"), TEXT("مغازه جدید")), [this] { bNaming = true; Build(); }, !bSave, true, 18)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("My character"), TEXT("شخصیت من")), [this] { OnLook(); }, false, true, 18)]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 20, 0, 4)[UI::Text(T(TEXT("Friends can join your shop at your address. Join a friend:"), TEXT("دوستات با آدرس IP تو وارد مغازه‌ت میشن. ورود به مغازه دوست:")), 13, UI::Dim)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 20, 0, 4)[UI::Text(T(TEXT("Join a friend: type the code of their shop (or an address)"), TEXT("ورود به مغازه دوست: کد مغازه‌ش رو بنویس (یا آدرس IP)")), 13, UI::Dim)]
 			+ SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[SAssignNew(Address, SEditableTextBox).Font(UI::Font(15)).Text(FText::FromString(GI.IsValid() ? GI->Settings->LastAddress : FString()))]
 				+ SHorizontalBox::Slot().AutoWidth()[UI::Btn(T(TEXT("Join"), TEXT("ورود")), [this] { const FString X = Address->GetText().ToString().TrimStartAndEnd(); if (GI.IsValid() && !X.IsEmpty() && !X.Contains(TEXT("/")) && !X.Contains(TEXT("?"))) GI->Join(X); }, true)]]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)[UI::Text(LIVE(return GI.IsValid() && !GI->LastError.IsEmpty() ? T(TEXT("Could not connect: "), TEXT("وصل نشد: ")) + GI->LastError : FString()), 12, UI::Bad)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)[UI::Text(LIVE(return GI.IsValid() && GI->Online->State == FShopOnline::EState::Working ? T(TEXT("Looking for the shop..."), TEXT("دارم مغازه رو پیدا می‌کنم...")) : GI.IsValid() && !GI->LastError.IsEmpty() ? T(TEXT("Could not connect: "), TEXT("وصل نشد: ")) + GI->LastError : FString()), 12, UI::Bad)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Music volume"), TEXT("بلندی موزیک")), 13, UI::Dim)]
 			+ SVerticalBox::Slot().AutoHeight()[MusicSlider(GI)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 5)[LanguageButton(GI, [this] { Build(); })]

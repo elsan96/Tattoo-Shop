@@ -165,6 +165,10 @@ public:
 	FString LastError;
 	void SaveSettings();
 	void Host(bool bContinue);
+	/** Opens the running shop to friends on the internet; Online->Code is what they type. */
+	void GoOnline();
+	TSharedPtr<class FShopOnline> Online;
+	bool Client() const;
 	void Join(const FString& Address);
 	static bool HasSave();
 	/** Tests use their own files, so they never touch a real shop. */
