@@ -1,0 +1,499 @@
+{
+ "materials": {
+  "M_M_Skin": {
+   "alpha": false,
+   "rough": 0.46,
+   "D": "T_M_Skin0_D.png",
+   "lum": 0.3462
+  },
+  "M_M_Eyes": {
+   "alpha": true,
+   "rough": 0.08,
+   "D": "T_M_Eyes_D.png",
+   "lum": 0.3307
+  },
+  "M_M_Brows": {
+   "alpha": true,
+   "rough": 0.7,
+   "D": "T_M_Brows_D.png",
+   "lum": 0.02
+  },
+  "M_M_Lashes": {
+   "alpha": true,
+   "rough": 0.7,
+   "D": "T_M_Lashes_D.png",
+   "lum": 0.02
+  },
+  "M_M_Teeth": {
+   "alpha": false,
+   "rough": 0.25,
+   "D": "T_M_Teeth_D.png",
+   "lum": 0.0816
+  },
+  "M_M_Cloth0a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth0a_D.png",
+   "lum": 0.0751,
+   "N": "T_M_Cloth0a_N.png"
+  },
+  "M_M_Shoes0": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes0_D.png",
+   "lum": 0.0301,
+   "N": "T_M_Shoes0_N.png"
+  },
+  "M_M_Cloth0b": {
+   "alpha": false,
+   "rough": 0.85,
+   "D": "T_M_Cloth0a_D.png",
+   "lum": 0.0751,
+   "N": "T_M_Cloth0a_N.png"
+  },
+  "M_M_Hat0": {
+   "alpha": false,
+   "rough": 0.75,
+   "D": "T_M_Hat0_D.png",
+   "lum": 0.1538,
+   "N": "T_M_Hat0_N.png"
+  },
+  "M_M_Hat1": {
+   "alpha": false,
+   "rough": 0.75,
+   "D": "T_M_Hat1_D.png",
+   "lum": 0.1538,
+   "N": "T_M_Hat1_N.png"
+  },
+  "M_M_Hair": {
+   "alpha": true,
+   "rough": 0.38,
+   "D": "T_Strands_D.png",
+   "lum": 0.1497,
+   "hair": true
+  },
+  "M_M_Cloth1a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth1a_D.png",
+   "lum": 0.4681
+  },
+  "M_M_Cloth1b": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth1b_D.png",
+   "lum": 0.02,
+   "N": "T_M_Cloth1b_N.png"
+  },
+  "M_M_Shoes1": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes0_D.png",
+   "lum": 0.0301,
+   "N": "T_M_Shoes0_N.png"
+  },
+  "M_M_Cloth2a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth2a_D.png",
+   "lum": 0.2851,
+   "N": "T_M_Cloth2a_N.png"
+  },
+  "M_M_Cloth2b": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth2b_D.png",
+   "lum": 0.0445
+  },
+  "M_M_Shoes2": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes2_D.png",
+   "lum": 0.0922,
+   "N": "T_M_Shoes2_N.png"
+  },
+  "M_M_Cloth3a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth3a_D.png",
+   "lum": 0.1978,
+   "N": "T_M_Cloth3a_N.png"
+  },
+  "M_M_Shoes3": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes0_D.png",
+   "lum": 0.0301,
+   "N": "T_M_Shoes0_N.png"
+  },
+  "M_M_Cloth4a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth4a_D.png",
+   "lum": 0.165,
+   "N": "T_M_Cloth4a_N.png"
+  },
+  "M_M_Cloth4b": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth4b_D.png",
+   "lum": 0.1428,
+   "N": "T_M_Cloth4b_N.png"
+  },
+  "M_M_Shoes4": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes4_D.png",
+   "lum": 0.0942
+  },
+  "M_M_Cloth5a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth5a_D.png",
+   "lum": 0.1003
+  },
+  "M_M_Cloth5b": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth5b_D.png",
+   "lum": 0.0746
+  },
+  "M_M_Shoes5": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes5_D.png",
+   "lum": 0.02
+  },
+  "M_M_Cloth6a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth6a_D.png",
+   "lum": 0.02
+  },
+  "M_M_Cloth6b": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth4b_D.png",
+   "lum": 0.1428,
+   "N": "T_M_Cloth4b_N.png"
+  },
+  "M_M_Shoes6": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes4_D.png",
+   "lum": 0.0942
+  },
+  "M_M_Cloth7a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth7a_D.png",
+   "lum": 0.3189
+  },
+  "M_M_Cloth7b": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth7b_D.png",
+   "lum": 0.1339
+  },
+  "M_M_Shoes7": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes2_D.png",
+   "lum": 0.0922,
+   "N": "T_M_Shoes2_N.png"
+  },
+  "M_M_Cloth8a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth8a_D.png",
+   "lum": 0.0412
+  },
+  "M_M_Cloth8b": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth8b_D.png",
+   "lum": 0.0231
+  },
+  "M_M_Shoes8": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes8_D.png",
+   "lum": 0.1602
+  },
+  "M_M_Cloth9a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth9a_D.png",
+   "lum": 0.0443,
+   "N": "T_M_Cloth9a_N.png"
+  },
+  "M_M_Shoes9": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes8_D.png",
+   "lum": 0.1602
+  },
+  "M_M_Cloth10a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth10a_D.png",
+   "lum": 0.1084
+  },
+  "M_M_Cloth10b": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth4b_D.png",
+   "lum": 0.1428,
+   "N": "T_M_Cloth4b_N.png"
+  },
+  "M_M_Shoes10": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes10_D.png",
+   "lum": 0.0814,
+   "N": "T_M_Shoes10_N.png"
+  },
+  "M_M_Cloth11a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth11a_D.png",
+   "lum": 0.1058
+  },
+  "M_M_Cloth11b": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth11b_D.png",
+   "lum": 0.0434
+  },
+  "M_M_Shoes11": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes11_D.png",
+   "lum": 0.1032
+  },
+  "M_M_Cloth12a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth12a_D.png",
+   "lum": 0.0696,
+   "N": "T_M_Cloth12a_N.png"
+  },
+  "M_M_Shoes12": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes0_D.png",
+   "lum": 0.0301,
+   "N": "T_M_Shoes0_N.png"
+  },
+  "M_M_Cloth12b": {
+   "alpha": false,
+   "rough": 0.85,
+   "D": "T_M_Cloth12a_D.png",
+   "lum": 0.0696,
+   "N": "T_M_Cloth12a_N.png"
+  },
+  "M_M_Cloth13a": {
+   "alpha": false,
+   "rough": 0.82,
+   "D": "T_M_Cloth13a_D.png",
+   "lum": 0.0568,
+   "N": "T_M_Cloth13a_N.png"
+  },
+  "M_M_Shoes13": {
+   "alpha": false,
+   "rough": 0.42,
+   "D": "T_M_Shoes4_D.png",
+   "lum": 0.0942
+  },
+  "M_M_Cloth13b": {
+   "alpha": false,
+   "rough": 0.85,
+   "D": "T_M_Cloth13a_D.png",
+   "lum": 0.0568,
+   "N": "T_M_Cloth13a_N.png"
+  }
+ },
+ "tattoo": {
+  "arm_l": {
+   "c": [
+    0.6932509541511536,
+    0.8393315076828003
+   ],
+   "x": [
+    0.001558896736241877,
+    0.015928860753774643
+   ],
+   "y": [
+    -0.01503621693700552,
+    0.002159345429390669
+   ]
+  },
+  "hand_l": {
+   "c": [
+    0.6464463472366333,
+    0.09337908029556274
+   ],
+   "x": [
+    0.01394689828157425,
+    0.006296503357589245
+   ],
+   "y": [
+    -0.0062333387322723866,
+    0.01329002808779478
+   ]
+  },
+  "arm_r": {
+   "c": [
+    0.06780967861413956,
+    0.8393315076828003
+   ],
+   "x": [
+    0.0015623824438080192,
+    -0.015928860753774643
+   ],
+   "y": [
+    0.015037189237773418,
+    0.002159345895051956
+   ]
+  },
+  "hand_r": {
+   "c": [
+    0.4779635965824127,
+    0.0938640758395195
+   ],
+   "x": [
+    0.013946897350251675,
+    -0.0062965271063148975
+   ],
+   "y": [
+    0.0062333387322723866,
+    0.01329001970589161
+   ]
+  },
+  "neck": {
+   "c": [
+    0.4197094142436981,
+    0.9500762224197388
+   ],
+   "x": [
+    0.011914974078536034,
+    -0.0005939104594290257
+   ],
+   "y": [
+    0.0015903515741229057,
+    0.009708731435239315
+   ]
+  }
+ },
+ "pierce": {
+  "nose": {
+   "p": [
+    0.015188023447990417,
+    -0.15458634495735168,
+    1.6281596422195435
+   ],
+   "n": [
+    0.3860034644603729,
+    -0.3840206265449524,
+    -0.8387666344642639
+   ]
+  },
+  "septum": {
+   "p": [
+    0,
+    -0.15858634757995604,
+    1.6201595907211304
+   ],
+   "n": [
+    0,
+    -1,
+    0
+   ]
+  },
+  "brow": {
+   "p": [
+    0.048728663474321365,
+    -0.1412103772163391,
+    1.690506100654602
+   ],
+   "n": [
+    0.6250430941581726,
+    -0.7784120440483093,
+    0.05827224627137184
+   ]
+  },
+  "lip": {
+   "p": [
+    0.013000000268220901,
+    -0.15524643659591675,
+    1.5911595821380615
+   ],
+   "n": [
+    0.3570244014263153,
+    -0.879534125328064,
+    -0.3145683705806732
+   ]
+  },
+  "ear_l": {
+   "p": [
+    0.07530295848846436,
+    -0.05145854502916336,
+    1.6316807270050049
+   ],
+   "n": [
+    1,
+    0,
+    0
+   ]
+  },
+  "ear_r": {
+   "p": [
+    -0.07530295848846436,
+    -0.05145854502916336,
+    1.6316807270050049
+   ],
+   "n": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "crown": {
+   "p": [
+    0,
+    -0.05455051176249981,
+    1.7857377529144287
+   ],
+   "n": [
+    0.07169073820114136,
+    0.0959091056138277,
+    1.6735061407089233
+   ]
+  },
+  "eyes": {
+   "p": [
+    0,
+    -0.14569738507270813,
+    1.6735061407089233
+   ],
+   "n": [
+    0.030728664249181747,
+    0,
+    0
+   ]
+  },
+  "neckring": {
+   "p": [
+    0,
+    -0.03522089775651693,
+    1.542803300857544
+   ],
+   "n": [
+    0.0681830644607544,
+    0,
+    0
+   ]
+  }
+ },
+ "hip": 0.9679256081581116
+}
