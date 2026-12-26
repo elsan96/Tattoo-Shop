@@ -24,6 +24,10 @@
 #include "HAL/FileManager.h"
 #include "Misc/CommandLine.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Camera/CameraActor.h"
+#include "Engine/SpotLight.h"
+#include "Components/SpotLightComponent.h"
+#include "Camera/CameraComponent.h"
 #include "UnrealClient.h"
 #if WITH_EDITOR
 #include "ShaderCompiler.h"
@@ -72,6 +76,76 @@ void AShopTest::BeginPlay()
 		auto Hear = [this, Mu](const TCHAR* N, int32 P) { Say(FString::Printf(TEXT("TESTINFO %s: place %d, menu %.2f, shop %.2f, street %.2f"), N, Mu()->Where(), Mu()->Heard(0), Mu()->Heard(1), Mu()->Heard(2))); Check(Mu()->Where() == P && Mu()->Heard(P) > .95f && Mu()->Heard(P == 1 ? 2 : 1) < .05f, FString::Printf(TEXT("only the right music is heard: %s"), N)); };
 		Add([this] { PC()->CloseUI(); View(1.9f, 1.6f, 90, 0); return 5.f; }); Add([=, this] { Hear(TEXT("in the shop"), 1); View(-8, -6.6f, 20, 0); return 4.f; }); Add([=, this] { Hear(TEXT("in the street"), 2); View(1.9f, 1.6f, 90, 0); return 4.f; }); Add([=, this] { Hear(TEXT("back in the shop"), 1); PC()->TogglePause(); return 1.f; }); Add([this] { Shot(TEXT("music_pause")); return .5f; });
 		Add([=, this] { PC()->CloseUI(); I0 = Mu()->Song(1); Mu()->ToEnd(1); return 6.f; }); Add([=, this] { Check(Mu()->Song(1) != I0 && Mu()->Heard(1) > .95f, TEXT("when a song ends another one starts")); return .1f; });
+		return;
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("ShopTrailer")))	// frames for a trailer: a camera of its own, nothing of the interface
+	{
+		const bool bCrowd = !FParse::Param(FCommandLine::Get(), TEXT("ShopTrailerRest"));	// the rest: without the three scenes that need a full shop
+		auto Reel = [this, Add](const FString& N, int32 Count, TFunction<void(float)> F) { Add([=, this] { F((float)FilmAt / Count); FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("ShopTest/trailer") / FString::Printf(TEXT("%s_%03d.png"), *N, FilmAt), false, false); if (++FilmAt < Count) return -1.f; FilmAt = 0; return .1f; }); };
+		auto Cine = [this](FVector From, FVector To, float Fov, float Stop)	// looks at a point and is sharp there
+		{
+			if (!FilmCam) FilmCam = GetWorld()->SpawnActor<ACameraActor>(); UCameraComponent* C = FilmCam->GetCameraComponent(); C->bConstrainAspectRatio = false; C->SetFieldOfView(Fov); FilmCam->SetActorLocationAndRotation(From, (To - From).Rotation());
+			FPostProcessSettings& P = C->PostProcessSettings; P.bOverride_DepthOfFieldFstop = P.bOverride_DepthOfFieldFocalDistance = P.bOverride_DepthOfFieldSensorWidth = P.bOverride_VignetteIntensity = P.bOverride_MotionBlurAmount = P.bOverride_BloomIntensity = true;
+			P.DepthOfFieldFstop = Stop; P.DepthOfFieldFocalDistance = (To - From).Size(); P.DepthOfFieldSensorWidth = 36; P.VignetteIntensity = .6f; P.MotionBlurAmount = .35f; P.BloomIntensity = 1.1f;
+			if (PC()->GetViewTarget() != FilmCam) PC()->SetViewTarget(FilmCam);
+			for (TActorIterator<AActor> It(GetWorld()); It; ++It) if (It->IsA<ACustomer>() || (It->IsA<ACharacter>() && *It != Me())) It->SetActorHiddenInGame(FVector::Dist2D(It->GetActorLocation(), From) < 170);
+		};
+		auto Mix = [](FVector A, FVector B, float T) { return FMath::Lerp(A, B, T); }; auto Pt = [](float X, float Y, float Z) { return Shop::Pos(X, Y, Z); };
+		auto Style = [this](std::initializer_list<int32> W) { int32 s = 0; for (int32 I : W) M()->Style(PC(), s++, I); };
+		auto Away = [this] { PC()->CloseUI(); Me()->SetActorHiddenInGame(true); View(-11, -19, 0, 0); };
+		Add([=, this] { GAreScreenMessagesEnabled = false; PC()->CloseUI(); G()->Money = 200000; G()->Level = 8; for (const FUpgradeDef& U : Shop::Upgrades()) M()->Buy(PC(), U.Id); for (int32& N : G()->Stock) N = FMath::Max(N, 14); Style({5, 6, 6, 4, 0, 1}); G()->Reputation = 4.8f; G()->Event = EDayEvent::None; G()->Clock = 12 * 60; G()->Touch();
+			M()->Use(PC(), Me(), Prop(TEXT("door"))); M()->SpawnIn = 0; UGameplayStatics::SetGlobalTimeDilation(this, 3); return bCrowd ? 60.f : 45.f; });
+		if (bCrowd) for (int32 k = 0; k < 3; ++k) Add([this] { for (TActorIterator<ACustomer> It(GetWorld()); It; ++It) if (It->State == ECustomerState::AtDesk && !It->Moving()) M()->Use(PC(), Me(), *It); return 25.f; });
+		// the busy shop, close to the floor
+		const FVector A0 = Pt(2.9f, 3.1f, 1.15f), A1 = Pt(1.7f, 2.95f, 1.3f), AT = Pt(-1.6f, -.6f, 1.05f);
+		Add([=, this] { UGameplayStatics::SetGlobalTimeDilation(this, 1); FApp::SetUseFixedTimeStep(true); FApp::SetFixedDeltaTime(1 / 30.); Away(); Cine(A0, AT, 62, 4); return 3.f; });
+		if (bCrowd) Reel(TEXT("shop"), 44, [=](float T) { Cine(Mix(A0, A1, T), AT, 62, 4); });
+		// the street at night
+		const FVector B0 = Pt(-2.6f, -13.2f, .75f), B1 = Pt(-1.7f, -11.4f, .95f), BT = Pt(.4f, -4, 2.3f), C1 = Pt(.4f, -9.4f, 1.6f), C0 = Pt(.4f, -10.6f, 1.6f), CT = Pt(.4f, -4, 2.35f);
+		Add([=, this] { G()->Clock = 20.6f * 60; Cine(B0, BT, 58, 2.8f); return 5.f; });
+		if (bCrowd) Reel(TEXT("night"), 44, [=](float T) { Cine(Mix(B0, B1, T), BT, 58, 2.8f); });
+		Add([=] { Cine(C0, CT, 62, 2.8f); return 2.f; });
+		if (bCrowd) Reel(TEXT("title"), 76, [=](float T) { Cine(Mix(C0, C1, T), CT, 62, 2.8f); });
+		// four friends in front of their shop
+		const FVector D0 = Pt(-.7f, -10.1f, 1.f), D1 = Pt(-.25f, -9.3f, 1.05f), DT = Pt(0, -5.4f, 1.12f);
+		Add([=, this] { for (TActorIterator<ACustomer> It(GetWorld()); It; ++It) if (It->GetActorLocation().Y > 420) It->Destroy();
+			for (int32 k = 0; k < 4; ++k) { const FTransform At(FRotator(0, 90 + (k - 1.5f) * -9, 0), Pt(-1.2f + k * .8f, -5.4f + (k % 2) * .28f, .92f)); AShopCharacter* F = GetWorld()->SpawnActorDeferred<AShopCharacter>(AShopCharacter::StaticClass(), At, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+				FLook L; L.bFemale = k % 2 == 0; L.Skin = (k * 2 + 1) % Look::Skins; L.Outfit = k == 0 ? 3 : k == 1 ? 5 : k == 2 ? 1 : 0; L.Hair = k * 2 + 1; L.HairColor = k == 0 ? 7 : k == 2 ? 8 : k; L.Hat = k == 3 ? 2 : 0; L.bGlasses = k == 1; L.bChoker = k == 0 || k == 2;
+				for (int32 i = 0; i < Look::TattooSpots; ++i) { FBodyMark K; K.Kind = 1; K.What = (i * 131 + k * 57) % Shop::Designs().Num(); K.Ink = Shop::ProductIndex(TEXT("InkBlack")); K.Spot = i; K.Quality = 96; L.Marks.Add(K); }
+				F->Look = L; F->FinishSpawning(At); Friends.Add(F); }
+			auto Film = [&](FVector At, FLinearColor C, float I) { ASpotLight* L = GetWorld()->SpawnActor<ASpotLight>(At, (DT - At).Rotation()); USpotLightComponent* S = Cast<USpotLightComponent>(L->GetLightComponent()); S->SetMobility(EComponentMobility::Movable); S->SetIntensityUnits(ELightUnits::Lumens); S->SetIntensity(I); S->SetLightColor(C); S->SetOuterConeAngle(38); S->SetSourceRadius(25); S->SetAttenuationRadius(900); };
+			Film(Pt(-2.4f, -9.6f, 2.6f), FLinearColor(1, .35f, .62f), 2600); Film(Pt(2.4f, -9.4f, 2.4f), FLinearColor(.5f, .82f, 1), 2600);
+			Cine(D0, DT, 43, 2.8f); return 1.f; });
+		Add([=, this] { for (int32 k = 0; k < Friends.Num(); ++k) Friends[k]->GetMesh()->SetPosition(k * .9f); return 2.5f; });
+		Reel(TEXT("friends"), 40, [=](float T) { Cine(Mix(D0, D1, T), DT, 43, 2.8f); });
+		// the same room in three moods
+		const FVector E0 = Pt(-.2f, 2.9f, 1.35f), E1 = Pt(-.75f, 2.7f, 1.35f), ET = Pt(-4.2f, -1.2f, 1.2f); const TArray<TArray<int32>> Moods = {{0, 0, 0, 0, 0, 0}, {4, 5, 3, 2, 2, 2}, {5, 6, 6, 4, 0, 1}};
+		Add([=, this] { for (AShopCharacter* F : Friends) F->Destroy(); Friends.Reset(); for (TActorIterator<ACustomer> It(GetWorld()); It; ++It) { if (It->Station) It->Station->Client = nullptr; It->Destroy(); } for (TActorIterator<AStaff> It(GetWorld()); It; ++It) It->SetActorHiddenInGame(true); G()->Clock = 15 * 60; return 1.f; });
+		for (int32 k = 0; k < 3; ++k) { Add([=, this] { int32 s = 0; for (int32 I : Moods[k]) M()->Style(PC(), s++, I); Cine(E0, ET, 66, 5.6f); return 3.f; }); Reel(FString::Printf(TEXT("mood%d"), k), 24, [=](float T) { Cine(Mix(E0, E1, (k + T) / 3), ET, 66, 5.6f); }); }
+		// the work itself
+		Add([this] { G()->Clock = 14 * 60; PC()->CloseUI(); Me()->SetActorHiddenInGame(false); PC()->SetViewTarget(Me()); Patient(true, EService::Tattoo, 0); return 1.5f; });
+		Add([this] { const auto& D = Shop::Designs(); const int32 B = FMath::Max(D.IndexOfByPredicate([](const auto& X) { return X.Name == TEXT("Wolf Head"); }), 0); if (Cust && Bed) { Cust->Design = B; GetGameInstance<UShopGameInstance>()->Settings->Assist = 1; Bed->Artist = Me(); Me()->bWorking = true; Cust->State = ECustomerState::InService; PC()->ClientStart_Implementation(Bed, EService::Tattoo, B, Shop::ProductIndex(TEXT("InkBlack")), 0); } Line = 0; Along = 0; Speed = D[B].Length / 5; Shake = .004f; Sec = 10; bRest = false; return .8f; });
+		Add([this] { if (PC()->Work && FilmAt == 0) { PC()->Work->Orbit(FVector2f(-24, 12)); PC()->Work->Zoom(4); } Hand(1 / 30.f); if (++FilmAt < 80) return -1.f; FilmAt = 0; return 0.f; });
+		Reel(TEXT("ink"), 44, [this](float) { Hand(1 / 30.f); if (PC()->Work) PC()->Work->Orbit(FVector2f(.45f, -.2f)); });
+		Add([this] { Hand(1 / 30.f); if (PC()->Mini && !PC()->Mini->bDone && ++FilmAt < 600) return -1.f; FilmAt = 0; return 0.f; });
+		Reel(TEXT("done"), 34, [this](float) { Hand(1 / 30.f); });
+		Add([this] { if (PC()->Mini) PC()->Mini->Close(); PC()->CloseUI(); Patient(false, EService::Piercing, 2); return 1.5f; });
+		Add([this] { if (Cust && Bed) { Bed->Artist = Me(); Me()->bWorking = true; Cust->State = ECustomerState::InService; PC()->ClientStart_Implementation(Bed, EService::Piercing, 0, 0, 2); } Sec = 10; return 1.f; });
+		Reel(TEXT("pierce"), 30, [this](float) { if (PC()->Work) { PC()->Work->Orbit(FVector2f(.5f, 0)); PC()->Work->Zoom(.06f); } });
+		Add([this] { if (PC()->Mini) PC()->Mini->Close(); PC()->CloseUI(); Patient(false, EService::Laser, 0); if (Cust) { FBodyMark K; K.What = Cust->Design = 3; K.Spot = 0; K.Ink = Cust->Ink; Cust->Marks.Add(K); Cust->OnRep_Marks(); } return 1.5f; });
+		Add([this] { if (Cust && Bed) { Bed->Artist = Me(); Me()->bWorking = true; Cust->State = ECustomerState::InService; PC()->ClientStart_Implementation(Bed, EService::Laser, Cust->Design, Shop::ProductIndex(TEXT("InkBlack")), 0); } Line = 0; Along = 0; Speed = 1.2f; Shake = .004f; Sec = 10; bRest = false; return .8f; });
+		Reel(TEXT("laser"), 60, [this](float) { Hand(1 / 30.f); });
+		// faces
+		auto FaceCam = [=](int32 k, float T) { const FVector O(0, 0, -3000); const float H = k == 1 ? 137 : k ? 124 : 152; Cine(O + FVector((k ? 215 : 128) - T * 14, k ? 0 : -5, H + 3), O + FVector(8, k ? 0 : -5, H), 38, 2.8f); };
+		Add([this] { if (PC()->Mini) PC()->Mini->Close(); PC()->CloseUI(); PC()->OpenLook(); return 1.f; });
+		for (int32 k = 0; k < 3; ++k)
+		{
+			Add([=, this] { FLook L; L.bFemale = k != 1; L.Skin = k * 2 % Look::Skins; L.Outfit = k == 2 ? 1 : 0; L.Hair = k == 1 ? 1 : 2 + k; L.HairColor = k == 1 ? 8 : 7; L.bChoker = k != 1;
+				for (int32 i = 0; i < Look::TattooSpots; ++i) { FBodyMark K; K.Kind = 1; K.What = (i * 131 + k * 57) % Shop::Designs().Num(); K.Ink = Shop::ProductIndex(TEXT("InkBlack")); K.Spot = i; K.Quality = 96; L.Marks.Add(K); }
+				for (int32 i = 0; i < Look::PierceSpots; ++i) { FBodyMark K; K.Kind = 2; K.What = i % Look::Jewels; K.Spot = i; K.Quality = 96; L.Marks.Add(K); }
+				PC()->Stage->Show(L); PC()->Stage->Turn(0); FaceCam(k, 0); FPostProcessSettings& P = FilmCam->GetCameraComponent()->PostProcessSettings; P.bOverride_AutoExposureMinBrightness = P.bOverride_AutoExposureMaxBrightness = true; P.AutoExposureMinBrightness = P.AutoExposureMaxBrightness = 2.4f; return 3.f; });
+			Reel(FString::Printf(TEXT("face%d"), k), 24, [=, this](float T) { PC()->Stage->Turn(-28 + T * 26); FaceCam(k, T); });
+		}
 		return;
 	}
 	if (FParse::Param(FCommandLine::Get(), TEXT("ShopFilm")))	// frames for a short video, 30 a second whatever the computer manages
