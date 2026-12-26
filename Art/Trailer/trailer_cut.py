@@ -1,5 +1,5 @@
 import bpy,glob,os
-H=os.path.dirname(os.path.abspath(__file__)); D=r"C:\Users\sara9\Documents\Tattoo Shop\TattooShop\Saved\ShopTest\trailer"; OUT=r"C:\Users\sara9\Documents\Tattoo Shop\Pictures\trailer_10s.mp4"; SONG=r"C:\Users\sara9\Documents\Tattoo Shop\Music\Menu\Late Answer (1).mp3"
+H=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(os.path.dirname(H)); D=os.path.join(ROOT,r"TattooShop\Saved\ShopTest\trailer"); OUT=os.path.join(ROOT,r"Pictures\trailer_10s.mp4"); SONG=os.path.join(ROOT,r"Music\Menu\Late Answer (1).mp3")
 S=bpy.context.scene; S.sequence_editor_create(); E=S.sequence_editor; R=S.render
 R.resolution_x,R.resolution_y,R.resolution_percentage,R.fps=1920,1080,100,30; S.view_settings.view_transform='Standard'; S.sequencer_colorspace_settings.name='sRGB'; S.frame_start,S.frame_end=1,300
 def key(s,p,L):
