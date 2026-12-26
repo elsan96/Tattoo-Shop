@@ -27,3 +27,6 @@ setup_result.txt
 # the keys of the online service stay on this computer
 /Online/
 /TattooShop/Content/Data/online.txt
+
+# has one of the songs
+Pictures/*.mp4

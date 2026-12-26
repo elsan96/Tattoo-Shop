@@ -9,6 +9,8 @@ public:
 	enum class EState : uint8 { Off, Working, Hosting };
 	~FShopOnline();
 	static bool Configured();
+	/** Only while the game closes, after the last connection is gone. */
+	static void CloseSockets();
 	/** Signs in and puts a room with a new code on the list. */
 	void Host(TFunction<void(bool)> Done);
 	/** Signs in and looks the code up; gives the address to travel to, or nothing. */

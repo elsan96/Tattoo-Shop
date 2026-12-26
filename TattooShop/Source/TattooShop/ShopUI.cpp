@@ -1,5 +1,6 @@
 #include "ShopUI.h"
 #include "ShopOnline.h"
+#include "ShopNeon.h"
 #include "HAL/PlatformApplicationMisc.h"
 #include "ShopCharacter.h"
 #include "ShopGameState.h"
@@ -42,16 +43,16 @@ FSlateFontInfo Font(int32 Size, bool bBold)
 	static const TSharedRef<const FCompositeFont> Regular = Load(TEXT("Data/Vazirmatn-Regular.ttf")), Bold = Load(TEXT("Data/Vazirmatn-Bold.ttf"));
 	return FSlateFontInfo(bBold ? Bold : Regular, Size);
 }
-const FSlateBrush* Panel() { static FSlateRoundedBoxBrush B(FLinearColor(.012f, .012f, .016f, .94f), 14.f, FLinearColor(1, 1, 1, .08f), 1.f); return &B; }
-const FSlateBrush* Card() { static FSlateRoundedBoxBrush B(FLinearColor(.035f, .036f, .045f, .95f), 9.f); return &B; }
+const FSlateBrush* Panel() { static FSlateRoundedBoxBrush B(FLinearColor(.010f, .006f, .022f, .93f), 14.f); return &B; }
+const FSlateBrush* Card() { static FSlateRoundedBoxBrush B(FLinearColor(.026f, .018f, .055f, .92f), 10.f, FLinearColor(.16f, .07f, .42f, .75f), 1.f); return &B; }
 const FSlateBrush* Solid() { static FSlateColorBrush B(FLinearColor::White); return &B; }
 static FButtonStyle Make(FLinearColor N, FLinearColor O)
 {
 	FButtonStyle S; S.SetNormal(FSlateRoundedBoxBrush(N, 8.f)); S.SetHovered(FSlateRoundedBoxBrush(O, 8.f)); S.SetPressed(FSlateRoundedBoxBrush(N * .7f, 8.f)); S.SetDisabled(FSlateRoundedBoxBrush(FLinearColor(.03f, .03f, .035f, .8f), 8.f));
 	S.SetNormalPadding(FMargin(14, 7)); S.SetPressedPadding(FMargin(14, 8, 14, 6)); return S;
 }
-const FButtonStyle* Button() { static FButtonStyle S = Make(FLinearColor(.07f, .072f, .09f), FLinearColor(.13f, .13f, .17f)); return &S; }
-const FButtonStyle* Accent() { static FButtonStyle S = Make(FLinearColor(.62f, .02f, .16f), FLinearColor(.95f, .05f, .28f)); return &S; }
+const FButtonStyle* Button() { static FButtonStyle S = Make(FLinearColor(.014f, .018f, .045f, .95f), FLinearColor(.015f, .13f, .24f, .97f)); return &S; }
+const FButtonStyle* Accent() { static FButtonStyle S = Make(FLinearColor(.46f, .008f, .15f, .97f), FLinearColor(.88f, .03f, .30f)); return &S; }
 TSharedRef<SWidget> Text(TAttribute<FString> X, int32 Size, FLinearColor C, bool bBold)
 {
 	return SNew(STextBlock).Font(Font(Size, bBold)).ColorAndOpacity(C).AutoWrapText(true).TextFlowDirection(ETextFlowDirection::Auto)
@@ -59,12 +60,13 @@ TSharedRef<SWidget> Text(TAttribute<FString> X, int32 Size, FLinearColor C, bool
 }
 TSharedRef<SWidget> Btn(TAttribute<FString> X, TFunction<void()> F, bool bAccent, TAttribute<bool> En, int32 Size)
 {
-	return SNew(SButton).ButtonStyle(bAccent ? Accent() : Button()).IsEnabled(En).HAlign(HAlign_Center).VAlign(VAlign_Center).IsFocusable(false).OnClicked_Lambda([F] { F(); return FReply::Handled(); })[
-		SNew(STextBlock).Font(Font(Size, bAccent)).TextFlowDirection(ETextFlowDirection::Auto).Text(X.IsBound() ? TAttribute<FText>::CreateLambda([X] { return FText::FromString(X.Get()); }) : TAttribute<FText>(FText::FromString(X.Get())))];
+	TSharedRef<SNeonButton> B = SNew(SNeonButton).ButtonStyle(bAccent ? Accent() : Button()).IsEnabled(En).HAlign(HAlign_Center).VAlign(VAlign_Center).IsFocusable(false).OnClicked_Lambda([F] { F(); return FReply::Handled(); })[
+		SNew(STextBlock).Font(Font(Size, bAccent)).ColorAndOpacity(bAccent ? FLinearColor::White : FLinearColor(.72f, .88f, 1.f)).TextFlowDirection(ETextFlowDirection::Auto).Text(X.IsBound() ? TAttribute<FText>::CreateLambda([X] { return FText::FromString(X.Get()); }) : TAttribute<FText>(FText::FromString(X.Get())))];
+	B->bHot = bAccent; return B;
 }
 static TSharedRef<SWidget> Bar(TAttribute<float> P, FLinearColor C, float H = 6)
 {
-	return SNew(SBox).HeightOverride(H)[SNew(SProgressBar).BackgroundImage(Card()).FillImage(Solid()).FillColorAndOpacity(C).BorderPadding(FVector2D::ZeroVector).Percent(TAttribute<TOptional<float>>::CreateLambda([P] { return TOptional<float>(P.Get()); }))];
+	return SNew(SBox).HeightOverride(H)[SNew(SProgressBar).BackgroundImage(Card()).FillImage(Neon::Line()).FillColorAndOpacity(C).BorderPadding(FVector2D::ZeroVector).Percent(TAttribute<TOptional<float>>::CreateLambda([P] { return TOptional<float>(P.Get()); }))];
 }
 }
 #define LIVE(...) TAttribute<FString>::CreateLambda([this]() -> FString { __VA_ARGS__; })
@@ -87,10 +89,10 @@ void SShopHUD::Construct(const FArguments& A)
 	PC = A._PC; SetVisibility(TAttribute<EVisibility>::CreateLambda([this] { return PC.IsValid() && PC->Work ? EVisibility::Collapsed : EVisibility::HitTestInvisible; }));	// nothing over the skin while working
 	auto Stat = [&](TAttribute<FString> V, FLinearColor C) { const TSharedRef<SWidget> X = UI::Text(V, 17, C, true); StaticCastSharedRef<STextBlock>(X)->SetAutoWrapText(false); return SNew(SBox).Padding(FMargin(12, 0))[X]; };
 	TSharedRef<SVerticalBox> Notes = SNew(SVerticalBox);
-	for (int32 i = 0; i < 4; ++i) Notes->AddSlot().AutoHeight().Padding(0, 3)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(14, 7)).Visibility_Lambda([this, i] { return PC.IsValid() && PC->Notes.IsValidIndex(i) && FPlatformTime::Seconds() - PC->Notes[i].Value < 5 ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+	for (int32 i = 0; i < 4; ++i) Notes->AddSlot().AutoHeight().Padding(0, 3)[SNew(SNeonSoft).BorderImage(UI::Panel()).Padding(FMargin(14, 7)).Visibility_Lambda([this, i] { return PC.IsValid() && PC->Notes.IsValidIndex(i) && FPlatformTime::Seconds() - PC->Notes[i].Value < 5 ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 		[UI::Text(TAttribute<FString>::CreateLambda([this, i] { return PC.IsValid() && PC->Notes.IsValidIndex(i) ? PC->Notes[i].Key : FString(); }), 14)]];
 	ChildSlot[SNew(SOverlay)
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 18)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(10, 8))[SNew(SHorizontalBox)
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 18)[SNew(SNeonSoft).BorderImage(UI::Panel()).Padding(FMargin(10, 8))[SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth()[Stat(LIVE(auto* S = G(); return S ? Shop::Money(S->Money) : FString()), UI::Good)]
 			+ SHorizontalBox::Slot().AutoWidth()[Stat(LIVE(auto* S = G(); return S ? FString::Printf(TEXT("%s %d   %02d:%02d"), *T(TEXT("Day"), TEXT("روز")), S->Day, (int32)S->Clock / 60, (int32)S->Clock % 60) : FString()), FLinearColor::White)]
 			+ SHorizontalBox::Slot().AutoWidth()[Stat(LIVE(auto* S = G(); return S ? FString::Printf(TEXT("%s %d"), *T(TEXT("Level"), TEXT("سطح")), S->Level) : FString()), UI::Cyan)]
@@ -99,9 +101,9 @@ void SShopHUD::Construct(const FArguments& A)
 			+ SHorizontalBox::Slot().AutoWidth()[Stat(LIVE(auto* S = G(); return S ? FString::Printf(TEXT("%s %d%%"), *T(TEXT("Clean"), TEXT("تمیزی")), (int32)S->Hygiene) : FString()), UI::Dim)]]]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 78)[SNew(SBox).MaxDesiredWidth(720)[UI::Text(LIVE(return Task()), 14, FLinearColor(1, .82f, .45f))]]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(5).HeightOverride(5)[SNew(SImage).Image(UI::Solid()).ColorAndOpacity_Lambda([this] { return PC.IsValid() && !PC->PromptText.IsEmpty() ? UI::Pink : FLinearColor(1, 1, 1, .55f); })]]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0, 110, 0, 0)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(16, 8)).Visibility_Lambda([this] { return PC.IsValid() && !PC->PromptText.IsEmpty() ? EVisibility::HitTestInvisible : EVisibility::Hidden; })
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0, 110, 0, 0)[SNew(SNeonSoft).BorderImage(UI::Panel()).Padding(FMargin(16, 8)).Visibility_Lambda([this] { return PC.IsValid() && !PC->PromptText.IsEmpty() ? EVisibility::HitTestInvisible : EVisibility::Hidden; })
 			[SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)[UI::Text(FString(TEXT("E")), 17, UI::Pink, true)] + SHorizontalBox::Slot().AutoWidth()[UI::Text(LIVE(return PC.IsValid() ? PC->PromptText : FString()), 16)]]]
-		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(24, 18)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(14, 9))[UI::Text(LIVE(
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(24, 18)[SNew(SNeonSoft).BorderImage(UI::Panel()).Padding(FMargin(14, 9))[UI::Text(LIVE(
 			const AShopGameState* S = G(); if (!S) return FString(); FString X = T(TEXT("Today's goals"), TEXT("مأموریت‌های امروز"));
 			for (const FGoal& Q : S->Goals) X += TEXT("\n") + FString(Q.Have >= Q.Need ? TEXT("✓ ") : TEXT("• ")) + Shop::GoalText((EGoal)Q.Kind, Q.Need) + (Q.Have >= Q.Need ? FString() : FString::Printf(TEXT(" (%d)"), Q.Have));
 			if (S->Event != EDayEvent::None) X += TEXT("\n★ ") + T(Shop::EventName(S->Event)); return X), 13)]]
@@ -122,28 +124,40 @@ uint32 SShopComputer::Hash() const
 	for (int32 V : S->Style) X = HashCombine(X, V); X = HashCombine(X, S->Art.Num() * 977 + S->Level); X = HashCombine(X, S->StyleOwned.Num() * 13 + S->Web.Num() * 501 + (int32)S->Event); for (const FGoal& V : S->Goals) X = HashCombine(X, V.Have); X = HashCombine(X, GetTypeHash(S->ShopName));
 	for (int32 V : S->Stock) X = HashCombine(X, V); for (int32 V : S->PricePct) X = HashCombine(X, V); return HashCombine(X, S->Reviews.Num() * 31 + S->Today.Income + S->Today.Lost);
 }
+static FString TabName(int32 i)
+{
+	const FTx Tabs[] = {{TEXT("Order stock"), TEXT("سفارش جنس")}, {TEXT("Grow the shop"), TEXT("خرید و ارتقا")}, {TEXT("Skills"), TEXT("تخصص‌ها")}, {TEXT("Report"), TEXT("گزارش")}, {TEXT("Mix inks"), TEXT("ترکیب جوهر")}, {TEXT("Staff"), TEXT("کارمندها")}, {TEXT("Decor"), TEXT("دکور")}, {TEXT("Online"), TEXT("سفارش آنلاین")}, {TEXT("Designs"), TEXT("طرح‌های تتو")}};
+	return i >= 10 ? T(Shop::SupplierName(i - 10)) : T(Tabs[i]);
+}
 void SShopComputer::Construct(const FArguments& A)
 {
 	PC = A._PC; Tab = A._Tab; State = PC.IsValid() ? PC->GetWorld()->GetGameState<AShopGameState>() : nullptr;
 	if (State.IsValid()) { H = State->Changed.AddSP(this, &SShopComputer::Build); if (State->bDayOver) Tab = 3; }
-	const FTx Tabs[] = {{TEXT("Order stock"), TEXT("سفارش جنس")}, {TEXT("Grow the shop"), TEXT("خرید و ارتقا")}, {TEXT("Skills"), TEXT("تخصص‌ها")}, {TEXT("Report"), TEXT("گزارش")}, {TEXT("Mix inks"), TEXT("ترکیب جوهر")}, {TEXT("Staff"), TEXT("کارمندها")}, {TEXT("Decor"), TEXT("دکور")}, {TEXT("Online"), TEXT("سفارش آنلاین")}, {TEXT("Designs"), TEXT("طرح‌های تتو")}};
-	TSharedRef<SHorizontalBox> Row = SNew(SHorizontalBox);
-	if (Tab >= 10) Row->AddSlot().AutoWidth().VAlign(VAlign_Center)[UI::Text(T(Shop::SupplierName(Tab - 10)), 22, UI::Pink, true)];
-	if (State.IsValid()) Leaf = FMath::Clamp(State->Level, 1, Shop::DesignLevels);
-	if (Tab < 10) for (int32 i : {0, 8, 4, 1, 6, 5, 7, 2, 3}) Row->AddSlot().AutoWidth().Padding(4)[UI::Btn(T(Tabs[i]), [this, i] { Tab = i; Shown = 0; Build(); }, false, true, 13)];
-	Row->AddSlot().FillWidth(1)[SNullWidget::NullWidget];
-	Row->AddSlot().AutoWidth().VAlign(VAlign_Center).Padding(12, 0)[UI::Text(LIVE(return State.IsValid() ? Shop::Money(State->Money) : FString()), 18, UI::Good, true)];
-	Row->AddSlot().AutoWidth().Padding(4)[UI::Btn(T(TEXT("Close"), TEXT("بستن")), [this] { if (PC.IsValid()) PC->CloseUI(); }, true)];
-	ChildSlot.HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(1290).HeightOverride(720)[SNew(SBorder).BorderImage(UI::Panel()).Padding(20)[SNew(SVerticalBox)
-		+ SVerticalBox::Slot().AutoHeight()[Row] + SVerticalBox::Slot().FillHeight(1).Padding(0, 14, 0, 0)[SAssignNew(Page, SBox)]]]];
+	if (State.IsValid()) Leaf = FMath::Clamp(State->Level, 1, Shop::DesignLevels); SetFlowDirectionPreference(Shop::bPersian ? EFlowDirectionPreference::RightToLeft : EFlowDirectionPreference::LeftToRight);
+	auto Chip = [](TAttribute<FString> X, FLinearColor C) { const TSharedRef<SWidget> W = UI::Text(X, 18, C, true); StaticCastSharedRef<STextBlock>(W)->SetAutoWrapText(false); return SNew(SBorder).BorderImage(UI::Card()).Padding(FMargin(16, 7))[W]; };
+	const bool bTown = Tab >= 10;
+	ChildSlot[Neon::Shade(SNew(SBox).WidthOverride(bTown ? 1180 : 1440).HeightOverride(850)[SNew(SNeon).BorderImage(UI::Panel()).Padding(FMargin(26, 20))[SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Neon::Title(bTown ? TabName(Tab) : LIVE(return State.IsValid() && !State->ShopName.IsEmpty() ? State->ShopName : T(TEXT("TATTOO STUDIO"), TEXT("استودیو تتو"))), 28, UI::Pink)]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6, 0)[Chip(LIVE(return State.IsValid() ? T(TEXT("Level "), TEXT("سطح ")) + FString::FromInt(State->Level) : FString()), UI::Cyan)]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6, 0, 18, 0)[Chip(LIVE(return State.IsValid() ? Shop::Money(State->Money) : FString()), UI::Good)]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[UI::Btn(T(TEXT("Close"), TEXT("بستن")), [this] { if (PC.IsValid()) PC->CloseUI(); }, true, true, 15)]]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 16)[SNew(SBox).HeightOverride(2)[SNew(SImage).Image(Neon::Line()).ColorAndOpacity(FLinearColor(.45f, .06f, .9f, .7f))]]
+		+ SVerticalBox::Slot().FillHeight(1)[SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(bTown ? 0 : 236).Padding(FMargin(4, 2)).Visibility(bTown ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible)[SAssignNew(Side, SBox)]]
+			+ SHorizontalBox::Slot().FillWidth(1).Padding(bTown ? 0 : 22, 0, 0, 0)[SAssignNew(Page, SBox)]]]])];
 	Build();
 }
 void SShopComputer::Build()
 {
 	const uint32 X = Hash(); if (!State.IsValid() || !Page || (X == Shown && X) || (NameBox && NameBox->HasKeyboardFocus())) return; Shown = X; NameBox.Reset();
-	TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
+	if (Tab < 10)
+	{
+		TSharedRef<SVerticalBox> Menu = SNew(SVerticalBox); for (int32 i : {0, 8, 4, 1, 6, 5, 7, 2, 3}) Menu->AddSlot().AutoHeight().Padding(0, 0, 0, 13)[SNew(SBox).HeightOverride(54)[UI::Btn(TabName(i), [this, i] { Tab = i; Shown = 0; Build(); }, Tab == i, true, 16)]]; Side->SetContent(Menu);
+	}
+	TSharedRef<SVerticalBox> V = SNew(SVerticalBox); if (Tab < 10) V->AddSlot().AutoHeight().Padding(6, 0, 6, 8)[Neon::Title(TabName(Tab), 22, UI::Cyan)];
 	if (Tab == 0) Orders(*V); else if (Tab == 1 || Tab == 5) Upgrades(*V); else if (Tab == 2) SkillTree(*V); else if (Tab == 4) Mixing(*V); else if (Tab == 6) Decor(*V); else if (Tab == 7) WebOrders(*V); else if (Tab == 8) Designs(*V); else if (Tab >= 10) Supplier(*V, Tab - 10); else Report(*V);
-	Page->SetContent(SNew(SScrollBox) + SScrollBox::Slot()[V]);
+	Page->SetContent(SNew(SScrollBox).ScrollBarStyle(Neon::ScrollBar()) + SScrollBox::Slot()[V]);
 }
 static TSharedRef<SWidget> CardRow(TSharedRef<SWidget> L, TSharedRef<SWidget> R)
 {
@@ -207,7 +221,7 @@ void SShopComputer::Decor(SVerticalBox& V)
 {
 	const AShopGameState* S = State.Get(); auto C = PC;
 	V.AddSlot().AutoHeight().Padding(4, 8, 4, 4)[UI::Text(T(TEXT("Shop name on the sign"), TEXT("اسم مغازه روی تابلو")), 17, UI::Pink, true)];
-	V.AddSlot().AutoHeight().Padding(4)[SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[SAssignNew(NameBox, SEditableTextBox).Font(UI::Font(16)).HintText(FText::FromString(T(TEXT("TATTOO STUDIO"), TEXT("استودیو تتو")))).Text(FText::FromString(S->ShopName)).HintText(FText::FromString(T(TEXT("TATTOO STUDIO"), TEXT("استودیو تتو"))))]
+	V.AddSlot().AutoHeight().Padding(4)[SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[SAssignNew(NameBox, SEditableTextBox).Style(Neon::Field()).Font(UI::Font(16)).HintText(FText::FromString(T(TEXT("TATTOO STUDIO"), TEXT("استودیو تتو")))).Text(FText::FromString(S->ShopName)).HintText(FText::FromString(T(TEXT("TATTOO STUDIO"), TEXT("استودیو تتو"))))]
 		+ SHorizontalBox::Slot().AutoWidth()[UI::Btn(T(TEXT("Put it on the sign"), TEXT("بزن روی تابلو")), [this, C] { if (C.IsValid() && NameBox) C->ServerRename(NameBox->GetText().ToString()); }, true)]];
 	for (int32 s = 0; s < (int32)EDecor::COUNT; ++s)
 	{
@@ -218,7 +232,7 @@ void SShopComputer::Decor(SVerticalBox& V)
 			const bool bHas = S->OwnsStyle(s, i), bOn = S->Style[s] == i, bLevel = S->Level >= D[i].Level;
 			const FString Lab = T(D[i].Name) + TEXT("\n") + (bOn ? T(TEXT("In use"), TEXT("استفاده شده")) : bHas ? T(TEXT("Use"), TEXT("استفاده کن")) : bLevel ? Shop::Money(D[i].Cost) : T(TEXT("Level "), TEXT("سطح ")) + FString::FromInt(D[i].Level));
 			TSharedRef<SHorizontalBox> R = SNew(SHorizontalBox); if (!*D[i].Mat && s >= (int32)EDecor::Door) R->AddSlot().AutoWidth().Padding(0, 0, 6, 0)[SNew(SBox).WidthOverride(14)[SNew(SImage).Image(UI::Solid()).ColorAndOpacity(D[i].Color)]];
-			R->AddSlot().AutoWidth()[SNew(SBox).WidthOverride(190).HeightOverride(62)[UI::Btn(Lab, [C, s, i] { if (C.IsValid()) C->ServerStyle(s, i); }, bOn, bOn || bHas || (bLevel && S->Money >= D[i].Cost), 13)]]; W->AddSlot().Padding(5)[R];
+			R->AddSlot().AutoWidth()[SNew(SBox).WidthOverride(190).HeightOverride(74)[UI::Btn(Lab, [C, s, i] { if (C.IsValid()) C->ServerStyle(s, i); }, bOn, bOn || bHas || (bLevel && S->Money >= D[i].Cost), 13)]]; W->AddSlot().Padding(5)[R];
 		}
 		V.AddSlot().AutoHeight()[W];
 	}
@@ -274,7 +288,7 @@ static FString StarsText(int32 I) { const int32 N = Shop::Stars(I); return FStri
 /** ‹ Level 7 ›: turns the pages of the catalogue, one level each. */
 static TSharedRef<SWidget> Leaves(int32 At, int32 Max, const FString& Title, TFunction<void(int32)> Go)
 {
-	return SNew(SHorizontalBox)
+	return SNew(SHorizontalBox).FlowDirectionPreference(EFlowDirectionPreference::LeftToRight)
 		+ SHorizontalBox::Slot().AutoWidth().Padding(2)[UI::Btn(FString(TEXT("−5")), [Go, At] { Go(FMath::Max(1, At - 5)); }, false, At > 1, 13)] + SHorizontalBox::Slot().AutoWidth().Padding(2)[UI::Btn(FString(TEXT("−")), [Go, At] { Go(At - 1); }, false, At > 1, 13)]
 		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(260).HAlign(HAlign_Center)[UI::Text(Title, 17, UI::Cyan, true)]]
 		+ SHorizontalBox::Slot().AutoWidth().Padding(2)[UI::Btn(FString(TEXT("+")), [Go, At] { Go(At + 1); }, false, At < Max, 13)] + SHorizontalBox::Slot().AutoWidth().Padding(2)[UI::Btn(FString(TEXT("+5")), [Go, At, Max] { Go(FMath::Min(Max, At + 5)); }, false, At < Max, 13)];
@@ -302,7 +316,7 @@ void SShopComputer::Designs(SVerticalBox& V)
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(bOk ? Shop::Money(S->JobPrice(EService::Tattoo, i, Shop::ProductIndex(TEXT("InkBlack")))) : bStreet ? T(TEXT("Find it outside"), TEXT("بیرون پیداش کن")) : T(TEXT("Level "), TEXT("سطح ")) + FString::FromInt(D[i].Level), 13, bOk ? UI::Good : UI::Dim)]]]];
 	};
 	for (int32 i = 0; i < D.Num(); ++i) if (AShopGameState::StreetArt(i) ? Leaf == 1 : D[i].Level == Leaf) Card(i);
-	V.AddSlot().AutoHeight()[W];
+	V.AddSlot().AutoHeight().HAlign(HAlign_Fill)[W];
 }
 void SShopComputer::Report(SVerticalBox& V)
 {
@@ -323,7 +337,7 @@ void SShopComputer::Report(SVerticalBox& V)
 }
 
 // ================================================================== working on a friend
-void SDesignPicker::Construct(const FArguments& A) { PC = A._PC; St = A._Station; Build(); }
+void SDesignPicker::Construct(const FArguments& A) { PC = A._PC; St = A._Station; SetFlowDirectionPreference(Shop::bPersian ? EFlowDirectionPreference::RightToLeft : EFlowDirectionPreference::LeftToRight); Build(); }
 void SDesignPicker::Build()
 {
 	const AShopGameState* S = PC.IsValid() ? PC->GetWorld()->GetGameState<AShopGameState>() : nullptr; if (!S || !St.IsValid() || !St->Guest) return;
@@ -345,7 +359,7 @@ void SDesignPicker::Build()
 		V->AddSlot().AutoHeight().HAlign(HAlign_Center)[Leaves(Leaf, Max, T(TEXT("Level "), TEXT("سطح ")) + FString::FromInt(Leaf), [this](int32 L) { Leaf = L; Build(); })];
 		TSharedRef<SWrapBox> W = SNew(SWrapBox).UseAllottedSize(true);
 		for (int32 i : Can) W->AddSlot().Padding(3)[SNew(SButton).ButtonStyle(What == i ? UI::Accent() : UI::Button()).ContentPadding(FMargin(-8, 0)).IsFocusable(false).ToolTipText(FText::FromString(Shop::DesignName(i))).OnClicked_Lambda([this, i] { What = i; Build(); return FReply::Handled(); })[SNew(SDesignThumb).Design(i).Size(72)]];
-		V->AddSlot().AutoHeight().Padding(0, 6)[SNew(SBox).HeightOverride(250)[SNew(SScrollBox) + SScrollBox::Slot()[W]]];
+		V->AddSlot().AutoHeight().Padding(0, 6)[SNew(SBox).HeightOverride(250)[SNew(SScrollBox).ScrollBarStyle(Neon::ScrollBar()) + SScrollBox::Slot()[W]]];
 		Head(T(TEXT("Ink"), TEXT("جوهر"))); Choices(P.Num(), Ink, [&](int32 i) { return FString::Printf(TEXT("%s (%d)"), *T(P[i].Name), S->Stock[i]); }, HasInk);
 	}
 	if (Sv == EService::Piercing) { Head(T(TEXT("Jewellery"), TEXT("زیور"))); Choices(Look::Jewels, What, [](int32 i) { return Look::JewelName(i); }, [](int32) { return true; }); }
@@ -356,11 +370,11 @@ void SDesignPicker::Build()
 	V->AddSlot().AutoHeight().Padding(4, 20, 4, 0)[SNew(SHorizontalBox)
 		+ SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[UI::Btn(T(TEXT("Start"), TEXT("شروع")), [this] { auto C = PC; if (C.IsValid() && St.IsValid()) { C->ServerMark(St.Get(), What, FMath::Max(Ink, 0), Spot); C->CloseUI(); } }, true, bReady, 17)]
 		+ SHorizontalBox::Slot().AutoWidth()[UI::Btn(T(TEXT("Cancel"), TEXT("بی‌خیال")), [Pc] { if (Pc.IsValid()) Pc->CloseUI(); }, false, true, 17)]];
-	ChildSlot.HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBox).WidthOverride(760)[SNew(SBorder).BorderImage(UI::Panel()).Padding(26)[V]]];
+	ChildSlot[Neon::Shade(SNew(SBox).WidthOverride(760)[SNew(SNeon).BorderImage(UI::Panel()).Padding(26)[V]], .35f)];
 }
 
 // ================================================================== character creator
-void SLookEditor::Construct(const FArguments& A) { L = A._Look; Stage = A._Stage; Done = A._OnDone; Apply(); Build(); }
+void SLookEditor::Construct(const FArguments& A) { L = A._Look; Stage = A._Stage; Done = A._OnDone; SetFlowDirectionPreference(Shop::bPersian ? EFlowDirectionPreference::RightToLeft : EFlowDirectionPreference::LeftToRight); Apply(); Build(); }
 FReply SLookEditor::OnMouseMove(const FGeometry&, const FPointerEvent& E)
 {
 	if (!HasMouseCapture()) return FReply::Unhandled();
@@ -370,22 +384,22 @@ void SLookEditor::Apply() { if (Stage.IsValid()) { Stage->Show(L); Stage->Turn(Y
 void SLookEditor::Build()
 {
 	TSharedRef<SVerticalBox> V = SNew(SVerticalBox);
-	auto Row = [&](const FString& Name, TSharedRef<SWidget> W) { V->AddSlot().AutoHeight().Padding(0, 5)[SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[UI::Text(Name, 15)] + SHorizontalBox::Slot().AutoWidth()[W]]; };
+	auto Row = [&](const FString& Name, TSharedRef<SWidget> W) { V->AddSlot().AutoHeight().Padding(0, 4)[SNew(SBorder).BorderImage(UI::Card()).Padding(FMargin(14, 7))[SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[UI::Text(Name, 15)] + SHorizontalBox::Slot().AutoWidth()[W]]]; };
 	auto Step = [&](const FString& Name, uint8* X, int32 N, const FString& Label, bool bFace)
 	{
 		auto Go = [this, X, N, bFace](int32 D) { *X = (*X + N + D) % N; bClose = bFace; Apply(); Build(); };
-		Row(Name, SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth()[UI::Btn(FString(TEXT("‹")), [Go] { Go(-1); })] + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(130).HAlign(HAlign_Center)[UI::Text(Label, 14, UI::Cyan)]] + SHorizontalBox::Slot().AutoWidth()[UI::Btn(FString(TEXT("›")), [Go] { Go(1); })]);
+		Row(Name, SNew(SHorizontalBox).FlowDirectionPreference(EFlowDirectionPreference::LeftToRight) + SHorizontalBox::Slot().AutoWidth()[UI::Btn(FString(TEXT("‹")), [Go] { Go(-1); })] + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(130).HAlign(HAlign_Center)[UI::Text(Label, 14, UI::Cyan)]] + SHorizontalBox::Slot().AutoWidth()[UI::Btn(FString(TEXT("›")), [Go] { Go(1); })]);
 	};
 	auto Colors = [&](const FString& Name, uint8* X, int32 N, FLinearColor (*Col)(int32), bool bOriginal)
 	{
-		TSharedRef<SWrapBox> W = SNew(SWrapBox).PreferredSize(236);
-		for (int32 i = 0; i < N; ++i) W->AddSlot().Padding(2)[SNew(SBorder).BorderImage(UI::Solid()).BorderBackgroundColor(*X == i ? UI::Pink : FLinearColor(0, 0, 0, 0)).Padding(2)[SNew(SButton).ButtonStyle(UI::Button()).ContentPadding(0).IsFocusable(false).OnClicked_Lambda([this, X, i] { *X = i; Apply(); Build(); return FReply::Handled(); })
-			[SNew(SBox).WidthOverride(8).HeightOverride(12)[!i && bOriginal ? UI::Text(FString(TEXT("○")), 9) : StaticCastSharedRef<SWidget>(SNew(SImage).Image(UI::Solid()).ColorAndOpacity(Col(i)))]]]];
+		TSharedRef<SWrapBox> W = SNew(SWrapBox).PreferredSize(240);
+		for (int32 i = 0; i < N; ++i) W->AddSlot().Padding(1)[SNew(SBorder).BorderImage(*X == i ? Neon::Ring() : FStyleDefaults::GetNoBrush()).Padding(5)[SNew(SButton).ButtonStyle(Neon::Bare()).ContentPadding(0).IsFocusable(false).OnClicked_Lambda([this, X, i] { *X = i; Apply(); Build(); return FReply::Handled(); })
+			[SNew(SBox).WidthOverride(34).HeightOverride(24)[!i && bOriginal ? StaticCastSharedRef<SWidget>(SNew(SBorder).BorderImage(UI::Card()).HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0)[UI::Text(FString(TEXT("○")), 11)]) : StaticCastSharedRef<SWidget>(SNew(SImage).Image(Neon::Dot()).ColorAndOpacity(Col(i)))]]]];
 		Row(Name, W);
 	};
 	auto Num = [](int32 I) { return FString::FromInt(I + 1); };
 	const FString None = T(TEXT("None"), TEXT("هیچی"));
-	V->AddSlot().AutoHeight().Padding(0, 0, 0, 12)[UI::Text(T(TEXT("Your character"), TEXT("شخصیت تو")), 26, UI::Pink, true)];
+	V->AddSlot().AutoHeight().Padding(0, 0, 0, 12)[Neon::Title(T(TEXT("Your character"), TEXT("شخصیت تو")), 28, UI::Pink)];
 	Row(T(TEXT("Gender"), TEXT("جنسیت")), SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth().Padding(4, 0)[UI::Btn(T(TEXT("Female"), TEXT("زن")), [this] { L.bFemale = true; Apply(); Build(); }, L.bFemale)] + SHorizontalBox::Slot().AutoWidth()[UI::Btn(T(TEXT("Male"), TEXT("مرد")), [this] { L.bFemale = false; Apply(); Build(); }, !L.bFemale)]);
 	Step(T(TEXT("Skin"), TEXT("پوست")), &L.Skin, Look::Skins, Num(L.Skin), true);
 	Step(T(TEXT("Hair"), TEXT("مو")), &L.Hair, Look::Hairs, L.Hair == Look::Hairs - 1 ? T(TEXT("Shaved"), TEXT("تراشیده")) : Num(L.Hair), true);
@@ -398,9 +412,9 @@ void SLookEditor::Build()
 	Row(T(TEXT("Spiked choker"), TEXT("چوکر میخ‌دار")), UI::Btn(L.bChoker ? T(TEXT("On"), TEXT("داره")) : None, [this] { L.bChoker = !L.bChoker; bClose = true; Apply(); Build(); }, L.bChoker));
 	V->AddSlot().AutoHeight().Padding(0, 14, 0, 4)[SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[UI::Btn(T(TEXT("Surprise me"), TEXT("شانسی")), [this] { const TArray<FBodyMark> M = L.Marks; L = FLook::Random(FMath::Rand()); L.Marks = M; Apply(); Build(); })]
 		+ SHorizontalBox::Slot().FillWidth(1)[UI::Btn(bClose ? T(TEXT("Full body"), TEXT("تمام قد")) : T(TEXT("Face"), TEXT("نمای صورت")), [this] { bClose = !bClose; Apply(); Build(); })]];
-	V->AddSlot().AutoHeight()[UI::Btn(T(TEXT("Done"), TEXT("همین خوبه")), [this] { auto F = Done; const FLook N = L; F(N); }, true, true, 18)];
+	V->AddSlot().AutoHeight().Padding(0, 10, 0, 0)[UI::Btn(T(TEXT("Done"), TEXT("همین خوبه")), [this] { auto F = Done; const FLook N = L; F(N); }, true, true, 18)];
 	V->AddSlot().AutoHeight().Padding(0, 10, 0, 0)[UI::Text(T(TEXT("Drag to turn. Tattoos and piercings come from your friends in the shop."), TEXT("با ماوس بکش تا بچرخه. تتو و پیرسینگ رو دوستات توی مغازه برات می‌زنن.")), 12, UI::Dim)];
-	ChildSlot.HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(0, 0, 70, 0)[SNew(SBox).WidthOverride(470)[SNew(SBorder).BorderImage(UI::Panel()).Padding(28)[V]]];
+	ChildSlot.HAlign(Shop::bPersian ? HAlign_Left : HAlign_Right).VAlign(VAlign_Center).Padding(Shop::bPersian ? 80 : 0, 0, Shop::bPersian ? 0 : 80, 0)[SNew(SBox).WidthOverride(500)[SNew(SNeon).BorderImage(UI::Panel()).Padding(28)[V]]];
 }
 
 // ================================================================== menus
@@ -410,7 +424,7 @@ static TSharedRef<SWidget> LanguageButton(TWeakObjectPtr<UShopGameInstance> GI, 
 }
 static TSharedRef<SWidget> MusicSlider(TWeakObjectPtr<UShopGameInstance> GI)
 {
-	const TWeakObjectPtr<UShopGameInstance> G = GI; return SNew(SSlider).Value(GI.IsValid() ? GI->Settings->MusicVolume : 1.f).OnValueChanged_Lambda([G](float V) { if (G.IsValid()) G->Settings->MusicVolume = V; }).OnMouseCaptureEnd_Lambda([G] { if (G.IsValid()) G->SaveSettings(); });
+	const TWeakObjectPtr<UShopGameInstance> G = GI; return SNew(SSlider).Style(Neon::Slider()).Value(GI.IsValid() ? GI->Settings->MusicVolume : 1.f).OnValueChanged_Lambda([G](float V) { if (G.IsValid()) G->Settings->MusicVolume = V; }).OnMouseCaptureEnd_Lambda([G] { if (G.IsValid()) G->SaveSettings(); });
 }
 /** Open the shop to friends: a button, then the code to give them. */
 static TSharedRef<SWidget> OnlineBox(TWeakObjectPtr<UShopGameInstance> GI)
@@ -429,20 +443,19 @@ static TSharedRef<SWidget> OnlineBox(TWeakObjectPtr<UShopGameInstance> GI)
 void SPauseMenu::Construct(const FArguments& A)
 {
 	TWeakObjectPtr<AShopController> PC = A._PC; TWeakObjectPtr<UShopGameInstance> GI = PC->GetGameInstance<UShopGameInstance>();
-	ChildSlot.HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBorder).BorderImage(UI::Panel()).Padding(30)[SNew(SBox).WidthOverride(360)[SNew(SVerticalBox)
-		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 16)[UI::Text(T(TEXT("Paused"), TEXT("منو")), 24, UI::Pink, true)]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Back to the shop"), TEXT("برگشت به مغازه")), [PC] { if (PC.IsValid()) PC->CloseUI(); }, true, true, 16)]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[OnlineBox(GI)]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Change my look"), TEXT("تغییر ظاهر")), [PC] { if (PC.IsValid()) PC->OpenLook(); })]
+	ChildSlot[Neon::Shade(SNew(SNeon).BorderImage(UI::Panel()).Padding(FMargin(38, 30))[SNew(SBox).WidthOverride(420)[SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 0, 0, 16)[Neon::Title(T(TEXT("Paused"), TEXT("منو")), 34, UI::Pink)]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[UI::Btn(T(TEXT("Back to the shop"), TEXT("برگشت به مغازه")), [PC] { if (PC.IsValid()) PC->CloseUI(); }, true, true, 16)]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[OnlineBox(GI)]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[UI::Btn(T(TEXT("Change my look"), TEXT("تغییر ظاهر")), [PC] { if (PC.IsValid()) PC->OpenLook(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Mouse sensitivity"), TEXT("حساسیت ماوس")), 13, UI::Dim)]
-		+ SVerticalBox::Slot().AutoHeight()[SNew(SSlider).MinValue(.2f).MaxValue(3.f).Value(GI.IsValid() ? GI->Settings->Sensitivity : 1.f).OnValueChanged_Lambda([GI](float V) { if (GI.IsValid()) GI->Settings->Sensitivity = V; }).OnMouseCaptureEnd_Lambda([GI] { if (GI.IsValid()) GI->SaveSettings(); })]
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SSlider).Style(Neon::Slider()).MinValue(.2f).MaxValue(3.f).Value(GI.IsValid() ? GI->Settings->Sensitivity : 1.f).OnValueChanged_Lambda([GI](float V) { if (GI.IsValid()) GI->Settings->Sensitivity = V; }).OnMouseCaptureEnd_Lambda([GI] { if (GI.IsValid()) GI->SaveSettings(); })]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Music volume"), TEXT("بلندی موزیک")), 13, UI::Dim)]
 		+ SVerticalBox::Slot().AutoHeight()[MusicSlider(GI)]
 		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Tattoo assist: how much it steadies your hand"), TEXT("دستیار تتو: چقدر دستت رو ثابت نگه داره")), 13, UI::Dim)]
-		+ SVerticalBox::Slot().AutoHeight()[SNew(SSlider).Value(GI.IsValid() ? GI->Settings->Assist : .6f).OnValueChanged_Lambda([GI](float V) { if (GI.IsValid()) GI->Settings->Assist = V; }).OnMouseCaptureEnd_Lambda([GI] { if (GI.IsValid()) GI->SaveSettings(); })]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 5)[LanguageButton(GI, [PC] { if (PC.IsValid()) PC->CloseUI(); })]
-		+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Quit to the main menu"), TEXT("خروج به منوی اصلی")), [PC] { if (PC.IsValid()) UGameplayStatics::OpenLevel(PC.Get(), TEXT("/Game/Maps/L_Menu")); })]]]];
-}
+		+ SVerticalBox::Slot().AutoHeight()[SNew(SSlider).Style(Neon::Slider()).Value(GI.IsValid() ? GI->Settings->Assist : .6f).OnValueChanged_Lambda([GI](float V) { if (GI.IsValid()) GI->Settings->Assist = V; }).OnMouseCaptureEnd_Lambda([GI] { if (GI.IsValid()) GI->SaveSettings(); })]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 20, 0, 8)[LanguageButton(GI, [PC] { if (PC.IsValid()) PC->CloseUI(); })]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[UI::Btn(T(TEXT("Quit to the main menu"), TEXT("خروج به منوی اصلی")), [PC] { if (PC.IsValid()) UGameplayStatics::OpenLevel(PC.Get(), TEXT("/Game/Maps/L_Menu")); })]]])];}
 void SMainMenu::Construct(const FArguments& A)
 {
 	GI = A._GI; OnLook = A._OnLook; Build();
@@ -457,10 +470,10 @@ void SMainMenu::Build()
 	if (bAsk)
 	{
 		ChildSlot[SNew(SOverlay)
-			+ SOverlay::Slot()[SNew(SImage).Image(BackTex ? &Back : UI::Solid()).ColorAndOpacity(BackTex ? FLinearColor(.22f, .22f, .25f) : FLinearColor::Black)]
-			+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBorder).BorderImage(UI::Panel()).Padding(40)[SNew(SBox).WidthOverride(560)[SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(FString(TEXT("Choose your language")), 28, UI::Pink, true)]
-				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 4, 0, 26)[UI::Text(FString(TEXT("زبان بازی رو انتخاب کن")), 22, FLinearColor::White, true)]
+			+ SOverlay::Slot()[SNew(SImage).Image(BackTex ? &Back : UI::Solid()).ColorAndOpacity(BackTex ? FLinearColor(.20f, .16f, .27f) : FLinearColor::Black)]
+			+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SNeon).BorderImage(UI::Panel()).Padding(40)[SNew(SBox).WidthOverride(560)[SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[Neon::Title(FString(TEXT("Choose your language")), 30, UI::Pink)]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0, 4, 0, 26)[Neon::Title(FString(TEXT("زبان بازی رو انتخاب کن")), 24, UI::Cyan)]
 				+ SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[SNew(SBox).HeightOverride(84)[UI::Btn(FString(TEXT("English")), [this] { Choose(false); }, true, true, 24)]]
 					+ SHorizontalBox::Slot().FillWidth(1).Padding(8, 0, 0, 0)[SNew(SBox).HeightOverride(84)[UI::Btn(FString(TEXT("فارسی")), [this] { Choose(true); }, true, true, 24)]]]]]]];
@@ -470,11 +483,11 @@ void SMainMenu::Build()
 	{
 		auto Start = [this] { if (!GI.IsValid()) return; const FString N = ShopName->GetText().ToString().TrimStartAndEnd(); GI->NewName = N; /* without a name the sign shows the standard one in each player's own language */ GI->Host(false); };
 		ChildSlot[SNew(SOverlay)
-			+ SOverlay::Slot()[SNew(SImage).Image(BackTex ? &Back : UI::Solid()).ColorAndOpacity(BackTex ? FLinearColor(.45f, .45f, .48f) : FLinearColor::Black)]
-			+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SBorder).BorderImage(UI::Panel()).Padding(34)[SNew(SBox).WidthOverride(520)[SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight()[UI::Text(T(TEXT("Name your shop"), TEXT("اسم مغازه‌ت چیه؟")), 30, UI::Pink, true)]
+			+ SOverlay::Slot()[SNew(SImage).Image(BackTex ? &Back : UI::Solid()).ColorAndOpacity(BackTex ? FLinearColor(.26f, .21f, .34f) : FLinearColor::Black)]
+			+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[SNew(SNeon).BorderImage(UI::Panel()).Padding(34)[SNew(SBox).WidthOverride(520)[SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()[Neon::Title(T(TEXT("Name your shop"), TEXT("اسم مغازه‌ت چیه؟")), 32, UI::Pink)]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 6, 0, 16)[UI::Text(T(TEXT("It goes on the sign outside. You can change it later on the shop laptop."), TEXT("روی تابلوی بیرون نوشته میشه. بعداً از لپ‌تاپ مغازه هم می‌تونی عوضش کنی.")), 14, UI::Dim)]
-				+ SVerticalBox::Slot().AutoHeight()[SAssignNew(ShopName, SEditableTextBox).Font(UI::Font(22)).HintText(FText::FromString(T(TEXT("TATTOO STUDIO"), TEXT("استودیو تتو")))).OnTextChanged_Lambda([this](const FText& X) { if (X.ToString().Len() > 26) ShopName->SetText(FText::FromString(X.ToString().Left(26))); }).OnTextCommitted_Lambda([Start](const FText&, ETextCommit::Type How) { if (How == ETextCommit::OnEnter) Start(); })]
+				+ SVerticalBox::Slot().AutoHeight()[SAssignNew(ShopName, SEditableTextBox).Style(Neon::Field()).Font(UI::Font(22)).HintText(FText::FromString(T(TEXT("TATTOO STUDIO"), TEXT("استودیو تتو")))).OnTextChanged_Lambda([this](const FText& X) { if (X.ToString().Len() > 26) ShopName->SetText(FText::FromString(X.ToString().Left(26))); }).OnTextCommitted_Lambda([Start](const FText&, ETextCommit::Type How) { if (How == ETextCommit::OnEnter) Start(); })]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 10, 0, 0)[UI::Text(bSave ? T(TEXT("This replaces your saved shop."), TEXT("با این کار مغازه ذخیره‌شده قبلی پاک میشه.")) : FString(), 13, UI::Bad)]
 				+ SVerticalBox::Slot().AutoHeight().Padding(0, 16, 0, 0)[SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[UI::Btn(T(TEXT("Open my shop"), TEXT("شروع کن")), Start, true, true, 18)]
@@ -482,22 +495,22 @@ void SMainMenu::Build()
 		return;
 	}
 	ChildSlot[SNew(SOverlay)
-		+ SOverlay::Slot()[SNew(SImage).Image(BackTex ? &Back : UI::Solid()).ColorAndOpacity(BackTex ? FLinearColor(.75f, .75f, .78f) : FLinearColor::Black)]
-		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(90, 0)[SNew(SBorder).BorderImage(UI::Panel()).Padding(34)[SNew(SBox).WidthOverride(420)[SNew(SVerticalBox)
-			+ SVerticalBox::Slot().AutoHeight()[UI::Text(T(TEXT("Tattoo Shop"), TEXT("تتو شاپ")), 40, UI::Pink, true)]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 22)[UI::Text(T(TEXT("Simulator"), TEXT("شبیه‌ساز مغازه تتو")), 17, UI::Cyan)]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Continue"), TEXT("ادامه بازی")), [Me] { if (Me.IsValid()) Me->Host(true); }, true, bSave, 18)]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("New shop"), TEXT("مغازه جدید")), [this] { bNaming = true; Build(); }, !bSave, true, 18)]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("My character"), TEXT("شخصیت من")), [this] { OnLook(); }, false, true, 18)]
+		+ SOverlay::Slot()[SNew(SImage).Image(BackTex ? &Back : UI::Solid()).ColorAndOpacity(BackTex ? FLinearColor(.50f, .42f, .60f) : FLinearColor::Black)]
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(90, 0)[SNew(SNeon).BorderImage(UI::Panel()).Padding(FMargin(42, 34))[SNew(SBox).WidthOverride(460)[SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()[Neon::Title(T(TEXT("Tattoo Shop"), TEXT("تتو شاپ")), 52, UI::Pink)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 22)[Neon::Title(T(TEXT("Simulator"), TEXT("شبیه‌ساز مغازه تتو")), 20, UI::Cyan)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[UI::Btn(T(TEXT("Continue"), TEXT("ادامه بازی")), [Me] { if (Me.IsValid()) Me->Host(true); }, true, bSave, 21)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[UI::Btn(T(TEXT("New shop"), TEXT("مغازه جدید")), [this] { bNaming = true; Build(); }, !bSave, true, 21)]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[UI::Btn(T(TEXT("My character"), TEXT("شخصیت من")), [this] { OnLook(); }, false, true, 21)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 20, 0, 4)[UI::Text(T(TEXT("Join a friend: type the code of their shop (or an address)"), TEXT("ورود به مغازه دوست: کد مغازه‌ش رو بنویس (یا آدرس IP)")), 13, UI::Dim)]
 			+ SVerticalBox::Slot().AutoHeight()[SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[SAssignNew(Address, SEditableTextBox).Font(UI::Font(15)).Text(FText::FromString(GI.IsValid() ? GI->Settings->LastAddress : FString()))]
+				+ SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 8, 0)[SAssignNew(Address, SEditableTextBox).Style(Neon::Field()).Font(UI::Font(15)).Text(FText::FromString(GI.IsValid() ? GI->Settings->LastAddress : FString()))]
 				+ SHorizontalBox::Slot().AutoWidth()[UI::Btn(T(TEXT("Join"), TEXT("ورود")), [this] { const FString X = Address->GetText().ToString().TrimStartAndEnd(); if (GI.IsValid() && !X.IsEmpty() && !X.Contains(TEXT("/")) && !X.Contains(TEXT("?"))) GI->Join(X); }, true)]]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 6)[UI::Text(LIVE(return GI.IsValid() && GI->Online->State == FShopOnline::EState::Working ? T(TEXT("Looking for the shop..."), TEXT("دارم مغازه رو پیدا می‌کنم...")) : GI.IsValid() && !GI->LastError.IsEmpty() ? T(TEXT("Could not connect: "), TEXT("وصل نشد: ")) + GI->LastError : FString()), 12, UI::Bad)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 2)[UI::Text(T(TEXT("Music volume"), TEXT("بلندی موزیک")), 13, UI::Dim)]
 			+ SVerticalBox::Slot().AutoHeight()[MusicSlider(GI)]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 14, 0, 5)[LanguageButton(GI, [this] { Build(); })]
-			+ SVerticalBox::Slot().AutoHeight().Padding(0, 5)[UI::Btn(T(TEXT("Quit"), TEXT("خروج")), [Me] { if (Me.IsValid()) UKismetSystemLibrary::QuitGame(Me->GetWorld(), nullptr, EQuitPreference::Quit, false); })]]]]];
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 18, 0, 8)[LanguageButton(GI, [this] { Build(); })]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0, 8)[UI::Btn(T(TEXT("Quit"), TEXT("خروج")), [Me] { if (Me.IsValid()) UKismetSystemLibrary::QuitGame(Me->GetWorld(), nullptr, EQuitPreference::Quit, false); })]]]]];
 }
 
 // ================================================================== working on the body
@@ -526,16 +539,16 @@ void SMiniGame::Construct(const FArguments& A)
 	const FString Title = Sv == EService::Piercing ? Look::JewelName(A._Design) + TEXT("   ") + Look::SpotName(Sv, A._Spot) : Shop::DesignName(A._Design) + TEXT(" ") + StarsText(A._Design) + TEXT("   ") + Look::SpotName(Sv, A._Spot);
 	auto Work = [this] { return bDone ? EVisibility::Collapsed : EVisibility::SelfHitTestInvisible; };
 	ChildSlot[SNew(SOverlay)
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 20)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(22, 9)).Visibility_Lambda(Work)[SNew(SBox).MinDesiredWidth(640).MaxDesiredWidth(900)[SNew(SVerticalBox)
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0, 20)[SNew(SNeonSoft).BorderImage(UI::Panel()).Padding(FMargin(22, 9)).Visibility_Lambda(Work)[SNew(SBox).MinDesiredWidth(640).MaxDesiredWidth(900)[SNew(SVerticalBox)
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(Title, 15, UI::Pink, true)] + SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[UI::Text(LIVE(return Help()), 15)]]]]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 20)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(22, 10)).Visibility_Lambda(Work)[SNew(SHorizontalBox)
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 20)[SNew(SNeonSoft).BorderImage(UI::Panel()).Padding(FMargin(22, 10)).Visibility_Lambda(Work)[SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(0, 0, 10, 0)[UI::Text(T(TEXT("Progress"), TEXT("پیشرفت")), 14)]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(200)[UI::Bar(TAttribute<float>::CreateLambda([this] { return Progress(); }), UI::Good, 10)]]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(26, 0, 10, 0)[UI::Text(Sv == EService::Laser ? T(TEXT("Skin heat"), TEXT("داغی پوست")) : T(TEXT("Pain"), TEXT("درد مشتری")), 14)]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(200)[UI::Bar(TAttribute<float>::CreateLambda([this] { return Pain; }), UI::Bad, 10)]]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(26, 0, 0, 0)[UI::Text(T(TEXT("Wheel: zoom   Right button: turn"), TEXT("چرخ ماوس: زوم   کلیک راست: چرخش دید")), 12, UI::Dim)]
 			+ SHorizontalBox::Slot().AutoWidth().Padding(26, 0, 0, 0)[UI::Btn(T(TEXT("Finish"), TEXT("تموم شد")), [this] { End(); }, true, TAttribute<bool>::CreateLambda([this] { return Sv != EService::Piercing && Progress() > .5f; }))]]]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 60)[SNew(SBorder).BorderImage(UI::Panel()).Padding(FMargin(30, 14)).Visibility_Lambda([this] { return bDone ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0, 60)[SNew(SNeonSoft).BorderImage(UI::Panel()).Padding(FMargin(30, 14)).Visibility_Lambda([this] { return bDone ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 			[UI::Text(LIVE(return FString::Printf(TEXT("%s  %d%%"), *(Final > .85f ? T(TEXT("Beautiful work!"), TEXT("عالی شد!")) : Final > .6f ? T(TEXT("Good work"), TEXT("خوب شد")) : T(TEXT("Could be cleaner"), TEXT("می‌تونست تمیزتر باشه"))), FMath::RoundToInt(Final * 100))), 24, FLinearColor::White, true)]]];
 }
 FString SMiniGame::Help() const

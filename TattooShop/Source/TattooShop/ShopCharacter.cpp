@@ -1,5 +1,6 @@
 #include "ShopCharacter.h"
 #include "ShopOnline.h"
+#include "Engine/Engine.h"
 #include "Misc/FileHelper.h"
 #include "ShopTest.h"
 #include "Misc/CommandLine.h"
@@ -249,11 +250,17 @@ void AMenuController::BeginPlay()
 	{
 		static FTimerHandle T; GetWorldTimerManager().SetTimer(T, [this] { UShopGameInstance* GI = GetGameInstance<UShopGameInstance>(); if (FParse::Param(FCommandLine::Get(), TEXT("ShopJoin"))) { FString C; FFileHelper::LoadFileToString(C, *(FPaths::ProjectSavedDir() / TEXT("ShopTest/code.txt"))); GI->Join(FParse::Param(FCommandLine::Get(), TEXT("ShopOnlineFresh")) ? C.TrimStartAndEnd() : FString(TEXT("127.0.0.1"))); } else { GI->NewName = TEXT("Test Ink"); GI->Host(false); } }, 4, false);
 	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("ShopMenuFilm")))	// the menu for the video
+	{
+		static FTimerHandle F; static int32 N = -60; GAreScreenMessagesEnabled = false; UShopGameInstance* GI = GetGameInstance<UShopGameInstance>(); GI->Settings->bLanguageChosen = true; Shop::bPersian = true;
+		GetWorld()->GetGameViewport()->RemoveViewportWidgetForPlayer(GetLocalPlayer(), Menu.ToSharedRef()); SAssignNew(Menu, SMainMenu).GI(GI).OnLook([] {}); GetWorld()->GetGameViewport()->AddViewportWidgetForPlayer(GetLocalPlayer(), Menu.ToSharedRef(), 5);
+		GetWorldTimerManager().SetTimer(F, [] { if (N >= 0) FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / FString::Printf(TEXT("ShopTest/film/a_%03d.png"), N), true, false); if (++N > 54) FPlatformMisc::RequestExit(false); }, .1f, true);
+	}
 	if (FParse::Param(FCommandLine::Get(), TEXT("ShopMenuShot")))
 	{
-		auto Snap = [](const TCHAR* N) { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("ShopTest") / N, true, false); }; static FTimerHandle H[7]; auto At = [this](int32 i, float Sec, TFunction<void()> F) { GetWorldTimerManager().SetTimer(H[i], [F] { F(); }, Sec, false); };
+		auto Snap = [](const TCHAR* N) { FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("ShopTest") / N, true, false); }; static FTimerHandle H[8]; auto At = [this](int32 i, float Sec, TFunction<void()> F) { GetWorldTimerManager().SetTimer(H[i], [F] { F(); }, Sec, false); };
 		At(0, 4, [Snap] { Snap(TEXT("00_first.png")); }); At(1, 5, [this] { StaticCastSharedPtr<SMainMenu>(Menu)->Choose(false); }); At(2, 6.5f, [Snap] { Snap(TEXT("00_menu_en.png")); }); At(3, 7.5f, [this] { StaticCastSharedPtr<SMainMenu>(Menu)->Naming(); });
-		At(4, 9, [Snap] { Snap(TEXT("00_naming_en.png")); }); At(5, 11, [] { FPlatformMisc::RequestExit(false); });
+		At(4, 9, [Snap] { Snap(TEXT("00_naming_en.png")); }); At(5, 10, [this] { UShopGameInstance* GI = GetGameInstance<UShopGameInstance>(); Shop::bPersian = true; GetWorld()->GetGameViewport()->RemoveViewportWidgetForPlayer(GetLocalPlayer(), Menu.ToSharedRef()); SAssignNew(Menu, SMainMenu).GI(GI).OnLook([] {}); GetWorld()->GetGameViewport()->AddViewportWidgetForPlayer(GetLocalPlayer(), Menu.ToSharedRef(), 5); }); At(6, 11.5f, [Snap] { Snap(TEXT("00_menu.png")); }); At(7, 13, [] { FPlatformMisc::RequestExit(false); });
 	}
 }
 void AMenuController::OpenLook()

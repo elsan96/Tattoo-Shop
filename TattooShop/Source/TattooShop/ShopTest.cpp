@@ -14,6 +14,7 @@
 #include "Widgets/Text/STextBlock.h"
 #include "Widgets/Input/SEditableTextBox.h"
 #include "Engine/World.h"
+#include "GameFramework/Character.h"
 #include "EngineUtils.h"
 #include "Engine/StaticMeshActor.h"
 #include "HAL/PlatformMisc.h"
@@ -71,6 +72,34 @@ void AShopTest::BeginPlay()
 		auto Hear = [this, Mu](const TCHAR* N, int32 P) { Say(FString::Printf(TEXT("TESTINFO %s: place %d, menu %.2f, shop %.2f, street %.2f"), N, Mu()->Where(), Mu()->Heard(0), Mu()->Heard(1), Mu()->Heard(2))); Check(Mu()->Where() == P && Mu()->Heard(P) > .95f && Mu()->Heard(P == 1 ? 2 : 1) < .05f, FString::Printf(TEXT("only the right music is heard: %s"), N)); };
 		Add([this] { PC()->CloseUI(); View(1.9f, 1.6f, 90, 0); return 5.f; }); Add([=, this] { Hear(TEXT("in the shop"), 1); View(-8, -6.6f, 20, 0); return 4.f; }); Add([=, this] { Hear(TEXT("in the street"), 2); View(1.9f, 1.6f, 90, 0); return 4.f; }); Add([=, this] { Hear(TEXT("back in the shop"), 1); PC()->TogglePause(); return 1.f; }); Add([this] { Shot(TEXT("music_pause")); return .5f; });
 		Add([=, this] { PC()->CloseUI(); I0 = Mu()->Song(1); Mu()->ToEnd(1); return 6.f; }); Add([=, this] { Check(Mu()->Song(1) != I0 && Mu()->Heard(1) > .95f, TEXT("when a song ends another one starts")); return .1f; });
+		return;
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("ShopFilm")))	// frames for a short video, 30 a second whatever the computer manages
+	{
+		auto Film = [this, Add](const FString& N, int32 Count, int32 Every, TFunction<void(float)> Cam) { Add([=, this] { Cam((float)FilmAt / (Count * Every)); if (FilmAt % Every == 0) FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir() / TEXT("ShopTest/film") / FString::Printf(TEXT("%s_%03d.png"), *N, FilmAt / Every), true, false); if (++FilmAt < Count * Every) return -1.f; FilmAt = 0; return .1f; }); };
+		auto Ease = [](float A, float B, float T) { return FMath::InterpEaseInOut(A, B, T, 1.6f); };
+		Add([this] { GAreScreenMessagesEnabled = false; PC()->CloseUI(); G()->Money = 200000; G()->Level = 8; for (const FUpgradeDef& U : Shop::Upgrades()) M()->Buy(PC(), U.Id); for (int32& N : G()->Stock) N = FMath::Max(N, 14); const uint8 Want[] = {5, 6, 6, 4, 0, 1}; for (int32 s = 0; s < 6; ++s) M()->Style(PC(), s, Want[s]); G()->Money = 12480; G()->Reputation = 4.8f; G()->Event = EDayEvent::None; G()->Clock = 12 * 60; G()->Touch();
+			M()->Use(PC(), Me(), Prop(TEXT("door"))); M()->SpawnIn = 0; View(4.2f, 3.4f, 125, -10); UGameplayStatics::SetGlobalTimeDilation(this, 3); return 60.f; });
+		for (int32 k = 0; k < 3; ++k) Add([this] { for (TActorIterator<ACustomer> It(GetWorld()); It; ++It) if (It->State == ECustomerState::AtDesk && !It->Moving()) M()->Use(PC(), Me(), *It); return 25.f; });
+		Add([this] { UGameplayStatics::SetGlobalTimeDilation(this, 1); FApp::SetUseFixedTimeStep(true); FApp::SetFixedDeltaTime(1 / 30.); View(3.4f, 3.2f, 135, -9); return 2.f; });
+		Film(TEXT("c"), 64, 1, [=, this](float T) { View(Ease(3.4f, 2.4f, T), Ease(3.2f, 2.9f, T), Ease(135, 156, T), -9); const FVector E = Me()->GetActorLocation(); for (TActorIterator<ACharacter> It(GetWorld()); It; ++It) if (*It != Me()) It->SetActorHiddenInGame(FVector::Dist2D(It->GetActorLocation(), E) < 130); });
+		Add([this] { G()->Clock = 20.4f * 60; View(1.6f, -15.5f, -96, 6); return 4.f; });
+		Film(TEXT("b"), 60, 1, [=, this](float T) { View(Ease(1.6f, .3f, T), Ease(-15.5f, -11.6f, T), Ease(-96, -88, T), Ease(5, 7, T)); });
+		Add([this] { G()->Clock = 14 * 60; Patient(true, EService::Tattoo, 0); return 1.5f; });
+		Add([this] { const auto& D = Shop::Designs(); int32 B = 0; for (int32 i = 0; i < D.Num(); ++i) if (D[i].Name.Contains(TEXT("Skull")) && D[i].Length > 4.5f && (!D[B].Name.Contains(TEXT("Skull")) || D[i].Length < D[B].Length)) B = i; Say(FString::Printf(TEXT("TESTINFO design %s, length %.1f"), *D[B].Name, D[B].Length)); if (Cust && Bed) { Cust->Design = B; GetGameInstance<UShopGameInstance>()->Settings->Assist = .9f; Bed->Artist = Me(); Me()->bWorking = true; Cust->State = ECustomerState::InService; PC()->ClientStart_Implementation(Bed, EService::Tattoo, B, Shop::ProductIndex(TEXT("InkBlack")), 0); } Line = 0; Along = 0; Speed = D[B].Length / 3.4f; Shake = .008f; Sec = 10; bRest = false; return .8f; });
+		Film(TEXT("d"), 112, 2, [this](float) { Hand(1 / 30.f); });
+		Add([this] { if (PC()->Mini) PC()->Mini->Close(); PC()->CloseUI(); G()->Clock = 12 * 60; View(1.9f, 1.6f, 90, 0); PC()->OpenComputer(8); return 1.f; });
+		Film(TEXT("e"), 26, 1, [](float) {}); Add([this] { PC()->OpenComputer(6); return .6f; }); Film(TEXT("f"), 24, 1, [](float) {});
+		Add([this] { PC()->CloseUI(); PC()->OpenLook(); return 3.f; });
+		for (int32 k = 0; k < 3; ++k) { Add([=, this] { FLook L; L.bFemale = true; L.Skin = k; L.Outfit = k + 1; L.Hair = k * 2 + 1; L.HairColor = 7 + k % 2; L.Hat = k == 1 ? 2 : 0; L.bChoker = k != 1; L.Outfit = k == 1 ? 0 : k + 1; for (int32 i = 0; i < 5; ++i) { FBodyMark K; K.Kind = 1; K.What = (i * 131 + k * 57) % Shop::Designs().Num(); K.Ink = Shop::ProductIndex(TEXT("InkBlack")); K.Spot = i; K.Quality = 96; L.Marks.Add(K); } PC()->Stage->Show(L); PC()->Stage->Turn(0); return 1.5f; });
+			Film(FString::Printf(TEXT("g%d"), k), 14, 1, [=, this](float T) { PC()->Stage->Turn(k * 25 + T * 22); }); }
+		return;
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("ShopTestMenus")))	// a picture of every menu
+	{
+		Add([this] { PC()->CloseUI(); View(1.9f, 1.6f, 90, 0); G()->Money = 5000; G()->Level = 8; G()->Touch(); return 4.f; }); Add([this] { Shot(TEXT("n_hud")); return .4f; });
+		for (int32 T : {0, 1, 2, 3, 4, 6, 8, 10}) { Add([this, T] { PC()->OpenComputer(T); return 1.f; }); Add([this, T] { Shot(FString::Printf(TEXT("n_laptop_%02d"), T)); return .4f; }); }
+		Add([this] { PC()->CloseUI(); PC()->TogglePause(); return 1.f; }); Add([this] { Shot(TEXT("n_pause")); return .5f; }); Add([this] { PC()->CloseUI(); PC()->OpenLook(); return 3.f; }); Add([this] { Shot(TEXT("n_creator")); return .5f; });
 		return;
 	}
 	if (FParse::Param(FCommandLine::Get(), TEXT("ShopTestLooks")))	// a picture of every outfit and hairstyle
@@ -264,14 +293,14 @@ float AShopTest::Hand(float Dt)
 void AShopNetTest::Check(bool b, const TCHAR* W) { b ? ++Passes : ++Fails; Say(FString::Printf(TEXT("TEST %s: [%s] %s"), b ? TEXT("PASS") : TEXT("FAIL"), GetNetMode() == NM_Client ? TEXT("friend") : TEXT("host"), W)); }
 void AShopNetTest::Tick(float Dt)
 {
-	Super::Tick(Dt); Dt = FMath::Min(Dt, .2f); In += Dt; Total += Dt; UWorld* W = GetWorld(); AShopController* PC = Cast<AShopController>(W->GetFirstPlayerController()); AShopCharacter* Me = PC ? Cast<AShopCharacter>(PC->GetPawn()) : nullptr; AShopGameState* G = W->GetGameState<AShopGameState>();
+	static const float Most = FParse::Param(FCommandLine::Get(), TEXT("ShopOnline")) || FParse::Param(FCommandLine::Get(), TEXT("ShopOnlineFresh")) ? 420 : 150; Super::Tick(Dt); Dt = FMath::Min(Dt, .2f); In += Dt; Total += Dt; UWorld* W = GetWorld(); AShopController* PC = Cast<AShopController>(W->GetFirstPlayerController()); AShopCharacter* Me = PC ? Cast<AShopCharacter>(PC->GetPawn()) : nullptr; AShopGameState* G = W->GetGameState<AShopGameState>();
 	const bool bHost = GetNetMode() != NM_Client; AShopCharacter* Mate = nullptr; for (TActorIterator<AShopCharacter> It(W); It; ++It) if (*It != Me) Mate = *It;
 	AStation* St = nullptr; for (TActorIterator<AStation> It(W); It; ++It) if (It->ShopTag.IsEmpty() && It->Service() == EService::Tattoo) St = *It;
 	const int32 Ink = Shop::ProductIndex(TEXT("InkBlack")), Last = bHost ? 6 : 13;
-	if (At >= Last || Total > 150 || (bHost && At > 0 && !Mate && At < Last))
+	if (At >= Last || Total > Most || (bHost && At > 0 && !Mate && At < Last))
 	{
 		if (At < Last) Check(false, *FString::Printf(TEXT("stopped at step %d"), At));
-		if (bHost && Mate && Total < 150) return;	// the host stays until the friend has left
+		if (bHost && Mate && Total < Most) return;	// the host stays until the friend has left
 		Say(FString::Printf(TEXT("TEST DONE: %s, %d passed, %d failed, %.0f s"), bHost ? TEXT("host") : TEXT("friend"), Passes, Fails, Total)); FPlatformMisc::RequestExit(false); SetActorTickEnabled(false); return;
 	}
 	if (bHost && FParse::Param(FCommandLine::Get(), TEXT("ShopOnline"))) { const auto& O = GetGameInstance<UShopGameInstance>()->Online; static FString Told; if (O->State == FShopOnline::EState::Hosting && O->Code != Told) { Told = O->Code; FFileHelper::SaveStringToFile(Told, *(FPaths::ProjectSavedDir() / TEXT("ShopTest/code.txt"))); } if (!O->Error.IsEmpty()) { Check(false, *(TEXT("online: ") + O->Error)); O->Error.Empty(); At = 99; return; } }
@@ -279,7 +308,7 @@ void AShopNetTest::Tick(float Dt)
 	auto Walk = [&](FVector To, float Near) { FVector D = To - Me->GetActorLocation(); D.Z = 0; if (D.Size() < Near) return true; Me->AddMovementInput(D.GetSafeNormal()); return false; };
 	if (bHost) switch (At)
 	{
-	case 0: if (!Mate) { In = 0; if (Total > 140) At = 99; return; } if (In < 2) return; Check(true, TEXT("the friend joined")); PC->CloseUI(); G->Money = 5000; G->Touch(); Start = Mate->GetActorLocation(); Next(); break;
+	case 0: if (!Mate) { In = 0; if (Total > Most - 10) At = 99; return; } if (In < 2) return; Check(true, TEXT("the friend joined")); PC->CloseUI(); G->Money = 5000; G->Touch(); Start = Mate->GetActorLocation(); Next(); break;
 	case 1: if (G->ShopName != TEXT("Duo Ink") && In < 40) return; Check(G->ShopName == TEXT("Duo Ink"), TEXT("the friend can rename the shop")); Check(FVector::Dist2D(Start, Mate->GetActorLocation()) > 60 || In > 1, TEXT("the friend moves on my screen")); Check(Mate->Look.Hair == 4, TEXT("I see the friend's chosen look")); N0 = Me->Look.Marks.Num(); PC->ServerUse(St); Next(); break;
 	case 2: if (Me->Seat != St) { if (In > 3) { Check(false, TEXT("I can lie down")); Next(); } return; } Check(true, TEXT("I can lie down for the friend")); Next(); break;
 	case 3: if (Me->Look.Marks.Num() == N0 && In < 60) return; Check(Me->Look.Marks.Num() > N0, TEXT("the friend tattooed me")); PC->ServerStand(); Next(); break;

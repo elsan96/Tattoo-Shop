@@ -1,7 +1,6 @@
 #include "ShopOnline.h"
 #include "ShopData.h"
 #include "Misc/CommandLine.h"
-#include "Misc/CoreDelegates.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Guid.h"
 #include "Misc/Paths.h"
@@ -45,7 +44,14 @@ public:
 	virtual bool IsLoggedIn() override { return Me != nullptr; }
 	EOS_ProductUserId Me = nullptr;
 };
-static TSharedPtr<FShopSockets, ESPMode::ThreadSafe> Utils; static TSharedPtr<FSocketSubsystemEOS, ESPMode::ThreadSafe> Sockets;
+// freed by CloseSockets: connections still use them while the game closes
+static TSharedPtr<FShopSockets, ESPMode::ThreadSafe>& Utils = *new TSharedPtr<FShopSockets, ESPMode::ThreadSafe>(); static TSharedPtr<FSocketSubsystemEOS, ESPMode::ThreadSafe>& Sockets = *new TSharedPtr<FSocketSubsystemEOS, ESPMode::ThreadSafe>();
+
+void FShopOnline::CloseSockets()
+{
+	if (Sockets) static_cast<ISocketSubsystem*>(Sockets.Get())->Shutdown();
+	Sockets.Reset(); Utils.Reset();
+}
 
 /** One answer from Epic. It arrives on the game thread, perhaps after we are gone. */
 template<class D> struct TAnswer
@@ -111,7 +117,6 @@ void FShopOnline::Login(TFunction<void(bool)> Done)
 		if (!Sockets)
 		{
 			Sockets = MakeShared<FSocketSubsystemEOS, ESPMode::ThreadSafe>(P->Platform, Utils); FString E; static_cast<ISocketSubsystem*>(Sockets.Get())->Init(E);
-			FCoreDelegates::OnPreExit.AddLambda([] { if (Sockets) static_cast<ISocketSubsystem*>(Sockets.Get())->Shutdown(); Sockets.Reset(); Utils.Reset(); });
 		}
 		Watch(); Done(true);
 	};
@@ -203,7 +208,7 @@ void FShopOnline::Find(const FString& InCode, TFunction<void(const FString&)> Do
 				EOS_LobbyDetails_GetLobbyOwnerOptions G = {}; G.ApiVersion = 1; const EOS_ProductUserId Id = EOS_LobbyDetails_GetLobbyOwner(H, &G); char Text[EOS_PRODUCTUSERID_MAX_LENGTH + 1]; int32_t N = sizeof(Text);
 				if (!bSame) Fail(T(TEXT("your friend has another version of the game"), TEXT("نسخه بازی دوستت با مال تو فرق داره")));
 				else if (Id == P->Me) Fail(T(TEXT("this is your own shop"), TEXT("این کد مغازه خودته")));
-				else if (EOS_ProductUserId_ToString(Id, Text, &N) != EOS_EResult::EOS_Success) Fail(TEXT("EOS")); else { To = FString(TEXT("EOS:")) + UTF8_TO_TCHAR(Text); State = EState::Off; }
+				else if (EOS_ProductUserId_ToString(Id, Text, &N) != EOS_EResult::EOS_Success) Fail(TEXT("EOS")); else { To = FString::Printf(TEXT("[EOS:%s]:7777"), UTF8_TO_TCHAR(Text));	/* in brackets, or Unreal takes EOS for a protocol */ State = EState::Off; }
 			}
 			if (H) EOS_LobbyDetails_Release(H); EOS_LobbySearch_Release(S); if (Me == Serial) Done(To);
 		}}, &TAnswer<EOS_LobbySearch_FindCallbackInfo>::Fn);

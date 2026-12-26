@@ -45,7 +45,7 @@ public:
 	void Construct(const FArguments& A);
 	virtual ~SShopComputer() override;
 private:
-	TWeakObjectPtr<AShopController> PC; TWeakObjectPtr<AShopGameState> State; int32 Tab = 0; TSharedPtr<class SBox> Page; FDelegateHandle H; uint32 Shown = 0;
+	TWeakObjectPtr<AShopController> PC; TWeakObjectPtr<AShopGameState> State; int32 Tab = 0; TSharedPtr<class SBox> Page, Side; FDelegateHandle H; uint32 Shown = 0;
 	void Build(); uint32 Hash() const;
 	void Orders(SVerticalBox& V); void Upgrades(SVerticalBox& V); void SkillTree(SVerticalBox& V); void Report(SVerticalBox& V); void Mixing(SVerticalBox& V); void Decor(SVerticalBox& V); void WebOrders(SVerticalBox& V); void Supplier(SVerticalBox& V, int32 K); void Designs(SVerticalBox& V); int32 Leaf = 0;
 	TSharedPtr<SEditableTextBox> NameBox;
